@@ -35,6 +35,30 @@ npm run build      # tsc --noEmit && vite build
 npm run preview    # 默认 http://127.0.0.1:4177
 ```
 
+### 可复现安装与静态验证
+
+仓库提交了 `package-lock.json`。新检出建议使用 `npm ci` 按锁文件安装，
+不要为通过检查而升级依赖。安装需要包源访问；受限环境应先审查依赖安装脚本
+（锁文件中 esbuild、fsevents 声明了安装脚本），再按环境政策执行。
+
+```bash
+node --version
+npm --version
+npm run typecheck  # 只检查 src；复用 tsconfig.json，不生成文件
+npm run build      # 原有完整验收：类型检查后再构建，不可由 typecheck 替代
+```
+
+`typecheck` 和 `build` 需要本地 `node_modules` 中的 TypeScript / Vite；
+出现 `tsc: not found` 表示依赖尚未就绪，不算检查通过。项目目前没有独立的
+单元测试、端到端测试、CI 工作流或性能基准；静态检查也不验证浏览器交互。
+`tsconfig.json` 仅包含 `src`，不覆盖 `vite.config.ts`。
+
+仅做离线静态验证时，不要启动 `dev` / `preview` 或运行照片巡检脚本：
+两种服务器均挂载瓦片代理与照片校准接口，请求可能访问外部服务、写入本地缓存
+或照片台账；照片巡检也可能联网及改写资产。构建不会启动这些服务器接口，
+但会生成 `dist`。本地瓦片缓存可回退至相邻 `my_food/public/tiles-cache`，
+独立 Cloud 检出不应假定该目录存在。这里列出的本地端口不表示 Cloud 已开放预览入口。
+
 ## 饮品与器物实拍图语义巡检
 
 ```bash
