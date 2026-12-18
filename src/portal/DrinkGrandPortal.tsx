@@ -76,12 +76,10 @@ const TEA_SUB_PILLS: { sub: TeaSubView; label: string; hint: string }[] = [
 ];
 
 const COFFEE_SUB_PILLS: { sub: CoffeeSubView; label: string }[] = [
-  { sub: "botany", label: "树种后制" },
-  { sub: "terroir", label: "庄园风土" },
-  { sub: "monographs", label: "寻豆本纪" },
-  { sub: "brewing", label: "饮品萃取" },
-  { sub: "equipment", label: "器具道场" },
-  { sub: "ecology", label: "浪潮生态" },
+  { sub: "beans-origins", label: "① 豆种与产区" },
+  { sub: "beverages", label: "② 饮品全谱" },
+  { sub: "espresso-craft", label: "③ 意式与设备" },
+  { sub: "brands", label: "④ 品牌图鉴" },
 ];
 
 const SHICHEN_PERIODS: ShichenPeriodMeta[] = [
@@ -243,12 +241,20 @@ export function DrinkGrandPortal({
     useDrinkFootprints();
 
   const [activeShichenId, setActiveShichenId] = useState<ShichenPeriodId>(getInitialShichenByHour);
+  const [lowerTab, setLowerTab] = useState<"shichen" | "ontology">("shichen");
 
   // Smart live counts with architectural fallbacks while tea content bundle scales
   const teaCategoryCount = teaBundle.categories.length >= 7 ? teaBundle.categories.length : 7;
   const teaMountainCount = teaBundle.mountains.length > 1 ? teaBundle.mountains.length : 20;
   const teaMonographCount = teaBundle.monographs.length > 1 ? teaBundle.monographs.length : 66;
   const teaWareCount = teaBundle.teaware.length > 1 ? teaBundle.teaware.length : 18;
+  const wineOtherCount =
+    wineBundle.huangjiuSpecimens.length +
+    wineBundle.grapeSpecimens.length +
+    wineBundle.spiritSpecimens.length +
+    wineBundle.cocktailSpecimens.length;
+  const wineTotalCount =
+    wineBundle.baijiuMonographs.length + wineBundle.beerMonographs.length + wineOtherCount;
 
   const activeShichen = useMemo(
     () => SHICHEN_PERIODS.find((p) => p.id === activeShichenId) ?? SHICHEN_PERIODS[0],
@@ -287,15 +293,15 @@ export function DrinkGrandPortal({
         title: bean.title, subtitle: `${bean.lotCode} · ${bean.goldenCup.ratioLabel} / ${bean.goldenCup.waterTempCelsius}℃`,
         originLabel: `${bean.originLabel} (${bean.elevationMeters})`, liquorColorHex: bean.cremaOrLiquorHex,
         pairingReason: `${bean.tagline} 杯测风味：${bean.flavorNotes.slice(0, 3).join(" · ")}。`,
-        ctaText: "展开寻豆本纪 →", target: { hall: "coffee", csub: "monographs", specimen: bean.id },
+        ctaText: "展开豆种与产区本纪 →", target: { hall: "coffee", csub: "beans-origins", specimen: bean.id },
         footprint: coffeeBeanToFootprint(bean),
       });
       else if (drink) cards.push({
         id: drink.id, hall: "coffee", hallLabel: `☕ 咖典 · ${drink.englishTitle}`,
         title: drink.title, subtitle: `${drink.totalVolumeMl}ml · ${drink.servingTemp}`,
         originLabel: drink.originCityOrEra, liquorColorHex: drink.layers[0]?.colorHex ?? "#C86D3B",
-        pairingReason: drink.tagline, ctaText: "打开饮品萃取台 →",
-        target: { hall: "coffee", csub: "brewing", drink: drink.id },
+        pairingReason: drink.tagline, ctaText: "打开饮品分层台 →",
+        target: { hall: "coffee", csub: "beverages", drink: drink.id },
         footprint: coffeeBeverageToFootprint(drink),
       });
     }
@@ -320,33 +326,6 @@ export function DrinkGrandPortal({
       ? [...wineCards, ...cards].slice(0, 3)
       : cards.slice(0, 3);
   }, [teaBundle.monographs, wineBundle, coffeeBundle, activeShichen]);
-
-  // Flagship Tea Showcase Cards (diverse across categories when full bundle is loaded)
-  const showcaseTeas = useMemo<TeaMonograph[]>(() => {
-    const list = teaBundle.monographs;
-    if (list.length <= 8) return list;
-    const seenCats = new Set<string>();
-    const picked: TeaMonograph[] = [];
-    for (const item of list) {
-      if (!seenCats.has(item.category)) {
-        seenCats.add(item.category);
-        picked.push(item);
-      }
-      if (picked.length >= 8) break;
-    }
-    for (const item of list) {
-      if (picked.length >= 8) break;
-      if (!picked.some((p) => p.id === item.id)) {
-        picked.push(item);
-      }
-    }
-    return picked;
-  }, [teaBundle.monographs]);
-
-  function scrollToId(id: string) {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
 
   return (
     <div className="portal-promenade" data-testid="drink-grand-portal">
@@ -390,50 +369,33 @@ export function DrinkGrandPortal({
       </header>
 
       <main className="portal-container">
-        {/* Grand Atrium Manifesto */}
+        {/* Compact Grand Atrium Masthead */}
         <section className="portal-atrium-intro" aria-label="酌味饮品全集总序">
-          <div>
+          <div className="portal-atrium-copy">
             <div className="portal-atrium-eyebrow">
-              🏛️ ONE GRAND ATRIUM · THREE AUTONOMOUS PAVILIONS · 一枢三馆数字博物志
+              ONE GRAND ATRIUM · THREE AUTONOMOUS PAVILIONS · 一枢三馆数字博物志
             </div>
             <h1>
               草木风土 · 岁月曲火 · <span>烘焙金杯的三重宇宙</span>
             </h1>
             <p className="portal-atrium-desc">
-              世界三大经典饮品——中华茶、中外酒、精品咖啡，各自拥有截然不同的植物学基因、微生物/热化学工艺与器皿仪式。
-              「酌味」摒弃千篇一律的通用模板，以博物馆中庭串联三座独立美学展馆，用统一跨馆检索与品饮护照记录你的每一口风土足迹。
+              以独立美学展馆分述中华茶、中外酒与精品咖啡的风土工艺，一册品饮护照联通全馆。
             </p>
           </div>
 
-          <div className="portal-atrium-quicknav">
-            <button
-              type="button"
-              className="portal-anchor-chip"
-              onClick={() => scrollToId("portal-triptych-facades")}
-            >
-              三馆立面三联屏
-            </button>
-            <button
-              type="button"
-              className="portal-anchor-chip"
-              onClick={() => scrollToId("portal-ontology-matrix")}
-            >
-              三饮知识本体长卷
-            </button>
-            <button
-              type="button"
-              className="portal-anchor-chip"
-              onClick={() => scrollToId("portal-shichen-stream")}
-            >
-              十二时辰引饮流
-            </button>
-            <button
-              type="button"
-              className="portal-anchor-chip"
-              onClick={() => scrollToId("portal-tea-showcase")}
-            >
-              镇馆名茶速览
-            </button>
+          <div className="portal-atrium-metrics" aria-label="全馆馆藏总览">
+            <div>
+              <strong>{teaMonographCount}</strong>
+              <span>名茶本纪</span>
+            </div>
+            <div>
+              <strong>{wineTotalCount}</strong>
+              <span>中外佳酿</span>
+            </div>
+            <div>
+              <strong>{coffeeBundle.beans.length + coffeeBundle.beverages.length}</strong>
+              <span>豆种饮品</span>
+            </div>
           </div>
         </section>
 
@@ -446,18 +408,17 @@ export function DrinkGrandPortal({
           {/* 第一座大楼 · 茗典 · 中华茶馆 */}
           <article className="portal-facade tea-facade" data-testid="portal-card-tea">
             <div className="portal-facade-top">
-              <span className="portal-building-no">PAVILION I · 第一座大楼</span>
-              <span className="portal-status-pill">● 首期全量开馆</span>
+              <span className="portal-building-no">PAVILION I · 茶馆</span>
+              <span className="portal-status-pill">● 全量开馆</span>
             </div>
 
             <div className="portal-facade-motif-row">
               <div>
                 <h2 className="portal-facade-title">茗典 · 中华茶馆</h2>
-                <p className="portal-facade-subtitle">天青素宣 · 宋韵山岚 · RU-KILN CELADON</p>
+                <p className="portal-facade-subtitle">天青素宣 · 六大茶类与名山风土</p>
               </div>
 
-              {/* Custom Teacup & Distant Misty Mountain SVG Motif */}
-              <svg width="78" height="66" viewBox="0 0 78 66" fill="none" aria-hidden="true">
+              <svg width="58" height="48" viewBox="0 0 78 66" fill="none" aria-hidden="true">
                 <path
                   d="M6 34 L22 14 L36 28 L52 8 L72 34 Z"
                   fill="rgba(53, 104, 95, 0.14)"
@@ -473,36 +434,34 @@ export function DrinkGrandPortal({
                 />
                 <ellipse cx="39" cy="38" rx="19" ry="4" fill="#C9DC78" stroke="#35685F" strokeWidth="1.5" />
                 <path d="M27 58 H51" stroke="#9A5B25" strokeWidth="2.2" strokeLinecap="round" />
-                <path d="M35 28 C33 23, 37 20, 35 15" stroke="#588B57" strokeWidth="1.4" strokeLinecap="round" />
-                <path d="M43 30 C41 25, 45 22, 43 17" stroke="#588B57" strokeWidth="1.4" strokeLinecap="round" />
               </svg>
             </div>
 
             <p className="portal-facade-summary">
-              以宋代汝窑天青与宣纸墨韵构筑全量中国茶百科。横贯六大茶类与再加工花茶酶促光谱，纵览四大茶区二十座核心名山微气候沙盘、传世名茶本纪与看茶择器科学。
+              横贯 6+1 茶类发酵光谱，纵览四大茶区二十名山微气候沙盘、传世名茶本纪与看茶择器科学。
             </p>
 
             <div className="tea-stats-strip">
               <div className="tea-stat-item">
                 <strong>{teaCategoryCount} 类</strong>
-                <span>6+1 发酵谱系</span>
+                <span>发酵谱系</span>
               </div>
               <div className="tea-stat-item">
                 <strong>{teaMountainCount} 座</strong>
-                <span>名山风土沙盘</span>
+                <span>名山风土</span>
               </div>
               <div className="tea-stat-item">
                 <strong>{teaMonographCount} 款</strong>
-                <span>传世名茶本纪</span>
+                <span>名茶本纪</span>
               </div>
               <div className="tea-stat-item">
                 <strong>{teaWareCount} 器</strong>
-                <span>看茶择器图谱</span>
+                <span>茶器图谱</span>
               </div>
             </div>
 
             <div className="tea-subspace-box">
-              <span className="tea-subspace-label">FIVE SUB-GALLERIES · 直达茶馆五大分卷</span>
+              <span className="tea-subspace-label">直达五大分卷</span>
               <div className="tea-subspace-pills">
                 {TEA_SUB_PILLS.map((pill) => (
                   <button
@@ -533,18 +492,17 @@ export function DrinkGrandPortal({
           {/* 第二座大楼 · 醺典 · 中外酒馆 */}
           <article className="portal-facade wine-facade" data-testid="portal-card-wine">
             <div className="portal-facade-top">
-              <span className="portal-building-no">PAVILION II · 第二座大楼</span>
-              <span className="portal-status-pill">全境开馆 · 一院六境</span>
+              <span className="portal-building-no">PAVILION II · 酒馆</span>
+              <span className="portal-status-pill">一院六境 · {wineTotalCount} 款</span>
             </div>
 
             <div className="portal-facade-motif-row">
               <div>
                 <h2 className="portal-facade-title">醺典 · 中外酒馆</h2>
-                <p className="portal-facade-subtitle">羊脂白瓷 · 朱砂丹印 · 麦芽鎏金 · SIX WINE WINGS</p>
+                <p className="portal-facade-subtitle">白酒 · 精酿 · 黄酒 · 葡萄 · 烈酒 · 调酒</p>
               </div>
 
-              {/* Custom Pot-Still & Glencairn Glass SVG Motif */}
-              <svg width="78" height="66" viewBox="0 0 78 66" fill="none" aria-hidden="true">
+              <svg width="58" height="48" viewBox="0 0 78 66" fill="none" aria-hidden="true">
                 <path
                   d="M12 56 C12 42, 20 36, 22 28 C24 20, 22 14, 28 10 C34 6, 44 8, 50 16"
                   stroke="#D4943A"
@@ -555,33 +513,33 @@ export function DrinkGrandPortal({
                 <path
                   d="M48 22 H66 L68 38 C69 46, 63 51, 57 51 C51 51, 45 46, 46 38 Z"
                   fill="rgba(255, 244, 226, 0.06)"
-                  stroke="#EBB35E"
+                  stroke="#B5852A"
                   strokeWidth="1.6"
                 />
                 <path
                   d="M47 38 C52 40, 62 40, 67 38 C67 45, 62 49, 57 49 C52 49, 47 45, 47 38 Z"
                   fill="#7A2332"
                 />
-                <path d="M54 51 L51 58 H63 L60 51" stroke="#EBB35E" strokeWidth="1.5" />
+                <path d="M54 51 L51 58 H63 L60 51" stroke="#B5852A" strokeWidth="1.5" />
               </svg>
             </div>
 
             <p className="portal-facade-summary">
-              从羊脂白瓷中的中国白酒，到麦芽泡沫下的世界精酿，再沿冬酿米酒、葡萄风土、橡木桶陈与摩登调酒展开六套不可互换的液态文明。
+              从中国白酒十二香型与世界精酿，到冬酿黄酒、葡萄酒风土、橡木桶烈酒与经典调酒的六境全景。
             </p>
 
             <div className="wine-highlights-list">
               <div className="wine-hl-row">
                 <span>✦ 中国白酒十二香型 · 六大名酒带</span>
-                <small>{wineBundle.baijiuMonographs.length} 款本纪</small>
+                <small>{wineBundle.baijiuMonographs.length} 款</small>
               </div>
               <div className="wine-hl-row">
-                <span>✦ 中外精酿 · SRM × IBU 色苦实验室</span>
-                <small>{wineBundle.beerMonographs.length} 座酒头</small>
+                <span>✦ 中外精酿 · SRM × IBU 色苦台</span>
+                <small>{wineBundle.beerMonographs.length} 款</small>
               </div>
               <div className="wine-hl-row">
                 <span>✦ 黄酒 · 葡萄酒 · 烈酒 · 鸡尾酒</span>
-                <small>60 款白酒 · 32 款精酿 · 32 款葡萄酒 · 32 款世界烈酒 · 全境 172 款佳酿</small>
+                <small>{wineOtherCount} 款</small>
               </div>
               <div className="wine-wing-pills" aria-label="酒馆六境直达">
                 {([
@@ -607,18 +565,17 @@ export function DrinkGrandPortal({
           {/* 第三座大楼 · 咖典 · 精品咖啡馆 */}
           <article className="portal-facade coffee-facade" data-testid="portal-card-coffee">
             <div className="portal-facade-top">
-              <span className="portal-building-no">PAVILION III · 第三座大楼</span>
-              <span className="portal-status-pill">全集开馆 · 六卷大成</span>
+              <span className="portal-building-no">PAVILION III · 咖啡馆</span>
+              <span className="portal-status-pill">四大核心卷</span>
             </div>
 
             <div className="portal-facade-motif-row">
               <div>
                 <h2 className="portal-facade-title">咖典 · 精品咖啡馆</h2>
-                <p className="portal-facade-subtitle">生豆羊皮纸 · 烘焙实验室 · ROASTERY LAB</p>
+                <p className="portal-facade-subtitle">豆种产区 · 饮品全谱 · 意式设备 · 品牌</p>
               </div>
 
-              {/* Custom V60 Dripper & Coffee Cherry SVG Motif */}
-              <svg width="78" height="66" viewBox="0 0 78 66" fill="none" aria-hidden="true">
+              <svg width="58" height="48" viewBox="0 0 78 66" fill="none" aria-hidden="true">
                 <ellipse cx="22" cy="34" rx="13" ry="16" fill="rgba(178, 58, 44, 0.15)" stroke="#B23A2C" strokeWidth="1.7" />
                 <path d="M18 25 C14 28, 14 40, 18 43 C21 43, 21 25, 18 25 Z" fill="#FAF7F1" stroke="#2B1911" strokeWidth="1.4" />
                 <path d="M26 25 C30 28, 30 40, 26 43 C23 43, 23 25, 26 25 Z" fill="#FAF7F1" stroke="#2B1911" strokeWidth="1.4" />
@@ -630,27 +587,27 @@ export function DrinkGrandPortal({
             </div>
 
             <p className="portal-facade-summary">
-              从树种基因、樱桃后制与庄园风土，到寻豆本纪、意式饮品、手冲萃取、器具科学与城市浪潮生态，六卷共同构成精品咖啡完整知识闭环。
+              从全球与云南核心产区、18款饮品液态分层，到意式 7 步 SOP 锅炉设备与中外品牌招牌全图鉴。
             </p>
 
             <div className="coffee-spec-box">
               <div className="coffee-spec-line">
-                <span>世界与云南寻豆本纪</span>
-                <code>{coffeeBundle.beans.length} BEANS</code>
+                <span>① 豆种品种 · 全球及云南产区</span>
+                <code>{coffeeBundle.origins.length} 产区 · {coffeeBundle.beans.length} 豆</code>
               </div>
               <div className="coffee-spec-line">
-                <span>经典意式、奶咖与创意配方</span>
-                <code>{coffeeBundle.beverages.length} DRINKS</code>
+                <span>② 黑咖、奶咖与创意饮品全谱</span>
+                <code>{coffeeBundle.beverages.length} 款</code>
               </div>
               <div className="coffee-spec-line">
-                <span>磨豆、滤杯、意式与精密器具</span>
-                <code>{coffeeBundle.equipment.length} TOOLS</code>
+                <span>③ 意式7步SOP · 锅炉与核心设备</span>
+                <code>7 步 · {coffeeBundle.equipment.length} 器</code>
               </div>
               <div className="coffee-spec-line">
-                <span>全球咖啡带与中国云南风土</span>
-                <code>{coffeeBundle.origins.length} ORIGINS</code>
+                <span>④ 全球与中国咖啡品牌及特色款</span>
+                <code>{coffeeBundle.brands.length} 品牌</code>
               </div>
-              <div className="coffee-volume-pills" aria-label="咖典六卷直达">
+              <div className="coffee-volume-pills" aria-label="咖典四卷直达">
                 {COFFEE_SUB_PILLS.map((pill) => (
                   <button key={pill.sub} type="button" onClick={() => onNavigate({ hall: "coffee", csub: pill.sub })}>
                     {pill.label}
@@ -665,284 +622,192 @@ export function DrinkGrandPortal({
               data-testid="portal-enter-coffee"
               onClick={() => onEnterHall("coffee")}
             >
-              <span>☕ 步入精品咖啡六卷全集</span>
+              <span>☕ 步入精品咖啡馆</span>
               <span>已品 {countsByHall.coffee} 款 →</span>
             </button>
           </article>
         </section>
 
-        {/* 2. Three-Drink Ontology Matrix (三饮知识本体对照长卷) */}
-        <section id="portal-ontology-matrix" aria-label="三饮知识本体对照长卷">
-          <div className="portal-sec-header">
-            <div>
-              <span className="portal-sec-kicker">
-                THREE-DRINK ONTOLOGY SCROLL · 为什么茶、酒、咖啡绝不能套用同一张美食卡片
-              </span>
-              <h2>三饮知识本体对照长卷 · 植物基因 × 发酵热学 × 风土器皿</h2>
-            </div>
-            <span className="portal-sec-sub">
-              每一座分馆的底层数据结构皆由其物理化学本体独立推导
-            </span>
-          </div>
-
-          <div className="portal-ontology-scroll">
-            <div className="portal-ontology-head-grid">
-              <div className="portal-onto-corner">
-                <strong>ONTOLOGY AXES</strong>
-                <span>四重核心维度对照</span>
-              </div>
-              <div className="portal-onto-col-head">
-                <span className="zw-liquor-ring" style={{ background: "#35685F" }} />
-                <div>
-                  <strong>🍵 茗典 · 中华茶学</strong>
-                  <small>CAMELLIA SINENSIS · 鲜叶酶促体系</small>
-                </div>
-              </div>
-              <div className="portal-onto-col-head">
-                <span className="zw-liquor-ring" style={{ background: "#D4943A" }} />
-                <div>
-                  <strong>🥃 醺典 · 中外酒学</strong>
-                  <small>SACCHARIFICATION &amp; STILL · 曲火乙醇体系</small>
-                </div>
-              </div>
-              <div className="portal-onto-col-head">
-                <span className="zw-liquor-ring" style={{ background: "#C86D3B" }} />
-                <div>
-                  <strong>☕ 咖典 · 精品咖啡学</strong>
-                  <small>COFFEA ARABICA · 果胶热解萃取体系</small>
-                </div>
-              </div>
-            </div>
-
-            {ONTOLOGY_ROWS.map((row) => (
-              <div key={row.code} className="portal-ontology-row">
-                <div className="portal-onto-axis">
-                  <code>{row.code}</code>
-                  <strong>{row.title}</strong>
-                </div>
-                <div className="portal-onto-cell">
-                  <strong>{row.teaTitle}</strong>
-                  <p>{row.teaDesc}</p>
-                </div>
-                <div className="portal-onto-cell">
-                  <strong>{row.wineTitle}</strong>
-                  <p>{row.wineDesc}</p>
-                </div>
-                <div className="portal-onto-cell">
-                  <strong>{row.coffeeTitle}</strong>
-                  <p>{row.coffeeDesc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* 3. 「晨茶 · 午咖 · 夜酒」十二时辰引饮推荐流 */}
-        <section id="portal-shichen-stream" aria-label="晨茶午咖夜酒十二时辰引饮推荐流">
-          <div className="portal-sec-header">
-            <div>
-              <span className="portal-sec-kicker">
-                TWELVE SHICHEN RITUAL STREAM · 晨茶 · 午咖 · 夜酒的一日节律
-              </span>
-              <h2>十二时辰引饮流 · 顺应昼夜节律的跨馆风味席</h2>
-            </div>
-            <span className="portal-sec-sub">
-              切换五个时辰段，实时调取茶馆、咖啡馆与酒馆馆藏真品并一键打卡
-            </span>
-          </div>
-
-          <div className="portal-shichen-tabs" role="tablist" aria-label="十二时辰时段选择">
-            {SHICHEN_PERIODS.map((period) => {
-              const selected = period.id === activeShichen.id;
-              return (
-                <button
-                  key={period.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={selected}
-                  className={`portal-shichen-tab${selected ? " active" : ""}`}
-                  data-testid={`shichen-tab-${period.id}`}
-                  onClick={() => setActiveShichenId(period.id)}
-                >
-                  <span className="portal-shichen-time">{period.hours}</span>
-                  <strong>{period.title}</strong>
-                  <span>{period.moodKicker.split(" · ")[1]}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="portal-shichen-banner" aria-live="polite">
-            <div>
-              <span
-                style={{
-                  display: "block",
-                  fontFamily: "var(--font-mono)",
-                  fontSize: "0.71rem",
-                  color: "#9A5B25",
-                  fontWeight: 700,
-                }}
+        {/* 2. Restrained Lower Showcase: Switchable Shichen Stream / Ontology Comparison */}
+        <section id="portal-lower-showcase" className="portal-lower-showcase" aria-label="中庭导览精选">
+          <div className="portal-lower-head">
+            <div className="portal-lower-tabs" role="tablist" aria-label="中庭导览视图切换">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={lowerTab === "shichen"}
+                className={`portal-lower-tab${lowerTab === "shichen" ? " active" : ""}`}
+                onClick={() => setLowerTab("shichen")}
               >
-                {activeShichen.moodKicker} ({activeShichen.hours})
-              </span>
-              <p>{activeShichen.poeticGuidance}</p>
+                十二时辰引饮 · 跨馆风味推荐
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={lowerTab === "ontology"}
+                className={`portal-lower-tab${lowerTab === "ontology" ? " active" : ""}`}
+                onClick={() => setLowerTab("ontology")}
+              >
+                三饮知识本体对照 · 茶 × 酒 × 咖啡
+              </button>
             </div>
+            <span className="portal-sec-sub">
+              {lowerTab === "shichen"
+                ? "顺应昼夜节律，随手翻阅三馆馆藏并一键打卡"
+                : "为什么茶、酒、咖啡拥有截然不同的工艺与器皿语言"}
+            </span>
           </div>
 
-          <div className="portal-shichen-cards">
-            {shichenCards.map((card) => {
-              const tasted = isTasted(card.id);
-              const wished = isWishlisted(card.id);
-              return (
-                <article
-                  key={`${activeShichen.id}-${card.id}`}
-                  className="portal-drink-card"
-                  data-testid={`shichen-card-${card.id}`}
-                >
-                  <div className="portal-drink-card-head">
-                    <div style={{ display: "flex", alignItems: "center", gap: "0.55rem" }}>
-                      <span
-                        className="zw-liquor-ring"
-                        style={{ background: card.liquorColorHex }}
-                      />
-                      <span className={`portal-hall-tag ${card.hall}`}>{card.hallLabel}</span>
-                    </div>
-                    <small style={{ fontFamily: "var(--font-mono)", fontSize: "0.71rem", color: "#736D64" }}>
-                      {card.subtitle.split(" · ")[0]}
-                    </small>
-                  </div>
-
-                  <h3>{card.title}</h3>
-                  <span className="portal-drink-origin">📍 {card.originLabel}</span>
-                  <p className="portal-drink-reason">{card.pairingReason}</p>
-
-                  <div className="portal-drink-foot">
+          {lowerTab === "shichen" ? (
+            <div id="portal-shichen-stream">
+              <div className="portal-shichen-tabs" role="tablist" aria-label="十二时辰时段选择">
+                {SHICHEN_PERIODS.map((period) => {
+                  const selected = period.id === activeShichen.id;
+                  return (
                     <button
+                      key={period.id}
                       type="button"
-                      className="portal-jump-link"
-                      onClick={() => onNavigate(card.target)}
+                      role="tab"
+                      aria-selected={selected}
+                      className={`portal-shichen-tab${selected ? " active" : ""}`}
+                      data-testid={`shichen-tab-${period.id}`}
+                      onClick={() => setActiveShichenId(period.id)}
                     >
-                      {card.ctaText}
+                      <span className="portal-shichen-time">{period.hours}</span>
+                      <strong>{period.title}</strong>
+                      <span>{period.moodKicker.split(" · ")[1]}</span>
                     </button>
+                  );
+                })}
+              </div>
 
-                    <div className="portal-fp-btns">
-                      <button
-                        type="button"
-                        className={`portal-fp-mini${tasted ? " on" : ""}`}
-                        onClick={() => toggleTasted(card.footprint)}
-                      >
-                        {tasted ? "✓ 喝过" : "+ 喝过"}
-                      </button>
-                      <button
-                        type="button"
-                        className={`portal-fp-mini${wished ? " wish" : ""}`}
-                        onClick={() => toggleWishlist(card.footprint)}
-                      >
-                        {wished ? "★ 想喝" : "♡ 想喝"}
-                      </button>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* 4. 中华茶馆 · 镇馆名茶速览长廊 */}
-        <section id="portal-tea-showcase" aria-label="中华茶馆镇馆名茶速览长廊">
-          <div className="portal-sec-header">
-            <div>
-              <span className="portal-sec-kicker">
-                MINGDIAN FLAGSHIP MONOGRAPHS · 首期全量展馆精选名茶直通车
-              </span>
-              <h2>中华茶馆 · 镇馆名茶速览长廊</h2>
-            </div>
-            <button
-              type="button"
-              className="portal-action-btn"
-              onClick={() => onNavigate({ hall: "tea", sub: "monographs" })}
-            >
-              查阅全部名茶本纪 ({teaBundle.monographs.length}) →
-            </button>
-          </div>
-
-          <div className="portal-tea-gallery">
-            {showcaseTeas.map((item) => {
-              const catMeta = TEA_CATEGORY_SHORT_META[item.category];
-              const fp = teaMonographToFootprint(item);
-              const tasted = isTasted(item.id);
-              const wished = isWishlisted(item.id);
-
-              return (
-                <article
-                  key={item.id}
-                  className="portal-tea-showcase-card"
-                  data-testid={`portal-showcase-tea-${item.id}`}
-                  onClick={() =>
-                    onNavigate({ hall: "tea", sub: "monographs", cat: item.category, tea: item.id })
-                  }
-                >
-                  <div className="portal-tea-card-top">
-                    <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                      <span
-                        className="zw-liquor-ring"
-                        style={{ background: item.liquorColorHex }}
-                      />
-                      <span className="portal-hall-tag tea">
-                        {catMeta?.shortLabel ?? item.category}
-                      </span>
-                    </div>
-                    <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.72rem", color: "#68736D" }}>
-                      {item.provinceLabel} · {item.brewing.tempCelsius}℃
-                    </span>
-                  </div>
-
-                  <h3>{item.title}</h3>
-                  <span style={{ fontSize: "0.77rem", color: "#68736D" }}>
-                    {item.originCore}
+              <div className="portal-shichen-banner" aria-live="polite">
+                <div>
+                  <span
+                    style={{
+                      display: "block",
+                      fontFamily: "var(--font-mono)",
+                      fontSize: "0.71rem",
+                      color: "#9A5B25",
+                      fontWeight: 700,
+                    }}
+                  >
+                    {activeShichen.moodKicker} ({activeShichen.hours})
                   </span>
+                  <p>{activeShichen.poeticGuidance}</p>
+                </div>
+              </div>
 
-                  <p style={{ fontSize: "0.81rem", color: "#3A433E", lineHeight: 1.56 }}>
-                    {item.tagline}
-                  </p>
+              <div className="portal-shichen-cards">
+                {shichenCards.map((card) => {
+                  const tasted = isTasted(card.id);
+                  const wished = isWishlisted(card.id);
+                  return (
+                    <article
+                      key={`${activeShichen.id}-${card.id}`}
+                      className="portal-drink-card"
+                      data-testid={`shichen-card-${card.id}`}
+                    >
+                      <div className="portal-drink-card-head">
+                        <div style={{ display: "flex", alignItems: "center", gap: "0.55rem" }}>
+                          <span
+                            className="zw-liquor-ring"
+                            style={{ background: card.liquorColorHex }}
+                          />
+                          <span className={`portal-hall-tag ${card.hall}`}>{card.hallLabel}</span>
+                        </div>
+                        <small style={{ fontFamily: "var(--font-mono)", fontSize: "0.71rem", color: "#736D64" }}>
+                          {card.subtitle.split(" · ")[0]}
+                        </small>
+                      </div>
 
-                  <div className="portal-tea-aromas">
-                    {item.aromaNotes.slice(0, 3).map((note) => (
-                      <span key={note} className="portal-aroma-pill">
-                        {note}
-                      </span>
-                    ))}
+                      <h3>{card.title}</h3>
+                      <span className="portal-drink-origin">📍 {card.originLabel}</span>
+                      <p className="portal-drink-reason">{card.pairingReason}</p>
+
+                      <div className="portal-drink-foot">
+                        <button
+                          type="button"
+                          className="portal-jump-link"
+                          onClick={() => onNavigate(card.target)}
+                        >
+                          {card.ctaText}
+                        </button>
+
+                        <div className="portal-fp-btns">
+                          <button
+                            type="button"
+                            className={`portal-fp-mini${tasted ? " on" : ""}`}
+                            onClick={() => toggleTasted(card.footprint)}
+                          >
+                            {tasted ? "✓ 喝过" : "+ 喝过"}
+                          </button>
+                          <button
+                            type="button"
+                            className={`portal-fp-mini${wished ? " wish" : ""}`}
+                            onClick={() => toggleWishlist(card.footprint)}
+                          >
+                            {wished ? "★ 想喝" : "♡ 想喝"}
+                          </button>
+                        </div>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </div>
+          ) : (
+            <div id="portal-ontology-matrix" className="portal-ontology-scroll">
+              <div className="portal-ontology-head-grid">
+                <div className="portal-onto-corner">
+                  <strong>ONTOLOGY AXES</strong>
+                  <span>四重维度对照</span>
+                </div>
+                <div className="portal-onto-col-head">
+                  <span className="zw-liquor-ring" style={{ background: "#35685F" }} />
+                  <div>
+                    <strong>🍵 茗典 · 中华茶学</strong>
+                    <small>鲜叶酶促体系</small>
                   </div>
-
-                  <div className="portal-drink-foot">
-                    <span className="portal-jump-link">进入名茶本纪 →</span>
-                    <div className="portal-fp-btns">
-                      <button
-                        type="button"
-                        className={`portal-fp-mini${tasted ? " on" : ""}`}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          toggleTasted(fp);
-                        }}
-                      >
-                        {tasted ? "✓ 喝过" : "+ 喝过"}
-                      </button>
-                      <button
-                        type="button"
-                        className={`portal-fp-mini${wished ? " wish" : ""}`}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          toggleWishlist(fp);
-                        }}
-                      >
-                        {wished ? "★ 想喝" : "♡ 想喝"}
-                      </button>
-                    </div>
+                </div>
+                <div className="portal-onto-col-head">
+                  <span className="zw-liquor-ring" style={{ background: "#D4943A" }} />
+                  <div>
+                    <strong>🥃 醺典 · 中外酒学</strong>
+                    <small>曲火乙醇体系</small>
                   </div>
-                </article>
-              );
-            })}
-          </div>
+                </div>
+                <div className="portal-onto-col-head">
+                  <span className="zw-liquor-ring" style={{ background: "#C86D3B" }} />
+                  <div>
+                    <strong>☕ 咖典 · 精品咖啡学</strong>
+                    <small>果胶热解萃取体系</small>
+                  </div>
+                </div>
+              </div>
+
+              {ONTOLOGY_ROWS.map((row) => (
+                <div key={row.code} className="portal-ontology-row">
+                  <div className="portal-onto-axis">
+                    <code>{row.code}</code>
+                    <strong>{row.title}</strong>
+                  </div>
+                  <div className="portal-onto-cell">
+                    <strong>{row.teaTitle}</strong>
+                    <p>{row.teaDesc}</p>
+                  </div>
+                  <div className="portal-onto-cell">
+                    <strong>{row.wineTitle}</strong>
+                    <p>{row.wineDesc}</p>
+                  </div>
+                  <div className="portal-onto-cell">
+                    <strong>{row.coffeeTitle}</strong>
+                    <p>{row.coffeeDesc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </section>
       </main>
     </div>

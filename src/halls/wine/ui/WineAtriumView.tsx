@@ -19,14 +19,14 @@ export function WineAtriumView({
   }> = [
     {
       wing: "baijiu",
-      thesis: "固态谷物蒸馏 · 羊脂白瓷与朱砂陶坛",
+      thesis: "固态谷物蒸馏 · 玄釉黑陶与朱砂曲印",
       count: bundle.baijiuMonographs.length,
       picks: bundle.baijiuMonographs.slice(0, 3),
       spaces: ["十二香型", "河谷产区", "名酒本纪", "固态匠艺", "中华酒器"],
     },
     {
       wing: "beer",
-      thesis: "麦芽与酒花酿造 · 奶油泡沫与翠绿鲜香",
+      thesis: "麦芽与酒花酿造 · 暗橡木酒馆与铜釜泡沫",
       count: bundle.beerMonographs.length,
       picks: bundle.beerMonographs.slice(0, 3),
       spaces: ["酵母谱系", "SRM×IBU色苦仪", "精酿酒单", "酿造杯型"],
@@ -64,7 +64,7 @@ export function WineAtriumView({
   return (
     <div className="wine-atrium">
       <section className="wine-atrium-hero">
-        <span className="wine-eyebrow">一院六境 · 酒之总门厅</span>
+        <span className="wine-eyebrow">XUNDIAN CELLAR · 暗夜酒窖 · 六境酒典</span>
         <h1>酒不是一种饮料，而是六套文明的液态方法</h1>
         <p>
           白酒以谷物固态发酵后蒸馏，啤酒让麦芽与酒花共同酿造；黄酒依靠米、曲的双边复式发酵，

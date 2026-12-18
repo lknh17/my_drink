@@ -1,272 +1,226 @@
 @import "maplibre-gl/dist/maplibre-gl.css";
 
 /* ==========================================================================
-   「酌味 · 饮品全集」Bespoke Multi-Hall Design Token Engine
-   一枢三馆：总门户 (portal) · 中华茶馆 (tea) · 中外酒馆 (wine) · 精品咖啡馆 (coffee)
+   Three Independent Visual Universes:
+     1. [data-hall="tea"]    茗典 · 中华茶志 — 宋画天青 · 宣纸竹韵（暖白古典书卷）
+     2. [data-hall="wine"]   醺典 · 中外酒志 — 暗夜酒窖 · 鎏金琥珀（极暗黑金剧场）
+     3. [data-hall="coffee"] 咖典 · 精品咖啡志 — 北欧烘豆局 · 瑞士工业台（冷白黑框橘蓝）
    ========================================================================== */
 
 :root,
-[data-hall="portal"] {
-  --bg-paper: #F6F3EC;
-  --bg-card: #FCFBF7;
-  --bg-surface: #ECE7DC;
-  --bg-surface-hover: #E2DBCD;
-  --bg-elevated: rgba(252, 251, 247, 0.94);
+[data-hall="tea"] {
+  --bg-paper: #F5F2E8;
+  --bg-card: #FCFBF6;
+  --bg-surface: #ECE8DB;
+  --bg-surface-hover: #E2DCCB;
+  --bg-elevated: rgba(252, 251, 246, 0.95);
 
-  --ink-primary: #1C1B19;
-  --ink-secondary: #43403B;
-  --ink-muted: #736D64;
-  --ink-faint: #9E978C;
+  --ink-primary: #1B2420;
+  --ink-secondary: #38433D;
+  --ink-muted: #66736C;
+  --ink-faint: #929D96;
 
-  --accent-primary: #35685F;
-  --accent-primary-soft: rgba(53, 104, 95, 0.12);
+  --accent-primary: #2D665C;
+  --accent-primary-soft: rgba(45, 102, 92, 0.12);
   --accent-secondary: #9A5B25;
   --accent-secondary-soft: rgba(154, 91, 37, 0.12);
-  --accent-seal: #A6402C;
-  --accent-seal-soft: rgba(166, 64, 44, 0.12);
+  --accent-seal: #B23E29;
+  --accent-seal-soft: rgba(178, 62, 41, 0.12);
   --accent-fresh: #588B57;
 
-  --border-subtle: #DFD9CA;
-  --border-strong: #C8BFAE;
-  --border-accent: rgba(53, 104, 95, 0.36);
+  --border-subtle: #DDD7C7;
+  --border-strong: #C4BBA8;
+  --border-accent: rgba(45, 102, 92, 0.38);
 
-  --modal-backdrop: rgba(24, 22, 19, 0.56);
-  --shadow-sm: 0 2px 8px rgba(28, 27, 25, 0.05);
-  --shadow-md: 0 8px 24px rgba(28, 27, 25, 0.09);
-  --shadow-lg: 0 18px 44px rgba(28, 27, 25, 0.16);
+  --modal-backdrop: rgba(20, 27, 24, 0.56);
+  --shadow-sm: 0 2px 10px rgba(27, 36, 32, 0.05);
+  --shadow-md: 0 8px 26px rgba(27, 36, 32, 0.09);
+  --shadow-lg: 0 18px 46px rgba(27, 36, 32, 0.16);
 
-  --font-serif: "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", "PMingLiU", Georgia, serif;
-  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", Georgia, serif;
+  --font-heading: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
 
   --radius-xs: 4px;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 18px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
 }
 
-/* 第一座大楼：「茗典 · 中华茶馆」— 天青素宣 · 宋韵山岚 */
-[data-hall="tea"] {
-  --bg-paper: #F7F5EE;
-  --bg-card: #FCFBF7;
-  --bg-surface: #EFECE2;
-  --bg-surface-hover: #E5E0D2;
-  --bg-elevated: rgba(252, 251, 247, 0.95);
-
-  --ink-primary: #1E2421;
-  --ink-secondary: #3A433E;
-  --ink-muted: #68736D;
-  --ink-faint: #949E98;
-
-  --accent-primary: #35685F;
-  --accent-primary-soft: rgba(53, 104, 95, 0.12);
-  --accent-secondary: #9A5B25;
-  --accent-secondary-soft: rgba(154, 91, 37, 0.12);
-  --accent-seal: #A6402C;
-  --accent-seal-soft: rgba(166, 64, 44, 0.12);
-  --accent-fresh: #588B57;
-
-  --border-subtle: #DFDACB;
-  --border-strong: #C7BFAE;
-  --border-accent: rgba(53, 104, 95, 0.38);
-
-  --modal-backdrop: rgba(22, 28, 25, 0.56);
-}
-
-/* 第二座大楼：「醺典 · 中外酒馆」门厅 — 曲米素宣 · 陶金丹砂 */
+/* ==========================================================================
+   WORLD 02 · 「醺典 · 中外酒志」— 暗夜酒窖 · 鎏金琥珀 (Nocturnal Obsidian Cellar)
+   ========================================================================== */
 [data-hall="wine"] {
-  --bg-paper: #F7F3EB;
-  --bg-card: #FDFBF7;
-  --bg-surface: #EEE7DA;
-  --bg-surface-hover: #E4D9C8;
-  --bg-elevated: rgba(253, 251, 247, 0.95);
-  --ink-primary: #1D1A17;
-  --ink-secondary: #494039;
-  --ink-muted: #776B60;
-  --ink-faint: #A09589;
-  --accent-primary: #A62121;
-  --accent-primary-soft: rgba(166, 33, 33, 0.12);
-  --accent-secondary: #B87B2E;
-  --accent-secondary-soft: rgba(184, 123, 46, 0.13);
-  --accent-seal: #A62121;
-  --accent-seal-soft: rgba(166, 33, 33, 0.12);
-  --accent-fresh: #6E7845;
-  --border-subtle: #DED5C6;
-  --border-strong: #C8B9A4;
-  --border-accent: rgba(166, 33, 33, 0.38);
-  --modal-backdrop: rgba(29, 26, 23, 0.58);
-  --shadow-sm: 0 2px 8px rgba(29, 26, 23, 0.06);
-  --shadow-md: 0 10px 28px rgba(29, 26, 23, 0.11);
-  --shadow-lg: 0 20px 52px rgba(29, 26, 23, 0.18);
+  --bg-paper: #0D0B0A;
+  --bg-primary: #0D0B0A;
+  --bg-card: #171311;
+  --bg-surface: #211B17;
+  --bg-surface-hover: #2C231D;
+  --bg-elevated: rgba(18, 14, 12, 0.94);
+
+  --ink-primary: #F4EAE0;
+  --ink-secondary: #D4C3B0;
+  --ink-muted: #9B8A79;
+  --ink-faint: #6D5E50;
+
+  --accent-primary: #E0A64B;
+  --accent-primary-soft: rgba(224, 166, 75, 0.16);
+  --accent-soft: rgba(224, 166, 75, 0.14);
+  --accent-secondary: #C93B55;
+  --accent-secondary-soft: rgba(201, 59, 85, 0.18);
+  --accent-seal: #C93B55;
+  --accent-seal-soft: rgba(201, 59, 85, 0.2);
+  --accent-fresh: #E0A64B;
+
+  --border-subtle: rgba(224, 166, 75, 0.18);
+  --border-strong: rgba(224, 166, 75, 0.38);
+  --border-accent: rgba(224, 166, 75, 0.62);
+
+  --modal-backdrop: rgba(4, 3, 3, 0.8);
+  --shadow-sm: 0 3px 12px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.62);
+  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.78);
+
+  --font-serif: "Cormorant Garamond", "Noto Serif SC", "Songti SC", Georgia, serif;
+  --font-heading: "Cormorant Garamond", "Noto Serif SC", "Songti SC", Georgia, serif;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Menlo, monospace;
+
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-xl: 6px;
 }
 
 [data-hall="wine"][data-wine-wing="baijiu"] {
-  --bg-paper: #FAF8F4;
-  --bg-card: #FDFBF7;
-  --bg-surface: #F1ECE2;
-  --bg-surface-hover: #E7DED0;
-  --bg-elevated: rgba(253, 251, 247, 0.96);
-  --ink-primary: #1C1917;
-  --ink-secondary: #493C34;
-  --ink-muted: #78675C;
-  --ink-faint: #A18F82;
-  --accent-primary: #A62121;
-  --accent-primary-soft: rgba(166, 33, 33, 0.12);
-  --accent-secondary: #7C4D34;
-  --accent-secondary-soft: rgba(124, 77, 52, 0.13);
-  --accent-seal: #A62121;
-  --accent-seal-soft: rgba(166, 33, 33, 0.12);
-  --accent-fresh: #B5852A;
-  --border-subtle: #E3DCD1;
-  --border-strong: #CDBDAA;
-  --border-accent: rgba(181, 133, 42, 0.48);
+  --bg-paper: #110C0B;
+  --bg-primary: #110C0B;
+  --bg-card: #1B1311;
+  --bg-surface: #261A17;
+  --bg-surface-hover: #33221E;
+  --accent-primary: #E14B42;
+  --accent-primary-soft: rgba(225, 75, 66, 0.18);
+  --accent-soft: rgba(225, 75, 66, 0.16);
+  --accent-secondary: #DFB15B;
+  --border-subtle: rgba(223, 177, 91, 0.2);
+  --border-strong: rgba(223, 177, 91, 0.4);
 }
 
 [data-hall="wine"][data-wine-wing="beer"] {
-  --bg-paper: #FBF6EC;
-  --bg-card: #FFFFFF;
-  --bg-surface: #F2E6CF;
-  --bg-surface-hover: #E8D6B5;
-  --bg-elevated: rgba(255, 255, 255, 0.95);
-  --ink-primary: #261B14;
-  --ink-secondary: #54402F;
-  --ink-muted: #796954;
-  --ink-faint: #A4947E;
-  --accent-primary: #3A6B34;
-  --accent-primary-soft: rgba(58, 107, 52, 0.13);
-  --accent-secondary: #C8781E;
-  --accent-secondary-soft: rgba(200, 120, 30, 0.14);
-  --accent-seal: #3A6B34;
-  --accent-seal-soft: rgba(58, 107, 52, 0.13);
-  --accent-fresh: #C8781E;
-  --border-subtle: #E8DCC7;
-  --border-strong: #CFB98F;
-  --border-accent: rgba(58, 107, 52, 0.42);
+  --bg-paper: #10130E;
+  --bg-primary: #10130E;
+  --bg-card: #181D15;
+  --bg-surface: #22291E;
+  --bg-surface-hover: #2C3527;
+  --accent-primary: #E49A3A;
+  --accent-primary-soft: rgba(228, 154, 58, 0.18);
+  --accent-soft: rgba(228, 154, 58, 0.16);
+  --accent-secondary: #68B85D;
+  --border-subtle: rgba(228, 154, 58, 0.2);
+  --border-strong: rgba(228, 154, 58, 0.4);
 }
 
 [data-hall="wine"][data-wine-wing="huangjiu"] {
-  --bg-paper: #F6F1E7;
-  --bg-card: #FCF9F2;
-  --bg-surface: #EDE2D0;
-  --bg-surface-hover: #E2D2BA;
-  --bg-elevated: rgba(252, 249, 242, 0.95);
-  --ink-primary: #23201D;
-  --ink-secondary: #51443A;
-  --ink-muted: #7A695B;
-  --ink-faint: #A18F7E;
-  --accent-primary: #8F3D2E;
-  --accent-primary-soft: rgba(143, 61, 46, 0.13);
-  --accent-secondary: #9E5A24;
-  --accent-secondary-soft: rgba(158, 90, 36, 0.14);
-  --accent-seal: #8F3D2E;
-  --accent-seal-soft: rgba(143, 61, 46, 0.13);
-  --accent-fresh: #9E5A24;
-  --border-subtle: #DED2C0;
-  --border-strong: #C6AD8F;
-  --border-accent: rgba(143, 61, 46, 0.42);
+  --bg-paper: #140F0C;
+  --bg-primary: #140F0C;
+  --bg-card: #1F1712;
+  --bg-surface: #2A1F18;
+  --bg-surface-hover: #36281F;
+  --accent-primary: #D96846;
+  --accent-primary-soft: rgba(217, 104, 70, 0.18);
+  --accent-soft: rgba(217, 104, 70, 0.16);
+  --accent-secondary: #E0A64B;
+  --border-subtle: rgba(224, 166, 75, 0.22);
+  --border-strong: rgba(224, 166, 75, 0.42);
 }
 
 [data-hall="wine"][data-wine-wing="grape"] {
-  --bg-paper: #F8F4EE;
-  --bg-card: #FEFCF8;
-  --bg-surface: #EEE5DB;
-  --bg-surface-hover: #E4D7CA;
-  --bg-elevated: rgba(254, 252, 248, 0.95);
-  --ink-primary: #281B1D;
-  --ink-secondary: #503B3F;
-  --ink-muted: #79676A;
-  --ink-faint: #A29395;
-  --accent-primary: #6E1D2C;
-  --accent-primary-soft: rgba(110, 29, 44, 0.13);
-  --accent-secondary: #C6A45C;
-  --accent-secondary-soft: rgba(198, 164, 92, 0.15);
-  --accent-seal: #6E1D2C;
-  --accent-seal-soft: rgba(110, 29, 44, 0.13);
-  --accent-fresh: #4A6141;
-  --border-subtle: #E0D5CA;
-  --border-strong: #C9B7A6;
-  --border-accent: rgba(110, 29, 44, 0.42);
+  --bg-paper: #140B0E;
+  --bg-primary: #140B0E;
+  --bg-card: #1F1216;
+  --bg-surface: #2A181D;
+  --bg-surface-hover: #372027;
+  --accent-primary: #D44762;
+  --accent-primary-soft: rgba(212, 71, 98, 0.2);
+  --accent-soft: rgba(212, 71, 98, 0.16);
+  --accent-secondary: #DEC07A;
+  --border-subtle: rgba(222, 192, 122, 0.2);
+  --border-strong: rgba(222, 192, 122, 0.42);
 }
 
 [data-hall="wine"][data-wine-wing="spirits"] {
-  --bg-paper: #13100E;
-  --bg-card: #1E1815;
-  --bg-surface: #27201C;
-  --bg-surface-hover: #332924;
-  --bg-elevated: rgba(30, 24, 21, 0.95);
-  --ink-primary: #F5EDE2;
-  --ink-secondary: #D4C5B4;
-  --ink-muted: #9E8E7E;
-  --ink-faint: #6F6154;
-  --accent-primary: #D4943A;
-  --accent-primary-soft: rgba(212, 148, 58, 0.16);
-  --accent-secondary: #B86B43;
-  --accent-secondary-soft: rgba(184, 107, 67, 0.16);
-  --accent-seal: #B86B43;
-  --accent-seal-soft: rgba(184, 107, 67, 0.2);
-  --accent-fresh: #D4943A;
-  --border-subtle: rgba(212, 148, 58, 0.18);
-  --border-strong: rgba(212, 148, 58, 0.34);
-  --border-accent: rgba(212, 148, 58, 0.52);
-  --modal-backdrop: rgba(8, 6, 5, 0.76);
-  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.48);
-  --shadow-lg: 0 20px 52px rgba(0, 0, 0, 0.65);
+  --bg-paper: #100C0A;
+  --bg-primary: #100C0A;
+  --bg-card: #1B1410;
+  --bg-surface: #251C16;
+  --bg-surface-hover: #31251D;
+  --accent-primary: #E3A042;
+  --accent-primary-soft: rgba(227, 160, 66, 0.18);
+  --accent-soft: rgba(227, 160, 66, 0.16);
+  --accent-secondary: #CC7A4E;
+  --border-subtle: rgba(227, 160, 66, 0.2);
+  --border-strong: rgba(227, 160, 66, 0.42);
 }
 
 [data-hall="wine"][data-wine-wing="cocktails"] {
-  --bg-paper: #10181B;
-  --bg-card: #192327;
-  --bg-surface: #223036;
-  --bg-surface-hover: #2B3C42;
-  --bg-elevated: rgba(25, 35, 39, 0.95);
-  --ink-primary: #F3EEE4;
-  --ink-secondary: #D2C7B7;
-  --ink-muted: #96A2A0;
-  --ink-faint: #687779;
-  --accent-primary: #B8333A;
-  --accent-primary-soft: rgba(184, 51, 58, 0.18);
-  --accent-secondary: #CFA15A;
-  --accent-secondary-soft: rgba(207, 161, 90, 0.17);
-  --accent-seal: #B8333A;
-  --accent-seal-soft: rgba(184, 51, 58, 0.2);
-  --accent-fresh: #4E8A76;
-  --border-subtle: rgba(207, 161, 90, 0.17);
-  --border-strong: rgba(207, 161, 90, 0.34);
-  --border-accent: rgba(207, 161, 90, 0.54);
-  --modal-backdrop: rgba(5, 9, 11, 0.78);
-  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.36);
-  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.5);
-  --shadow-lg: 0 20px 52px rgba(0, 0, 0, 0.68);
+  --bg-paper: #0B1417;
+  --bg-primary: #0B1417;
+  --bg-card: #132025;
+  --bg-surface: #1B2C32;
+  --bg-surface-hover: #243941;
+  --accent-primary: #DBAF65;
+  --accent-primary-soft: rgba(219, 175, 101, 0.18);
+  --accent-soft: rgba(219, 175, 101, 0.15);
+  --accent-secondary: #D94A52;
+  --border-subtle: rgba(219, 175, 101, 0.2);
+  --border-strong: rgba(219, 175, 101, 0.42);
 }
 
-/* 第三座大楼：「咖典 · 精品咖啡馆」— 生豆羊皮纸 · 烘焙实验室 */
+/* ==========================================================================
+   WORLD 03 · 「咖典 · 精品咖啡志」— 北欧工业烘豆局 · 瑞士包豪斯实验台
+   ========================================================================== */
 [data-hall="coffee"] {
-  --bg-paper: #F4EFE6;
-  --bg-card: #FAF7F1;
-  --bg-surface: #EAE2D3;
-  --bg-surface-hover: #DFD4C0;
-  --bg-elevated: rgba(250, 247, 241, 0.95);
+  --bg-paper: #F4F6F9;
+  --bg-card: #FFFFFF;
+  --bg-surface: #E9EEF4;
+  --bg-surface-hover: #DCE3EE;
+  --bg-elevated: rgba(255, 255, 255, 0.96);
 
-  --ink-primary: #2B1911;
-  --ink-secondary: #4E3529;
-  --ink-muted: #7D6355;
-  --ink-faint: #A68E80;
+  --ink-primary: #111315;
+  --ink-secondary: #2F3742;
+  --ink-muted: #5C6675;
+  --ink-faint: #8D98A8;
 
-  --accent-primary: #C86D3B;
-  --accent-primary-soft: rgba(200, 109, 59, 0.13);
-  --accent-secondary: #2C6E63;
-  --accent-secondary-soft: rgba(44, 110, 99, 0.12);
-  --accent-seal: #B23A2C;
-  --accent-seal-soft: rgba(178, 58, 44, 0.13);
-  --accent-fresh: #2C6E63;
+  --accent-primary: #EB4F1C;
+  --accent-primary-soft: rgba(235, 79, 28, 0.12);
+  --accent-secondary: #1554C0;
+  --accent-secondary-soft: rgba(21, 84, 192, 0.11);
+  --accent-seal: #EB4F1C;
+  --accent-seal-soft: rgba(235, 79, 28, 0.13);
+  --accent-fresh: #1554C0;
 
-  --border-subtle: #DCD0BC;
-  --border-strong: #C4B399;
-  --border-accent: rgba(200, 109, 59, 0.4);
+  --border-subtle: #CFD6E0;
+  --border-strong: #111315;
+  --border-accent: #EB4F1C;
 
-  --modal-backdrop: rgba(34, 21, 15, 0.58);
+  --modal-backdrop: rgba(11, 15, 22, 0.68);
+  --shadow-sm: 2px 2px 0 #111315;
+  --shadow-md: 4px 4px 0 #111315;
+  --shadow-lg: 8px 8px 0 #111315;
+
+  --font-serif: "Space Grotesk", "Noto Sans SC", "PingFang SC", -apple-system, sans-serif;
+  --font-heading: "Space Grotesk", "Noto Sans SC", "PingFang SC", -apple-system, sans-serif;
+  --font-sans: "Noto Sans SC", "PingFang SC", "Helvetica Neue", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+
+  --radius-xs: 0px;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 3px;
+  --radius-xl: 4px;
 }
 
 /* ==========================================================================
@@ -303,10 +257,18 @@ h4,
 h5,
 h6 {
   margin: 0;
-  font-family: var(--font-serif);
+  font-family: var(--font-heading, var(--font-serif));
   color: var(--ink-primary);
-  line-height: 1.3;
+  line-height: 1.28;
   letter-spacing: 0.015em;
+}
+
+[data-hall="coffee"] h1,
+[data-hall="coffee"] h2,
+[data-hall="coffee"] h3,
+[data-hall="coffee"] h4 {
+  letter-spacing: -0.02em;
+  font-weight: 800;
 }
 
 p {
@@ -341,7 +303,6 @@ img {
   flex-direction: column;
   background-color: var(--bg-paper);
   color: var(--ink-primary);
-  transition: background-color 0.28s ease, color 0.24s ease;
 }
 
 .zw-app button,
@@ -351,20 +312,21 @@ img {
 }
 
 /* ==========================================================================
-   Shared Seals, Liquor Color Rings & Topbar Primitives
+   Shared Seals, Liquor Color Rings & Primitives
    ========================================================================== */
 
 .zw-seal {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
+  min-width: 38px;
   height: 38px;
+  padding: 0 0.35rem;
   background: var(--accent-seal);
   color: #FCFBF7;
-  font-family: var(--font-serif);
+  font-family: var(--font-heading, var(--font-serif));
   font-weight: 700;
-  font-size: 0.98rem;
+  font-size: 0.94rem;
   letter-spacing: 0.05em;
   border-radius: var(--radius-xs);
   border: 1.5px solid rgba(252, 251, 247, 0.85);
@@ -372,13 +334,30 @@ img {
   flex-shrink: 0;
 }
 
+[data-hall="wine"] .zw-seal {
+  background: linear-gradient(145deg, #271E17, #140F0D);
+  color: var(--accent-primary);
+  border: 1px solid var(--accent-primary);
+  box-shadow: inset 0 0 0 2px rgba(224, 166, 75, 0.24), 0 4px 14px rgba(0, 0, 0, 0.6);
+}
+
+[data-hall="coffee"] .zw-seal {
+  background: #111315;
+  color: #FFFFFF;
+  border: 2px solid #111315;
+  box-shadow: 3px 3px 0 #EB4F1C;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  border-radius: 0;
+}
+
 .zw-seal-sm {
+  min-width: 28px;
   width: 28px;
   height: 28px;
   font-size: 0.8rem;
 }
 
-/* 俯视白瓷茶盏/品饮杯汤色色环 */
 .zw-liquor-ring {
   display: inline-block;
   width: 22px;
@@ -387,6 +366,17 @@ img {
   border: 2.5px solid #FCFBF7;
   box-shadow: 0 0 0 1px var(--border-strong), inset 0 2px 5px rgba(0, 0, 0, 0.18);
   flex-shrink: 0;
+}
+
+[data-hall="wine"] .zw-liquor-ring {
+  border-color: #2B221D;
+  box-shadow: 0 0 0 1.5px rgba(224, 166, 75, 0.5), inset 0 2px 5px rgba(0, 0, 0, 0.45);
+}
+
+[data-hall="coffee"] .zw-liquor-ring {
+  border-radius: 2px;
+  border: 2px solid #111315;
+  box-shadow: none;
 }
 
 .zw-topbar {
@@ -419,7 +409,7 @@ img {
 }
 
 .zw-topbar-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-heading, var(--font-serif));
   font-size: 1.08rem;
   font-weight: 700;
   color: var(--ink-primary);
@@ -463,14 +453,14 @@ img {
   padding: 0.08rem 0.36rem;
   font-size: 0.72rem;
   font-family: var(--font-mono);
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   color: var(--ink-muted);
 }
 
 /* ==========================================================================
-   Cross-Hall Modal System (GlobalSearchModal & DrinkPassportModal)
+   Modal System (Search & Tasting Ledger) — Adapts to Each Hall World
    ========================================================================== */
 
 .zw-modal-backdrop {
@@ -478,7 +468,7 @@ img {
   inset: 0;
   z-index: 120;
   background: var(--modal-backdrop);
-  backdrop-filter: blur(5px);
+  backdrop-filter: blur(6px);
   display: flex;
   align-items: flex-start;
   justify-content: center;
@@ -499,6 +489,17 @@ img {
   overflow: hidden;
 }
 
+[data-hall="wine"] .zw-modal-dialog {
+  border: 1px solid rgba(224, 166, 75, 0.45);
+  box-shadow: 0 0 0 1px rgba(224, 166, 75, 0.14), 0 28px 70px rgba(0, 0, 0, 0.85);
+}
+
+[data-hall="coffee"] .zw-modal-dialog {
+  border: 2px solid #111315;
+  border-radius: 0;
+  box-shadow: 8px 8px 0 #111315;
+}
+
 .zw-modal-dialog.zw-search-dialog {
   width: min(820px, 100%);
 }
@@ -511,6 +512,29 @@ img {
   padding: 1.05rem 1.35rem;
   background: var(--bg-surface);
   border-bottom: 1px solid var(--border-subtle);
+}
+
+[data-hall="coffee"] .zw-modal-header {
+  background: #111315;
+  color: #FFFFFF;
+  border-bottom: 2px solid #111315;
+}
+
+[data-hall="coffee"] .zw-modal-header h2,
+[data-hall="coffee"] .zw-modal-header h3 {
+  color: #FFFFFF;
+}
+
+[data-hall="coffee"] .zw-modal-header .zw-modal-kicker {
+  color: #FF8A5C;
+}
+
+[data-hall="coffee"] .zw-modal-header .zw-modal-close {
+  background: #FFFFFF;
+  color: #111315;
+  border: 1.5px solid #FFFFFF;
+  font-family: var(--font-mono);
+  font-weight: 700;
 }
 
 .zw-modal-header-left {
@@ -603,11 +627,39 @@ img {
   font-size: 0.8rem;
 }
 
+[data-hall="wine"] .zw-chip {
+  border-radius: 2px;
+  border-color: rgba(224, 166, 75, 0.26);
+}
+
+[data-hall="coffee"] .zw-chip {
+  border-radius: 0;
+  border: 1.5px solid #111315;
+  background: #FFFFFF;
+  color: #111315;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
 .zw-chip:hover,
 .zw-chip.on {
   background: var(--accent-primary);
   border-color: var(--accent-primary);
   color: #FCFBF7;
+}
+
+[data-hall="wine"] .zw-chip:hover,
+[data-hall="wine"] .zw-chip.on {
+  color: #140F0B;
+  font-weight: 700;
+}
+
+[data-hall="coffee"] .zw-chip:hover,
+[data-hall="coffee"] .zw-chip.on {
+  background: #111315;
+  border-color: #111315;
+  color: #FFFFFF;
 }
 
 .zw-search-results {
@@ -629,6 +681,11 @@ img {
   background: var(--bg-paper);
   text-align: left;
   cursor: pointer;
+}
+
+[data-hall="coffee"] .zw-search-item {
+  border: 1.5px solid #111315;
+  background: #FFFFFF;
 }
 
 .zw-search-item:hover,
@@ -658,14 +715,14 @@ img {
 }
 
 .zw-search-item-title-row strong {
-  font-family: var(--font-serif);
+  font-family: var(--font-heading, var(--font-serif));
   font-size: 0.98rem;
 }
 
 .zw-search-badge {
   font-size: 0.72rem;
   padding: 0.1rem 0.45rem;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   border: 1px solid var(--border-strong);
   color: var(--ink-secondary);
   background: var(--bg-card);
@@ -705,13 +762,20 @@ img {
   gap: 0.22rem;
 }
 
+[data-hall="coffee"] .zw-stat-card {
+  border: 2px solid #111315;
+  background: #FFFFFF;
+  box-shadow: 3px 3px 0 #111315;
+}
+
 .zw-stat-label {
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   color: var(--ink-muted);
+  font-family: var(--font-mono);
 }
 
 .zw-stat-value {
-  font-family: var(--font-serif);
+  font-family: var(--font-heading, var(--font-serif));
   font-size: 1.32rem;
   font-weight: 700;
   color: var(--ink-primary);
@@ -760,7 +824,7 @@ img {
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-subtle);
   background: var(--bg-paper);
-  opacity: 0.68;
+  opacity: 0.72;
 }
 
 .zw-tea-cat-badge.unlocked {
@@ -777,7 +841,7 @@ img {
 
 .zw-tea-cat-badge strong {
   font-size: 0.82rem;
-  font-family: var(--font-serif);
+  font-family: var(--font-heading, var(--font-serif));
 }
 
 .zw-tea-cat-badge small {
@@ -787,7 +851,7 @@ img {
 
 .zw-zone-row {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
   gap: 0.55rem;
 }
 
@@ -800,6 +864,11 @@ img {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
+}
+
+[data-hall="coffee"] .zw-zone-card {
+  border: 1.5px solid #111315;
+  background: #FFFFFF;
 }
 
 .zw-zone-card.unlocked {
@@ -821,6 +890,11 @@ img {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+}
+
+[data-hall="coffee"] .zw-passport-card {
+  border: 1.5px solid #111315;
+  background: #FFFFFF;
 }
 
 .zw-passport-card-top {
@@ -866,7 +940,7 @@ img {
   bottom: 12px;
   margin: 0;
   z-index: 12;
-  background: rgba(252, 251, 247, 0.92);
+  background: var(--bg-elevated);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-xs);
   box-shadow: var(--shadow-sm);
@@ -883,10 +957,19 @@ img {
   fill: #E6EFF2;
 }
 
+[data-hall="wine"] .inset-water {
+  fill: #1A1412;
+}
+
 .inset-land {
   fill: #DCD6C8;
   stroke: #5A6560;
   stroke-width: 0.6;
+}
+
+[data-hall="wine"] .inset-land {
+  fill: #342923;
+  stroke: #B8935B;
 }
 
 .inset-dash {
@@ -896,10 +979,18 @@ img {
   stroke-dasharray: 3 2;
 }
 
+[data-hall="wine"] .inset-dash {
+  stroke: #E0A64B;
+}
+
 .inset-grid-lbl {
   font-size: 6px;
   fill: #647D8A;
   font-family: var(--font-mono);
+}
+
+[data-hall="wine"] .inset-grid-lbl {
+  fill: #9E8A74;
 }
 
 .inset-label {
@@ -907,6 +998,10 @@ img {
   font-weight: 600;
   fill: #1E2421;
   font-family: var(--font-serif);
+}
+
+[data-hall="wine"] .inset-label {
+  fill: #EEDFC9;
 }
 
 /* ChinaProvinceMap */
@@ -922,11 +1017,20 @@ img {
   user-select: none;
 }
 
+[data-hall="coffee"] .zw-prov-map-wrap {
+  border: 2px solid #111315;
+  border-radius: 0;
+}
+
 .zw-prov-map-svg {
   display: block;
   width: 100%;
   height: 100%;
   background: radial-gradient(circle at 50% 45%, rgba(53, 104, 95, 0.05), transparent 72%);
+}
+
+[data-hall="wine"] .zw-prov-map-svg {
+  background: radial-gradient(circle at 50% 45%, rgba(224, 166, 75, 0.08), #120E0C 74%);
 }
 
 .zw-prov-path {
@@ -936,10 +1040,14 @@ img {
   transition: fill 0.18s ease, opacity 0.18s ease, stroke-width 0.15s ease;
 }
 
+[data-hall="wine"] .zw-prov-path {
+  stroke: rgba(224, 166, 75, 0.42);
+}
+
 .zw-prov-path:hover {
   stroke: var(--ink-primary);
   stroke-width: 1.35;
-  filter: brightness(0.97);
+  filter: brightness(1.06);
 }
 
 .zw-prov-path.selected {
@@ -955,6 +1063,10 @@ img {
   pointer-events: none;
 }
 
+[data-hall="wine"] .zw-prov-subpath {
+  stroke: rgba(244, 234, 224, 0.35);
+}
+
 .zw-prov-label {
   font-size: 9.5px;
   fill: var(--ink-secondary);
@@ -963,6 +1075,12 @@ img {
   paint-order: stroke;
   stroke: rgba(252, 251, 247, 0.85);
   stroke-width: 2.2px;
+}
+
+[data-hall="wine"] .zw-prov-label {
+  fill: #F4EAE0;
+  stroke: rgba(16, 12, 10, 0.92);
+  stroke-width: 2.6px;
 }
 
 .zw-prov-city-label,
@@ -975,6 +1093,12 @@ img {
   stroke: rgba(255, 255, 255, 0.96);
   stroke-width: 3.2px;
   stroke-linejoin: round;
+}
+
+[data-hall="wine"] .zw-prov-city-label,
+[data-hall="wine"] .zw-prov-marker-label {
+  fill: #F9EFDF;
+  stroke: rgba(15, 11, 9, 0.96);
 }
 
 .zw-prov-city-label { font-size: 10px; }
@@ -1035,11 +1159,22 @@ img {
 .zw-terroir-stage {
   position: relative;
   width: 100%;
-  min-height: 460px;
+  min-height: 400px;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-subtle);
   background: #E9E5DA;
   overflow: hidden;
+}
+
+[data-hall="wine"] .zw-terroir-stage {
+  border-color: rgba(224, 166, 75, 0.38);
+  background: #171210;
+}
+
+[data-hall="coffee"] .zw-terroir-stage {
+  border: 2px solid #111315;
+  border-radius: 0;
+  background: #E6ECF4;
 }
 
 .zw-terroir-tiles-fallback {
@@ -1078,10 +1213,24 @@ img {
   flex-wrap: wrap;
   padding: 0.48rem 0.78rem;
   border-radius: var(--radius-md);
-  background: rgba(252, 251, 247, 0.92);
+  background: rgba(252, 251, 247, 0.94);
   color: #1E2421;
   border: 1px solid rgba(30, 36, 33, 0.16);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+[data-hall="wine"] .zw-terroir-hud {
+  background: rgba(20, 15, 13, 0.92);
+  color: #F4EAE0;
+  border-color: rgba(224, 166, 75, 0.35);
+}
+
+[data-hall="coffee"] .zw-terroir-hud {
+  background: rgba(255, 255, 255, 0.96);
+  color: #111315;
+  border: 2px solid #111315;
+  border-radius: 0;
+  box-shadow: 3px 3px 0 #111315;
 }
 
 .zw-terroir-hud-left {
@@ -1096,6 +1245,10 @@ img {
   font-family: var(--font-mono);
   font-size: 0.74rem;
   color: #5C6660;
+}
+
+[data-hall="wine"] .zw-terroir-coords {
+  color: #C4B09B;
 }
 
 .zw-terroir-controls {
@@ -1113,6 +1266,17 @@ img {
   background: #F7F5EE;
 }
 
+[data-hall="wine"] .zw-basemap-seg {
+  background: #231B17;
+  border-color: rgba(224, 166, 75, 0.35);
+}
+
+[data-hall="coffee"] .zw-basemap-seg {
+  border: 1.5px solid #111315;
+  border-radius: 0;
+  background: #FFFFFF;
+}
+
 .zw-basemap-seg button {
   padding: 0.28rem 0.62rem;
   font-size: 0.76rem;
@@ -1120,14 +1284,23 @@ img {
   border-right: 1px solid #DFDACB;
 }
 
+[data-hall="wine"] .zw-basemap-seg button {
+  color: #D7C6B3;
+  border-right-color: rgba(224, 166, 75, 0.22);
+}
+
 .zw-basemap-seg button:last-child {
   border-right: none;
 }
 
 .zw-basemap-seg button.on {
-  background: #35685F;
+  background: var(--accent-primary);
   color: #FCFBF7;
   font-weight: 600;
+}
+
+[data-hall="wine"] .zw-basemap-seg button.on {
+  color: #140F0B;
 }
 
 .zw-zoom-group {
@@ -1139,6 +1312,17 @@ img {
   overflow: hidden;
 }
 
+[data-hall="wine"] .zw-zoom-group {
+  background: #231B17;
+  border-color: rgba(224, 166, 75, 0.35);
+}
+
+[data-hall="coffee"] .zw-zoom-group {
+  border: 1.5px solid #111315;
+  border-radius: 0;
+  background: #FFFFFF;
+}
+
 .zw-zoom-group button {
   width: 26px;
   height: 26px;
@@ -1146,11 +1330,19 @@ img {
   color: #1E2421;
 }
 
+[data-hall="wine"] .zw-zoom-group button {
+  color: #F4EAE0;
+}
+
 .zw-zoom-group span {
   padding: 0 0.4rem;
   font-size: 0.74rem;
   font-family: var(--font-mono);
   color: #5C6660;
+}
+
+[data-hall="wine"] .zw-zoom-group span {
+  color: #C4B09B;
 }
 
 .zw-terroir-pins-layer {
@@ -1171,7 +1363,7 @@ img {
   border-radius: 999px;
   background: rgba(252, 251, 247, 0.95);
   color: #1E2421;
-  border: 2.5px solid #35685F;
+  border: 2.5px solid var(--accent-primary);
   box-shadow: 0 0 0 2px #fff, 0 4px 12px rgba(0, 0, 0, 0.28);
   font-size: 0.78rem;
   white-space: nowrap;
@@ -1198,7 +1390,7 @@ img {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: #35685F;
+  background: var(--accent-primary);
   color: #FCFBF7;
   font-size: 0.68rem;
   font-weight: 700;
@@ -1225,84 +1417,167 @@ img {
   border: 1px solid rgba(30, 36, 33, 0.2);
   border-radius: var(--radius-md);
   background: rgba(252, 251, 247, 0.94);
+  color: #1E2421;
   box-shadow: 0 5px 18px rgba(0, 0, 0, 0.16);
+}
+
+[data-hall="wine"] .zw-terroir-jumper {
+  background: rgba(18, 14, 12, 0.94);
+  color: #F4EAE0;
+  border-color: rgba(224, 166, 75, 0.35);
+}
+
+[data-hall="coffee"] .zw-terroir-jumper {
+  background: #FFFFFF;
+  color: #111315;
+  border: 2px solid #111315;
+  border-radius: 0;
+  box-shadow: 3px 3px 0 #111315;
 }
 
 .zw-terroir-overlay-slot + .zw-terroir-jumper { left: auto; right: 12px; width: min(560px, calc(100% - 24px)); }
 .zw-terroir-jumper-context { display: flex; align-items: baseline; gap: 0.5rem; margin-bottom: 0.38rem; }
-.zw-terroir-jumper-context strong { font-family: var(--font-serif); }
-.zw-terroir-jumper-context span { color: #5c6660; font: 0.68rem var(--font-mono); }
+.zw-terroir-jumper-context strong { font-family: var(--font-heading, var(--font-serif)); }
+.zw-terroir-jumper-context span { color: var(--ink-muted); font: 0.68rem var(--font-mono); }
 .zw-terroir-jumper-list { display: flex; gap: 0.3rem; overflow-x: auto; padding-bottom: 0.1rem; }
-.zw-terroir-jumper-list button { flex: 0 0 auto; padding: 0.28rem 0.48rem; border: 1px solid #d6d0c2; border-radius: 999px; background: #fff; font-size: 0.7rem; }
+.zw-terroir-jumper-list button { flex: 0 0 auto; padding: 0.28rem 0.48rem; border: 1px solid #d6d0c2; border-radius: 999px; background: #fff; color: #1E2421; font-size: 0.7rem; }
+[data-hall="wine"] .zw-terroir-jumper-list button { border-radius: 2px; border-color: rgba(224, 166, 75, 0.28); background: #211B17; color: #EEDFC9; }
+[data-hall="coffee"] .zw-terroir-jumper-list button { border-radius: 0; border: 1.5px solid #111315; background: #FFFFFF; color: #111315; font-family: var(--font-mono); }
 .zw-terroir-jumper-list button.active { background: #202823; color: #fff; }
-.zw-terroir-jumper-list button b { margin-right: 0.28rem; color: #a6402c; }
-.zw-terroir-jumper-list button.overview { border-color: #35685f; color: #35685f; font-weight: 700; }
+[data-hall="wine"] .zw-terroir-jumper-list button.active { background: var(--accent-primary); color: #140F0B; font-weight: 700; }
+[data-hall="coffee"] .zw-terroir-jumper-list button.active { background: #EB4F1C; color: #FFFFFF; border-color: #111315; }
+.zw-terroir-jumper-list button b { margin-right: 0.28rem; color: var(--accent-seal); }
+.zw-terroir-jumper-list button.overview { border-color: var(--accent-primary); color: var(--accent-primary); font-weight: 700; }
 
 @keyframes zw-map-pulse {
   0% { opacity: 0.8; transform: scale(0.72); }
   75%, 100% { opacity: 0; transform: scale(1.55); }
 }
 
-/* EditorialDrinkPhoto */
+/* ==========================================================================
+   EditorialDrinkPhoto — Bespoke Framing per World
+   ========================================================================== */
 .zw-editorial-photo { margin: 0; color: var(--ink-secondary); }
 .zw-editorial-photo-mat {
   position: relative;
+  width: 100%;
   aspect-ratio: var(--photo-ratio);
+  max-height: var(--photo-max-h, 290px);
   overflow: hidden;
-  padding: clamp(8px, 1.5vw, 16px);
+  padding: clamp(5px, 0.85vw, 9px);
   border: 1px solid color-mix(in srgb, var(--photo-accent) 38%, #d9d1c1);
   background: #f7f2e8;
-  box-shadow: inset 0 0 0 5px rgba(255,255,255,.72), 0 12px 30px rgba(31,36,33,.12);
+  box-shadow: inset 0 0 0 4px rgba(255,255,255,.72), 0 8px 22px rgba(31,36,33,.1);
 }
-.zw-editorial-photo-mat::after { content: ""; position: absolute; inset: 10px; pointer-events: none; border: 1px solid rgba(255,255,255,.54); box-shadow: inset 0 0 18px rgba(53,42,24,.12); }
-.zw-editorial-photo img, .zw-editorial-photo svg { display: block; width: 100%; height: 100%; }
-.zw-editorial-photo.warm img { filter: sepia(.08) saturate(.92) contrast(1.03) brightness(.99); }
-.zw-editorial-photo-badge { position: absolute; z-index: 2; top: 1.25rem; left: 1.25rem; padding: .25rem .55rem; color: #fff; background: color-mix(in srgb, var(--photo-accent) 88%, #202823); font-size: .68rem; letter-spacing: .12em; }
-.zw-editorial-photo figcaption { padding: .55rem .15rem 0; font: .78rem/1.5 var(--font-serif); }
+[data-hall="wine"] .zw-editorial-photo-mat {
+  padding: 5px;
+  border: 1px solid rgba(224, 166, 75, 0.36);
+  background: #140F0D;
+  box-shadow: inset 0 0 0 1px rgba(224, 166, 75, 0.14), 0 12px 28px rgba(0, 0, 0, 0.58);
+}
+[data-hall="wine"] .zw-editorial-photo-mat::after {
+  inset: 4px;
+  border-color: rgba(224, 166, 75, 0.24);
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.45);
+}
+[data-hall="coffee"] .zw-editorial-photo-mat {
+  padding: 0;
+  border: 2px solid #111315;
+  background: #E9EEF4;
+  box-shadow: none;
+}
+[data-hall="coffee"] .zw-editorial-photo-mat::after {
+  display: none;
+}
+.zw-editorial-photo-mat::after { content: ""; position: absolute; inset: 7px; pointer-events: none; border: 1px solid rgba(255,255,255,.54); box-shadow: inset 0 0 14px rgba(53,42,24,.1); }
+.zw-editorial-photo img, .zw-editorial-photo svg { display: block; width: 100%; height: 100%; object-fit: cover; }
+.zw-editorial-photo.warm img { filter: sepia(.06) saturate(.94) contrast(1.03) brightness(.99); }
+[data-hall="wine"] .zw-editorial-photo.warm img { filter: contrast(1.06) saturate(1.02) brightness(.93); }
+[data-hall="coffee"] .zw-editorial-photo.warm img { filter: contrast(1.04) saturate(1.02); }
+.zw-editorial-photo-badge { position: absolute; z-index: 2; top: 0.9rem; left: 0.9rem; padding: .2rem .5rem; color: #fff; background: color-mix(in srgb, var(--photo-accent) 88%, #202823); font-size: .66rem; letter-spacing: .1em; }
+[data-hall="wine"] .zw-editorial-photo-badge { background: rgba(14, 10, 9, 0.86); color: #F0C578; border: 1px solid rgba(224, 166, 75, 0.55); font-family: var(--font-mono); }
+[data-hall="coffee"] .zw-editorial-photo-badge { top: 0; left: 0; background: #111315; color: #FFFFFF; font-family: var(--font-mono); font-weight: 700; padding: .28rem .58rem; }
+.zw-editorial-photo figcaption { padding: .42rem .12rem 0; font: .76rem/1.45 var(--font-serif); color: var(--ink-muted); }
+[data-hall="coffee"] .zw-editorial-photo figcaption { font-family: var(--font-mono); font-size: .71rem; }
 
-/* Craft science deck */
-.zw-craft-deck { padding: clamp(1rem, 2.5vw, 2rem); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); background: #f8f5ec; }
+/* ==========================================================================
+   Craft science deck — Adapts cleanly to Tea / Wine (Dark) / Coffee (Swiss Lab)
+   ========================================================================== */
+.zw-craft-deck { padding: clamp(.9rem, 1.8vw, 1.45rem); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); background: #f8f5ec; }
+[data-hall="wine"] .zw-craft-deck { background: #191311; border-color: rgba(224, 166, 75, 0.34); color: var(--ink-primary); }
+[data-hall="coffee"] .zw-craft-deck { background: #FFFFFF; border: 2px solid #111315; border-radius: 0; box-shadow: 4px 4px 0 #111315; }
 .zw-craft-deck-heading > span { color: var(--craft-accent); font: 700 .7rem var(--font-mono); letter-spacing: .14em; }
-.zw-craft-deck-heading h2 { margin: .35rem 0; font-family: var(--font-serif); }
-.zw-craft-deck-heading p { max-width: 70ch; color: var(--ink-muted); }
-.zw-craft-timeline { display: flex; gap: .45rem; margin: 1.2rem 0; overflow-x: auto; padding: .25rem; }
-.zw-craft-timeline button { min-width: 170px; display: flex; align-items: center; gap: .6rem; padding: .68rem; text-align: left; border: 1px solid #d8d0c1; background: #fff; }
+.zw-craft-deck-heading h2 { margin: .3rem 0; font-family: var(--font-heading, var(--font-serif)); font-size: 1.3rem; }
+.zw-craft-deck-heading p { max-width: 70ch; color: var(--ink-muted); font-size: .88rem; }
+.zw-craft-timeline { display: flex; gap: .45rem; margin: .9rem 0; overflow-x: auto; padding: .2rem; }
+.zw-craft-timeline button { min-width: 155px; display: flex; align-items: center; gap: .55rem; padding: .55rem .65rem; text-align: left; border: 1px solid #d8d0c1; background: #fff; color: #1E2421; }
+[data-hall="wine"] .zw-craft-timeline button { border-color: rgba(224, 166, 75, 0.25); background: #221B17; color: #F4EAE0; }
+[data-hall="coffee"] .zw-craft-timeline button { border: 1.5px solid #111315; background: #F4F6F9; color: #111315; }
 .zw-craft-timeline button.active { border-color: var(--craft-accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--craft-accent) 18%, transparent); }
-.zw-craft-timeline b { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; color: #fff; background: var(--craft-accent); font: .72rem var(--font-mono); }
-.zw-craft-timeline span { font-weight: 700; }.zw-craft-timeline small { display: block; margin-top: .18rem; color: var(--ink-muted); font-weight: 400; }
-.zw-craft-visual-track { display: grid; grid-template-columns: 1.15fr .85fr; gap: 1rem; align-items: start; }
+[data-hall="wine"] .zw-craft-timeline button.active { background: #2F241D; border-color: var(--accent-primary); }
+[data-hall="coffee"] .zw-craft-timeline button.active { background: #111315; color: #FFFFFF; box-shadow: 3px 3px 0 #EB4F1C; }
+[data-hall="coffee"] .zw-craft-timeline button.active small { color: #CBD5E1; }
+.zw-craft-timeline b { display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; color: #fff; background: var(--craft-accent); font: .7rem var(--font-mono); flex-shrink: 0; }
+[data-hall="coffee"] .zw-craft-timeline b { border-radius: 0; background: #EB4F1C; }
+.zw-craft-timeline span { font-weight: 700; font-size: .86rem; }.zw-craft-timeline small { display: block; margin-top: .14rem; color: var(--ink-muted); font-weight: 400; font-size: .74rem; }
+.zw-craft-visual-track { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; align-items: start; }
 .zw-craft-visual-track > div { position: relative; }
+.zw-craft-visual-track .zw-editorial-photo-mat { --photo-max-h: 255px; }
 .zw-craft-track-label { position: absolute; right: .6rem; bottom: .6rem; z-index: 3; padding: .22rem .45rem; background: #202823; color: #fff; font-size: .65rem; }
-.zw-craft-diagram { margin: 0; }.zw-craft-diagram svg { width: 100%; height: auto; display: block; }
+.zw-craft-diagram { margin: 0; }.zw-craft-diagram svg { width: 100%; max-height: 255px; height: auto; display: block; }
+[data-hall="wine"] .zw-craft-diagram { background: #FAF6EE; border: 1px solid rgba(224, 166, 75, 0.35); border-radius: 2px; padding: 0.35rem; }
+[data-hall="coffee"] .zw-craft-diagram { border: 2px solid #111315; background: #FFFFFF; }
 .craft-svg-kicker { font: 700 11px var(--font-mono); letter-spacing: 2px; fill: var(--craft-accent); }
 .craft-svg-title { font: 700 20px var(--font-serif); fill: #202823; }
 .craft-svg-side { font: 700 12px var(--font-sans); fill: #303b36; }
 .craft-svg-no { font: 700 10px var(--font-mono); fill: #fff; }
 .craft-svg-label { font: 700 14px var(--font-sans); fill: #27302c; }
 .craft-svg-metric { font: 11px var(--font-mono); fill: #36443e; }
-.zw-craft-explain-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin-top: 1rem; }
-.zw-craft-explain-grid article { padding: 1rem; border-top: 3px solid var(--craft-accent); background: #fff; }
-.zw-craft-explain-grid small { color: var(--craft-accent); font-weight: 700; }.zw-craft-explain-grid h3 { margin: .35rem 0; font-family: var(--font-serif); }.zw-craft-explain-grid p { margin: 0; color: var(--ink-secondary); line-height: 1.7; }
-.zw-craft-metrics { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem; margin-top: .75rem; padding: .7rem; background: color-mix(in srgb, var(--craft-accent) 8%, #fff); }
-.zw-craft-metrics span { padding: .28rem .55rem; border-radius: 999px; background: #fff; border: 1px solid color-mix(in srgb, var(--craft-accent) 35%, #ddd); font: .72rem var(--font-mono); }
+.zw-craft-explain-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; margin-top: .85rem; }
+.zw-craft-explain-grid article { padding: .85rem; border-top: 3px solid var(--craft-accent); background: #fff; }
+[data-hall="wine"] .zw-craft-explain-grid article { background: #221B17; border: 1px solid rgba(224, 166, 75, 0.22); border-top: 3px solid var(--accent-primary); }
+[data-hall="coffee"] .zw-craft-explain-grid article { background: #F4F6F9; border: 1.5px solid #111315; border-top: 4px solid #EB4F1C; }
+.zw-craft-explain-grid small { color: var(--craft-accent); font-weight: 700; font-size: .72rem; }.zw-craft-explain-grid h3 { margin: .3rem 0; font-family: var(--font-heading, var(--font-serif)); font-size: 1rem; }.zw-craft-explain-grid p { margin: 0; color: var(--ink-secondary); font-size: .84rem; line-height: 1.62; }
+.zw-craft-metrics { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; margin-top: .7rem; padding: .6rem; background: color-mix(in srgb, var(--craft-accent) 8%, #fff); }
+[data-hall="wine"] .zw-craft-metrics { background: rgba(224, 166, 75, 0.1); border: 1px solid rgba(224, 166, 75, 0.24); }
+[data-hall="coffee"] .zw-craft-metrics { background: #111315; color: #FFFFFF; }
+.zw-craft-metrics span { padding: .24rem .5rem; border-radius: 999px; background: #fff; border: 1px solid color-mix(in srgb, var(--craft-accent) 35%, #ddd); font: .71rem var(--font-mono); }
+[data-hall="wine"] .zw-craft-metrics span { background: #1A1411; color: #F2D29B; border-color: rgba(224, 166, 75, 0.35); border-radius: 2px; }
+[data-hall="coffee"] .zw-craft-metrics span { background: #FFFFFF; color: #111315; border: 1px solid #111315; border-radius: 0; font-weight: 700; }
 
-/* WorldTerroirBeltMap */
+/* ==========================================================================
+   WorldTerroirBeltMap — Hall-Specific Cartography Styling
+   ========================================================================== */
 .zw-world-belt-map { border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); overflow: hidden; background: #f8f5ec; }
-.zw-world-belt-map > header { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 1.2rem .35rem; }.zw-world-belt-map header span { color: var(--world-accent); font: 700 .7rem var(--font-mono); letter-spacing: .14em; }.zw-world-belt-map header h2 { margin: .2rem 0; font-family: var(--font-serif); }.zw-world-belt-map header p { max-width: 48ch; color: var(--ink-muted); }
-.zw-world-belt-map svg { display: block; width: 100%; height: auto; max-height: 540px; }
+[data-hall="wine"] .zw-world-belt-map { background: #171210; border-color: rgba(224, 166, 75, 0.34); color: #F4EAE0; }
+[data-hall="coffee"] .zw-world-belt-map { background: #FFFFFF; border: 2px solid #111315; border-radius: 0; box-shadow: 4px 4px 0 #111315; }
+.zw-world-belt-map > header { display: flex; justify-content: space-between; gap: 1rem; padding: .85rem 1.15rem .3rem; }.zw-world-belt-map header span { color: var(--world-accent); font: 700 .7rem var(--font-mono); letter-spacing: .14em; }.zw-world-belt-map header h2 { margin: .18rem 0; font-family: var(--font-heading, var(--font-serif)); font-size: 1.25rem; }.zw-world-belt-map header p { max-width: 48ch; color: var(--ink-muted); font-size: .84rem; }
+.zw-world-belt-map svg { display: block; width: 100%; height: auto; max-height: 370px; }
 .world-ocean { fill: #edf1eb; }.world-land path { fill: #d8d0bd; stroke: #716c60; stroke-width: 1.4; stroke-linejoin: round; }
+[data-hall="wine"] .world-ocean { fill: #120E0D; }
+[data-hall="wine"] .world-land path { fill: #2E241E; stroke: #9E7B48; stroke-width: 1.2; }
+[data-hall="coffee"] .world-ocean { fill: #F1F5FA; }
+[data-hall="coffee"] .world-land path { fill: #DCE3EE; stroke: #111315; stroke-width: 1.2; }
 .world-lat { stroke: #a6402c; stroke-width: 1; stroke-dasharray: 7 5; opacity: .6; }.world-lat.equator { stroke-width: 1.8; }.world-lat-label,.world-belt-label { font: 10px var(--font-mono); fill: #704437; }
+[data-hall="wine"] .world-lat { stroke: #E0A64B; opacity: .45; }
+[data-hall="wine"] .world-lat-label, [data-hall="wine"] .world-belt-label { fill: #D8B476; }
+[data-hall="coffee"] .world-lat { stroke: #1554C0; opacity: .55; }
+[data-hall="coffee"] .world-lat-label, [data-hall="coffee"] .world-belt-label { fill: #1554C0; font-weight: 700; }
 .world-pins > g { cursor: pointer; }.world-pins path { fill: none; stroke-width: 1.4; opacity: .8; }.world-pin-no { font: 700 9px var(--font-mono); fill: #fff; }.world-pin-label { font: 700 11px var(--font-sans); fill: #202823; paint-order: stroke; stroke: #fff; stroke-width: 3px; }.world-pin-sub { font: 9px var(--font-sans); fill: #5c6660; paint-order: stroke; stroke: #fff; stroke-width: 2px; }.world-pin-pulse { transform-box: fill-box; transform-origin: center; animation: zw-map-pulse 1.7s ease-out infinite; }
+[data-hall="wine"] .world-pin-label { fill: #F9EFE1; stroke: #120E0D; stroke-width: 3.2px; }
+[data-hall="wine"] .world-pin-sub { fill: #C8B49E; stroke: #120E0D; stroke-width: 2.4px; }
+[data-hall="coffee"] .world-pin-label { fill: #111315; stroke: #FFFFFF; stroke-width: 3px; }
+[data-hall="coffee"] .world-pin-sub { fill: #4E5A6A; stroke: #FFFFFF; stroke-width: 2.4px; }
 
 /* Full-screen visual photo calibration studio */
 .photo-calibration-modal { position: fixed; inset: 0; z-index: 10000; display: grid; grid-template-rows: auto auto 1fr; color: #f5f1e8; background: #111614; }
 .photo-calibration-modal > header { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 1rem clamp(1rem,3vw,2.5rem); border-bottom: 1px solid #344039; background: #18201c; }
-.photo-calibration-modal > header small { color: #c79b53; font: 700 .65rem var(--font-mono); letter-spacing: .16em; }.photo-calibration-modal > header h2 { margin: .2rem 0; font: 600 clamp(1.2rem,2.4vw,2rem) var(--font-serif); }.photo-calibration-modal > header p { margin: 0; color: #a9b4ae; }
+.photo-calibration-modal > header small { color: #c79b53; font: 700 .65rem var(--font-mono); letter-spacing: .16em; }.photo-calibration-modal > header h2 { margin: .2rem 0; font: 600 clamp(1.2rem,2.4vw,2rem) var(--font-heading, var(--font-serif)); color: #f5f1e8; }.photo-calibration-modal > header p { margin: 0; color: #a9b4ae; }
 .photo-calibration-modal > header > button,.drawer-close { border: 0; color: #fff; background: transparent; font-size: 2rem; cursor: pointer; }
 .photo-calibration-modal > nav { display: flex; gap: .45rem; align-items: center; padding: .75rem clamp(1rem,3vw,2.5rem); overflow-x: auto; border-bottom: 1px solid #29332e; }.photo-calibration-modal > nav button { white-space: nowrap; padding: .5rem .75rem; border: 1px solid #4a5b52; border-radius: 999px; color: #ced6d1; background: transparent; }.photo-calibration-modal > nav button.on { color: #171b19; border-color: #d7b36d; background: #d7b36d; }.photo-calibration-modal > nav input { min-width: 260px; margin-left: auto; padding: .65rem .8rem; border: 1px solid #4a5b52; color: #fff; background: #202925; }
 .photo-calibration-modal > main { position: relative; min-height: 0; overflow: hidden; }.photo-calibration-grid { height: 100%; overflow-y: auto; padding: 1rem clamp(1rem,3vw,2.5rem) 4rem; display: grid; grid-template-columns: repeat(auto-fill,minmax(250px,1fr)); gap: .8rem; }
-.photo-calibration-grid article { display: grid; grid-template-rows: 170px 1fr auto; min-width: 0; border: 1px solid #39483f; background: #1b2420; }.photo-calibration-grid article.warning { border-color: #b55c43; box-shadow: inset 0 3px #b55c43; }.photo-calibration-grid article > img { width: 100%; height: 170px; object-fit: cover; background: #0c100e; }.photo-calibration-grid article > div { min-width: 0; padding: .75rem; }.photo-calibration-grid h3 { margin: .25rem 0; font: 600 1rem var(--font-serif); }.photo-calibration-grid p,.photo-calibration-grid em { display: block; margin: .2rem 0; color: #aeb9b3; font-size: .72rem; }.photo-calibration-grid em { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }.photo-calibration-grid article > button,.photo-calibration-drawer > button:not(.drawer-close) { padding: .65rem; border: 0; color: #171b19; background: #d7b36d; font-weight: 700; cursor: pointer; }
-.photo-calibration-drawer { position: absolute; inset: 0 0 0 auto; width: min(560px,100%); z-index: 3; overflow-y: auto; padding: 1.25rem; border-left: 1px solid #56665d; background: #202925; box-shadow: -24px 0 60px #0009; }.photo-calibration-drawer .drawer-close { position: absolute; top: .5rem; right: .8rem; }.photo-calibration-drawer h3 { margin: .35rem 2rem 1rem 0; font-family: var(--font-serif); }.photo-calibration-drawer .current-photo { width: 100%; max-height: 280px; object-fit: contain; background: #111; }.photo-calibration-drawer label { display: grid; gap: .35rem; margin: 1rem 0 .55rem; color: #c4cec8; font-size: .8rem; }.photo-calibration-drawer textarea,.photo-calibration-drawer input { box-sizing: border-box; width: 100%; padding: .7rem; border: 1px solid #52635a; color: #fff; background: #111714; }.photo-calibration-drawer textarea { min-height: 72px; resize: vertical; }
+.photo-calibration-grid article { display: grid; grid-template-rows: 170px 1fr auto; min-width: 0; border: 1px solid #39483f; background: #1b2420; }.photo-calibration-grid article.warning { border-color: #b55c43; box-shadow: inset 0 3px #b55c43; }.photo-calibration-grid article > img { width: 100%; height: 170px; object-fit: cover; background: #0c100e; }.photo-calibration-grid article > div { min-width: 0; padding: .75rem; }.photo-calibration-grid h3 { margin: .25rem 0; font: 600 1rem var(--font-heading, var(--font-serif)); color: #f5f1e8; }.photo-calibration-grid p,.photo-calibration-grid em { display: block; margin: .2rem 0; color: #aeb9b3; font-size: .72rem; }.photo-calibration-grid em { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }.photo-calibration-grid article > button,.photo-calibration-drawer > button:not(.drawer-close) { padding: .65rem; border: 0; color: #171b19; background: #d7b36d; font-weight: 700; cursor: pointer; }
+.photo-calibration-drawer { position: absolute; inset: 0 0 0 auto; width: min(560px,100%); z-index: 3; overflow-y: auto; padding: 1.25rem; border-left: 1px solid #56665d; background: #202925; box-shadow: -24px 0 60px #0009; }.photo-calibration-drawer .drawer-close { position: absolute; top: .5rem; right: .8rem; }.photo-calibration-drawer h3 { margin: .35rem 2rem 1rem 0; font-family: var(--font-heading, var(--font-serif)); color: #f5f1e8; }.photo-calibration-drawer .current-photo { width: 100%; max-height: 280px; object-fit: contain; background: #111; }.photo-calibration-drawer label { display: grid; gap: .35rem; margin: 1rem 0 .55rem; color: #c4cec8; font-size: .8rem; }.photo-calibration-drawer textarea,.photo-calibration-drawer input { box-sizing: border-box; width: 100%; padding: .7rem; border: 1px solid #52635a; color: #fff; background: #111714; }.photo-calibration-drawer textarea { min-height: 72px; resize: vertical; }
 .photo-candidates { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; margin-top: 1rem; }.photo-candidates button { padding: 0; overflow: hidden; text-align: left; border: 1px solid #45564d; color: #fff; background: #141b17; cursor: pointer; }.photo-candidates img { width: 100%; height: 115px; object-fit: cover; }.photo-candidates span,.photo-candidates em { display: block; padding: .3rem .45rem; font-size: .68rem; }.photo-candidates em { color: #9fa9a3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }.photo-calibration-drawer .navigate { display: block; width: 100%; margin-top: .65rem; color: #f5f1e8 !important; border: 1px solid #65776d !important; background: transparent !important; }.calibration-message { padding: .7rem; color: #e6c886; background: #151c18; }
 
 @media (max-width: 760px) {
@@ -1312,7 +1587,6 @@ img {
   .photo-calibration-modal > nav input { min-width: 190px; }.photo-candidates { grid-template-columns: 1fr; }
 }
 
-/* Placeholder Shell Helper */
 .zw-stub-container {
   max-width: 1120px;
   margin: 2rem auto;

@@ -1,20 +1,24 @@
 # 这个仓库怎么跑，由这个仓库自己说了算。
 # 中枢（my_web_center）只负责「放在哪、归哪类、这台机器跑不跑」。
+# 拆分为三个完全独立的饮品博物页面：茗典（茶）、醺典（酒）、咖典（咖啡），
+# 各自以独立路由、独立端口、独立 Vite 缓存与迥异的主题视觉运行。
 schemaVersion: 1
 
 projects:
-  - id: my-drink
-    name: 酌味
-    description: 饮品全集 — 茶·酒·咖啡博物图志，涵盖茗典中华茶馆、醺典中外酒馆与咖典精品咖啡馆
+  - id: my-tea
+    name: 茗典 · 中华茶志
+    description: 宋画天青 · 宣纸竹韵 — 六大茶类光谱、四大茶区20座核心名山沙盘、传世名茶三态审评、看茶择器与茶史
     icon: "🍵"
     mode: service
-    route: /drink/
-    tags: [Vite, 茶道, 饮品, 地图]
+    route: /tea/
+    tags: [Vite, 茶道, 地图, 宋韵]
 
     services:
       - id: web
-        name: 酌味馆
+        name: 茗典茶志
         portHint: 5197
+        env:
+          DRINK_HALL: tea
         cmd:
           - "${node}"
           - node_modules/vite/bin/vite.js
@@ -23,11 +27,11 @@ projects:
           - --port
           - "${port}"
         routes:
-          - prefix: /drink/
+          - prefix: /tea/
             ws: true
         health:
           type: http
-          path: /drink/favicon.ico
+          path: /tea/favicon-tea.svg
           expectStatus: [200]
           startupGraceMs: 20000
 
@@ -40,10 +44,104 @@ projects:
       node: ">=20"
       paths:
         - node_modules/vite
-        - public/favicon.ico
+        - public/favicon-tea.svg
 
     effects:
       - kind: network
-        detail: 地图底图会请求高德与 Esri 在线街区、地形和卫星瓦片并缓存到本地
+        detail: 名山风土沙盘会请求高德与 Esri 在线地形/卫星瓦片并缓存到本地
+
+    startPolicy: autostart-ok
+
+  - id: my-wine
+    name: 醺典 · 中外酒志
+    description: 暗夜酒窖 · 鎏金琥珀 — 国酿白酒十二香型、麦律精酿啤酒、古越黄酒、风土葡萄酒、橡木世界烈酒与微醺鸡尾酒
+    icon: "🥃"
+    mode: service
+    route: /wine/
+    tags: [Vite, 酒典, 精酿, 地图]
+
+    services:
+      - id: web
+        name: 醺典酒志
+        portHint: 5198
+        env:
+          DRINK_HALL: wine
+        cmd:
+          - "${node}"
+          - node_modules/vite/bin/vite.js
+          - --host
+          - "${host}"
+          - --port
+          - "${port}"
+        routes:
+          - prefix: /wine/
+            ws: true
+        health:
+          type: http
+          path: /wine/favicon-wine.svg
+          expectStatus: [200]
+          startupGraceMs: 20000
+
+    setup:
+      - name: 装依赖
+        skipIfExists: node_modules
+        cmd: ["npm", "install"]
+
+    requires:
+      node: ">=20"
+      paths:
+        - node_modules/vite
+        - public/favicon-wine.svg
+
+    effects:
+      - kind: network
+        detail: 酒产区地图会请求高德与 Esri 在线地形/卫星瓦片并缓存到本地
+
+    startPolicy: autostart-ok
+
+  - id: my-coffee
+    name: 咖典 · 精品咖啡志
+    description: 北欧烘豆局 · 瑞士工业台 — 豆种与全球/中国产区、咖啡饮品液态分层、意式7步SOP与设备架构、主要品牌与代表作
+    icon: "☕"
+    mode: service
+    route: /coffee/
+    tags: [Vite, 咖啡, 意式, 地图]
+
+    services:
+      - id: web
+        name: 咖典咖啡志
+        portHint: 5199
+        env:
+          DRINK_HALL: coffee
+        cmd:
+          - "${node}"
+          - node_modules/vite/bin/vite.js
+          - --host
+          - "${host}"
+          - --port
+          - "${port}"
+        routes:
+          - prefix: /coffee/
+            ws: true
+        health:
+          type: http
+          path: /coffee/favicon-coffee.svg
+          expectStatus: [200]
+          startupGraceMs: 20000
+
+    setup:
+      - name: 装依赖
+        skipIfExists: node_modules
+        cmd: ["npm", "install"]
+
+    requires:
+      node: ">=20"
+      paths:
+        - node_modules/vite
+        - public/favicon-coffee.svg
+
+    effects:
+      - kind: network
+        detail: 中国咖啡风土沙盘会请求高德与 Esri 在线地形/卫星瓦片并缓存到本地
 
     startPolicy: autostart-ok

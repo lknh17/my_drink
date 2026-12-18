@@ -135,6 +135,10 @@ export interface CoffeeSpeciesMeta {
   sugarAndLipidNote: string;
   flavorCharacter: string;
   globalSharePct: number;
+  beanAppearance?: string;
+  typicalRole?: string;
+  representativeOrigins?: string[];
+  photoUrl?: string;
 }
 
 export interface CoffeeVarietalMeta {
@@ -149,6 +153,9 @@ export interface CoffeeVarietalMeta {
   signatureNotes: string[];
   storySummary: string;
   representativeBeanIds: string[];
+  keyRegions?: string[];
+  buyingTip?: string;
+  photoUrl?: string;
 }
 
 export interface CoffeeBeanMonograph extends CoffeePreviewSpecimen {
@@ -186,6 +193,9 @@ export interface CoffeeBeverageRecipe {
   servingTemp: string;
   espressoBaseSpec: string;
   milkAndFoamNote: string;
+  ratioFormula?: string;
+  foamThicknessLabel?: string;
+  idealBeanStyle?: string;
   layers: CoffeeCupLayer[];
   tasteBalance: {
     strength: number;
@@ -300,6 +310,92 @@ export interface CoffeeCityEcologyCard {
   photoUrl?: string;
 }
 
+export type EspressoMachineArchitectureId =
+  | "single-boiler"
+  | "heat-exchanger-e61"
+  | "dual-boiler-saturated"
+  | "lever-pressure-profile";
+
+export interface EspressoMachineArchitectureSpec {
+  id: EspressoMachineArchitectureId;
+  name: string;
+  englishName: string;
+  kicker: string;
+  boilerAndWaterPath: string;
+  tempStability: string;
+  steamAndBrewConcurrency: string;
+  pressureProfileFeature: string;
+  representativeModels: string[];
+  targetScenario: string;
+  pros: string[];
+  cons: string[];
+  baristaKeyTip: string;
+  photoUrl?: string;
+}
+
+export interface EspressoWorkflowStepSpec {
+  stepNo: number;
+  id: string;
+  title: string;
+  englishTitle: string;
+  targetMetric: string;
+  coreAction: string;
+  scientificPrinciple: string;
+  proBaristaTip: string;
+  failureWarning: string;
+  photoUrl?: string;
+}
+
+export interface EspressoShotDiagnosisSpec {
+  id: string;
+  symptomTitle: string;
+  englishName: string;
+  visualCueOnBottomless: string;
+  timeAndFlowMetric: string;
+  cupTasteDefect: string;
+  rootCauses: string[];
+  fixActions: string[];
+  accentHex: string;
+}
+
+export type CoffeeBrandCategoryId =
+  | "global-commercial-chain"
+  | "global-third-wave"
+  | "china-chain-specialty"
+  | "specialty-bean-roaster";
+
+export interface CoffeeBrandSignatureItem {
+  id: string;
+  name: string;
+  englishName?: string;
+  itemKind: "signature-drink" | "flagship-bean";
+  roastOrBase: string;
+  flavorNotes: string[];
+  recipeOrOriginSpec: string;
+  whyFamous: string;
+}
+
+export interface CoffeeBrandMonograph {
+  id: string;
+  name: string;
+  englishName: string;
+  category: CoffeeBrandCategoryId;
+  brandTypeBadge: string;
+  foundedYear: string;
+  originCityAndCountry: string;
+  isChinaBrand?: boolean;
+  province?: ProvinceId;
+  roastAndBeanStyle: string;
+  corePositioning: string;
+  brandStoryAndDNA: string;
+  signatureItems: CoffeeBrandSignatureItem[];
+  orderingOrBuyingGuide: string;
+  accentHex: string;
+  wiki?: string;
+  query?: string;
+  photoUrl?: string;
+}
+
 export interface CoffeeCompendiumBundle {
   species: CoffeeSpeciesMeta[];
   varietals: CoffeeVarietalMeta[];
@@ -309,6 +405,10 @@ export interface CoffeeCompendiumBundle {
   beverages: CoffeeBeverageRecipe[];
   brewMethods: BrewMethodWorkbenchSpec[];
   equipment: CoffeeEquipmentItem[];
+  espressoArchitectures: EspressoMachineArchitectureSpec[];
+  espressoWorkflowSteps: EspressoWorkflowStepSpec[];
+  espressoDiagnoses: EspressoShotDiagnosisSpec[];
+  brands: CoffeeBrandMonograph[];
   waves: CoffeeWaveEra[];
   cityEcologies: CoffeeCityEcologyCard[];
 }

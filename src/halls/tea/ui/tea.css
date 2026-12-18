@@ -84,6 +84,7 @@
   border: 1px solid var(--tea-rule-outer);
   background: var(--tea-ivory);
   color: var(--tea-ink-secondary);
+  text-decoration: none;
   font-size: 0.82rem;
   font-weight: 500;
 }
@@ -640,6 +641,7 @@
 .tea-starmap-svg {
   display: block;
   width: 100%;
+  max-height: 365px;
   height: auto;
   user-select: none;
 }

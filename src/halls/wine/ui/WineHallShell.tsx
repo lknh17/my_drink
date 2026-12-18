@@ -1,3 +1,4 @@
+import { useDrinkFootprints } from "../../../core/drinkFootprints";
 import type { DrinkRouteTarget, HallId, WineWingId } from "../../../core/types";
 import type {
   BaijiuAromaId,
@@ -33,7 +34,7 @@ export interface WineHallShellProps {
   onSelectBeerStyle: (style: BeerStyleCategoryId | "all") => void;
   onSelectZone: (zoneId: string | null) => void;
   onSelectSpecimen: (specimenId: string | null, wing?: WineWingId) => void;
-  onNavigateHall: (hall: HallId) => void;
+  onNavigateHall?: (hall: HallId) => void;
   onNavigate: (target: DrinkRouteTarget) => void;
   onOpenSearch: () => void;
   onOpenPassport: () => void;
@@ -50,93 +51,128 @@ const WING_ORDER: WineWingId[] = [
   "cocktails",
 ];
 const WING_RIBBON_LABEL: Record<WineWingId, string> = {
-  atrium: "六境门厅",
-  baijiu: "国酿·中国白酒 (60)",
-  beer: "麦律·啤酒精酿 (32)",
-  huangjiu: "古越·黄酒米酒 (8)",
-  grape: "风土·葡萄酒",
-  spirits: "橡木·世界烈酒",
-  cocktails: "微醺·鸡尾酒 (8)",
+  atrium: "暗窖总厅",
+  baijiu: "国酿 · 白酒 (60)",
+  beer: "麦律 · 精酿 (32)",
+  huangjiu: "古越 · 黄酒 (8)",
+  grape: "风土 · 葡萄酒",
+  spirits: "橡木 · 烈酒",
+  cocktails: "微醺 · 调酒 (8)",
 };
 
 export function WineHallShell(props: WineHallShellProps) {
+  const { countsByHall } = useDrinkFootprints();
+
   const specimenWing = props.selectedSpecimenId
-    ? props.bundle.baijiuMonographs.some((x) => x.id === props.selectedSpecimenId) ? "baijiu"
-      : props.bundle.beerMonographs.some((x) => x.id === props.selectedSpecimenId) ? "beer"
-      : props.bundle.huangjiuSpecimens.some((x) => x.id === props.selectedSpecimenId) ? "huangjiu"
-      : props.bundle.grapeSpecimens.some((x) => x.id === props.selectedSpecimenId) ? "grape"
-      : props.bundle.spiritSpecimens.some((x) => x.id === props.selectedSpecimenId) ? "spirits"
-      : props.bundle.cocktailSpecimens.some((x) => x.id === props.selectedSpecimenId) ? "cocktails"
-      : null
+    ? props.bundle.baijiuMonographs.some((x) => x.id === props.selectedSpecimenId)
+      ? "baijiu"
+      : props.bundle.beerMonographs.some((x) => x.id === props.selectedSpecimenId)
+        ? "beer"
+        : props.bundle.huangjiuSpecimens.some((x) => x.id === props.selectedSpecimenId)
+          ? "huangjiu"
+          : props.bundle.grapeSpecimens.some((x) => x.id === props.selectedSpecimenId)
+            ? "grape"
+            : props.bundle.spiritSpecimens.some((x) => x.id === props.selectedSpecimenId)
+              ? "spirits"
+              : props.bundle.cocktailSpecimens.some((x) => x.id === props.selectedSpecimenId)
+                ? "cocktails"
+                : null
     : null;
   const effectiveWing =
     props.activeWing === "atrium" && specimenWing ? specimenWing : props.activeWing;
   const meta = WINE_WING_META[effectiveWing];
-  const baijiuSubView: BaijiuSubView =
-    (["aromas", "terroir", "monographs", "craft", "vessels"].includes(props.activeSubView ?? "")
+  const baijiuSubView: BaijiuSubView = (
+    ["aromas", "terroir", "monographs", "craft", "vessels"].includes(props.activeSubView ?? "")
       ? props.activeSubView
       : !props.activeSubView && props.selectedSpecimenId && specimenWing === "baijiu"
         ? "monographs"
-        : "aromas") as BaijiuSubView;
-  const beerSubView: BeerSubView =
-    (["styles", "lab", "taplist", "craft"].includes(props.activeSubView ?? "")
+        : "aromas"
+  ) as BaijiuSubView;
+  const beerSubView: BeerSubView = (
+    ["styles", "lab", "taplist", "craft"].includes(props.activeSubView ?? "")
       ? props.activeSubView
       : !props.activeSubView && props.selectedSpecimenId && specimenWing === "beer"
         ? "taplist"
-        : "styles") as BeerSubView;
-  const grapeSubView: GrapeSubView =
-    (["varietals", "terroir", "monographs", "sommelier"].includes(props.activeSubView ?? "")
+        : "styles"
+  ) as BeerSubView;
+  const grapeSubView: GrapeSubView = (
+    ["varietals", "terroir", "monographs", "sommelier"].includes(props.activeSubView ?? "")
       ? props.activeSubView
-      : "varietals") as GrapeSubView;
-  const spiritsSubView: SpiritsSubView =
-    (["genealogy", "whisky-cask", "monographs", "distill-ritual"].includes(
-      props.activeSubView ?? "",
-    )
+      : "varietals"
+  ) as GrapeSubView;
+  const spiritsSubView: SpiritsSubView = (
+    ["genealogy", "whisky-cask", "monographs", "distill-ritual"].includes(props.activeSubView ?? "")
       ? props.activeSubView
-      : "genealogy") as SpiritsSubView;
+      : "genealogy"
+  ) as SpiritsSubView;
 
-  const selectCurated = (id: string | null) =>
-    props.onSelectSpecimen(id, effectiveWing);
+  const selectCurated = (id: string | null) => props.onSelectSpecimen(id, effectiveWing);
 
   return (
-    <div className="wine-hall-shell" data-wine-wing={effectiveWing}>
-      <header className="zw-topbar">
-        <button className="zw-topbar-brand" onClick={() => props.onNavigateHall("portal")}>
-          <span className="zw-seal">{meta.sealChar}</span>
-          <span>
-            <span className="zw-topbar-kicker">XUNDIAN · SIX WINE WINGS</span>
-            <span className="zw-topbar-title">{meta.name}</span>
-          </span>
-        </button>
-        <div className="zw-topbar-actions">
-          <button className="zw-pill-btn" onClick={() => props.onNavigateHall("tea")}>茗典·茶馆</button>
-          <button className="zw-pill-btn" onClick={() => props.onNavigateHall("coffee")}>咖典·咖啡馆</button>
-          <button className="zw-pill-btn" onClick={props.onOpenSearch}>全局检索 <span className="zw-kbd">⌘K</span></button>
-          <button className="zw-pill-btn" onClick={props.onOpenPassport}>品饮护照</button>
-          {props.onOpenCalibration && <button className="zw-pill-btn" onClick={props.onOpenCalibration}>🖼️ 配图校准</button>}
+    <div className="wine-hall-shell" data-wine-wing={effectiveWing} data-testid="wine-hall-shell">
+      <header className="wine-cellar-topbar">
+        <div className="wine-cellar-topbar-left">
+          <a href="/" className="wine-hub-link" data-testid="wine-back-hub-link" title="返回 Web Center 中枢">
+            ← 中枢
+          </a>
+          <span className="wine-topbar-rule" aria-hidden="true" />
+          <button
+            type="button"
+            className="wine-brand-trigger"
+            onClick={() => props.onWingChange("atrium", null)}
+            title="返回暗窖六境总厅"
+          >
+            <span className="wine-diamond-seal" aria-hidden="true">
+              <span>{meta.sealChar}</span>
+            </span>
+            <span className="wine-brand-copy">
+              <span className="wine-topbar-kicker">XUNDIAN CELLAR · NOCTURNAL ARCHIVE</span>
+              <span className="wine-topbar-title">
+                醺典 · 中外酒志
+                <em>{meta.shortName}</em>
+              </span>
+            </span>
+          </button>
+        </div>
+
+        <div className="wine-cellar-topbar-actions">
+          <button type="button" className="wine-brass-btn" onClick={props.onOpenSearch}>
+            🔍 暗窖检酒 <span className="zw-kbd">⌘K</span>
+          </button>
+          <button type="button" className="wine-brass-btn gold" onClick={props.onOpenPassport}>
+            🥃 酒账
+            <span className="wine-count-badge">{countsByHall.wine}</span>
+          </button>
+          {props.onOpenCalibration && (
+            <button type="button" className="wine-brass-btn" onClick={props.onOpenCalibration}>
+              🖼️ 配图校准
+            </button>
+          )}
         </div>
       </header>
 
       <nav className="wine-wing-ribbon" aria-label="酒之六境">
-          {WING_ORDER.map((wing) => {
-            const wingMeta = WINE_WING_META[wing];
-            const ribbonLabel =
-              wing === "grape"
-                ? `风土·葡萄酒 (${props.bundle.grapeSpecimens.length})`
-                : wing === "spirits"
-                  ? `橡木·世界烈酒 (${props.bundle.spiritSpecimens.length})`
-                  : WING_RIBBON_LABEL[wing];
-            return (
-              <button
-                key={wing}
-                className={effectiveWing === wing ? "on" : ""}
-                onClick={() => props.onWingChange(wing, null)}
-              >
-                <span>{wingMeta.sealChar}</span>
-                {ribbonLabel}
-              </button>
-            );
-          })}
+        {WING_ORDER.map((wing) => {
+          const wingMeta = WINE_WING_META[wing];
+          const ribbonLabel =
+            wing === "grape"
+              ? `风土 · 葡萄酒 (${props.bundle.grapeSpecimens.length})`
+              : wing === "spirits"
+                ? `橡木 · 烈酒 (${props.bundle.spiritSpecimens.length})`
+                : WING_RIBBON_LABEL[wing];
+          return (
+            <button
+              key={wing}
+              type="button"
+              className={effectiveWing === wing ? "on" : ""}
+              style={{ "--tab-accent": wingMeta.accentHex } as React.CSSProperties}
+              onClick={() => props.onWingChange(wing, null)}
+            >
+              <span>{wingMeta.sealChar}</span>
+              {ribbonLabel}
+            </button>
+          );
+        })}
       </nav>
 
       {effectiveWing === "atrium" && (
@@ -173,10 +209,46 @@ export function WineHallShell(props: WineHallShellProps) {
           onBackToAtrium={() => props.onWingChange("atrium", null)}
         />
       )}
-      {effectiveWing === "huangjiu" && <HuangjiuWingView bundle={props.bundle} activeSubView={props.activeSubView} onSubViewChange={props.onSubViewChange} selectedSpecimenId={props.selectedSpecimenId} onSelectSpecimen={selectCurated} onBackToAtrium={() => props.onWingChange("atrium", null)} />}
-      {effectiveWing === "grape" && <GrapeWineWingView bundle={props.bundle} activeSubView={grapeSubView} onSubViewChange={props.onSubViewChange} selectedSpecimenId={props.selectedSpecimenId} onSelectSpecimen={selectCurated} onBackToAtrium={() => props.onWingChange("atrium", null)} />}
-      {effectiveWing === "spirits" && <WorldSpiritsWingView bundle={props.bundle} activeSubView={spiritsSubView} onSubViewChange={props.onSubViewChange} selectedSpecimenId={props.selectedSpecimenId} onSelectSpecimen={selectCurated} onBackToAtrium={() => props.onWingChange("atrium", null)} />}
-      {effectiveWing === "cocktails" && <CocktailWingView bundle={props.bundle} activeSubView={props.activeSubView} onSubViewChange={props.onSubViewChange} selectedSpecimenId={props.selectedSpecimenId} onSelectSpecimen={selectCurated} onBackToAtrium={() => props.onWingChange("atrium", null)} />}
+      {effectiveWing === "huangjiu" && (
+        <HuangjiuWingView
+          bundle={props.bundle}
+          activeSubView={props.activeSubView}
+          onSubViewChange={props.onSubViewChange}
+          selectedSpecimenId={props.selectedSpecimenId}
+          onSelectSpecimen={selectCurated}
+          onBackToAtrium={() => props.onWingChange("atrium", null)}
+        />
+      )}
+      {effectiveWing === "grape" && (
+        <GrapeWineWingView
+          bundle={props.bundle}
+          activeSubView={grapeSubView}
+          onSubViewChange={props.onSubViewChange}
+          selectedSpecimenId={props.selectedSpecimenId}
+          onSelectSpecimen={selectCurated}
+          onBackToAtrium={() => props.onWingChange("atrium", null)}
+        />
+      )}
+      {effectiveWing === "spirits" && (
+        <WorldSpiritsWingView
+          bundle={props.bundle}
+          activeSubView={spiritsSubView}
+          onSubViewChange={props.onSubViewChange}
+          selectedSpecimenId={props.selectedSpecimenId}
+          onSelectSpecimen={selectCurated}
+          onBackToAtrium={() => props.onWingChange("atrium", null)}
+        />
+      )}
+      {effectiveWing === "cocktails" && (
+        <CocktailWingView
+          bundle={props.bundle}
+          activeSubView={props.activeSubView}
+          onSubViewChange={props.onSubViewChange}
+          selectedSpecimenId={props.selectedSpecimenId}
+          onSelectSpecimen={selectCurated}
+          onBackToAtrium={() => props.onWingChange("atrium", null)}
+        />
+      )}
     </div>
   );
 }

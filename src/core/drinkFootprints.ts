@@ -14,6 +14,7 @@ import type {
 import type {
   CoffeeBeanMonograph,
   CoffeeBeverageRecipe,
+  CoffeeBrandMonograph,
   CoffeePreviewSpecimen,
 } from "../halls/coffee/types";
 
@@ -363,6 +364,25 @@ export function coffeeBeverageToFootprint(
     originLabel: item.originCityOrEra,
     subGroupKey: item.category,
     liquorColorHex: item.layers[0]?.colorHex,
+    photoUrl: item.photoUrl,
+    note,
+    timestamp: Date.now(),
+  };
+}
+
+export function coffeeBrandToFootprint(
+  item: CoffeeBrandMonograph,
+  note?: string,
+): DrinkFootprintRecord {
+  return {
+    id: item.id,
+    hall: "coffee",
+    title: `${item.name} (${item.englishName})`,
+    categoryLabel: `${item.brandTypeBadge} · ${item.foundedYear}`,
+    originLabel: item.originCityAndCountry,
+    province: item.province,
+    subGroupKey: item.category,
+    liquorColorHex: item.accentHex,
     photoUrl: item.photoUrl,
     note,
     timestamp: Date.now(),

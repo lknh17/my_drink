@@ -4,8 +4,26 @@ import { execFile } from "node:child_process";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
+type StandaloneHall = "tea" | "wine" | "coffee";
+
+const VALID_HALLS = new Set<StandaloneHall>(["tea", "wine", "coffee"]);
+
 const hubBase = process.env.HUB_BASE_PATH?.replace(/\/$/, "");
 const base = hubBase ? `${hubBase}/` : "/";
+
+function resolveActiveHall(): StandaloneHall | null {
+  const fromEnv = process.env.DRINK_HALL?.trim().toLowerCase();
+  if (fromEnv && VALID_HALLS.has(fromEnv as StandaloneHall)) {
+    return fromEnv as StandaloneHall;
+  }
+  const fromBase = hubBase?.replace(/^\//, "").toLowerCase();
+  if (fromBase && VALID_HALLS.has(fromBase as StandaloneHall)) {
+    return fromBase as StandaloneHall;
+  }
+  return null;
+}
+
+const activeHall = resolveActiveHall();
 
 const LOCAL_TILES_CACHE_ROOT = path.resolve(process.cwd(), "public", "tiles-cache");
 const LOCAL_TILES_WRITE_ROOT = (() => {
@@ -31,27 +49,32 @@ const PHOTO_AUDIT_SCRIPT = path.resolve(process.cwd(), "scripts", "drink_photo_a
 
 function runPhotoAudit(args: string[]): Promise<any> {
   return new Promise((resolve, reject) => {
-    execFile("python3", [PHOTO_AUDIT_SCRIPT, ...args], {
-      cwd: process.cwd(),
-      timeout: 120_000,
-      maxBuffer: 4 * 1024 * 1024,
-    }, (error, stdout, stderr) => {
-      const output = stdout.trim().split(/\r?\n/).filter(Boolean).at(-1) ?? "";
-      if (error) {
-        try {
-          const parsed = JSON.parse(output);
-          reject(new Error(parsed.error ?? stderr.trim() ?? error.message));
-        } catch {
-          reject(new Error(stderr.trim() || output || error.message));
+    execFile(
+      "python3",
+      [PHOTO_AUDIT_SCRIPT, ...args],
+      {
+        cwd: process.cwd(),
+        timeout: 120_000,
+        maxBuffer: 4 * 1024 * 1024,
+      },
+      (error, stdout, stderr) => {
+        const output = stdout.trim().split(/\r?\n/).filter(Boolean).at(-1) ?? "";
+        if (error) {
+          try {
+            const parsed = JSON.parse(output);
+            reject(new Error(parsed.error ?? stderr.trim() ?? error.message));
+          } catch {
+            reject(new Error(stderr.trim() || output || error.message));
+          }
+          return;
         }
-        return;
-      }
-      try {
-        resolve(JSON.parse(output));
-      } catch {
-        reject(new Error(`Photo audit returned invalid JSON: ${output.slice(0, 300)}`));
-      }
-    });
+        try {
+          resolve(JSON.parse(output));
+        } catch {
+          reject(new Error(`Photo audit returned invalid JSON: ${output.slice(0, 300)}`));
+        }
+      },
+    );
   });
 }
 
@@ -63,8 +86,11 @@ function readJsonBody(req: any): Promise<any> {
       if (raw.length > 64_000) reject(new Error("Request body too large"));
     });
     req.on("end", () => {
-      try { resolve(JSON.parse(raw || "{}")); }
-      catch { reject(new Error("Invalid JSON body")); }
+      try {
+        resolve(JSON.parse(raw || "{}"));
+      } catch {
+        reject(new Error("Invalid JSON body"));
+      }
     });
     req.on("error", reject);
   });
@@ -96,7 +122,6 @@ function upstreamTileUrls(mode: string, z: number, y: number, x: number): string
       `https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/${z}/${y}/${x}`,
     ];
   }
-  // mode === "topo"
   if (z >= 14) {
     return [
       `https://webrd02.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=${x}&y=${y}&z=${z}`,
@@ -111,11 +136,7 @@ function upstreamTileUrls(mode: string, z: number, y: number, x: number): string
 
 function findValidCachedTile(mode: string, zStr: string, yStr: string, xStr: string): string | null {
   const z = Number(zStr);
-  const roots = [
-    LOCAL_TILES_WRITE_ROOT,
-    LOCAL_TILES_CACHE_ROOT,
-    FALLBACK_FOOD_TILES_CACHE_ROOT,
-  ];
+  const roots = [LOCAL_TILES_WRITE_ROOT, LOCAL_TILES_CACHE_ROOT, FALLBACK_FOOD_TILES_CACHE_ROOT];
   for (const root of roots) {
     const candidate = path.join(root, mode, zStr, yStr, `${xStr}.jpg`);
     try {
@@ -159,16 +180,18 @@ async function fetchValidTileBuffer(mode: string, z: number, y: number, x: numbe
   return null;
 }
 
-function attachZhuoweiMiddleware(middlewares: {
+function attachDrinkMiddleware(middlewares: {
   use: (fn: (req: any, res: any, next: () => void) => void) => void;
 }) {
   const baseNoSlash = base.replace(/\/$/, "");
   middlewares.use(async (req, res, next) => {
     if (!req.url) return next();
     const requestUrl = new URL(req.url, "http://localhost");
-    const normPathname = baseNoSlash && requestUrl.pathname.startsWith(`${baseNoSlash}/`)
-      ? requestUrl.pathname.slice(baseNoSlash.length)
-      : requestUrl.pathname;
+    const normPathname =
+      baseNoSlash && requestUrl.pathname.startsWith(`${baseNoSlash}/`)
+        ? requestUrl.pathname.slice(baseNoSlash.length)
+        : requestUrl.pathname;
+
     if (req.method === "GET" && normPathname === "/__photo_audit/candidates") {
       const id = requestUrl.searchParams.get("id") ?? "";
       const query = requestUrl.searchParams.get("q") ?? "";
@@ -192,12 +215,28 @@ function attachZhuoweiMiddleware(middlewares: {
         return sendJson(res, 500, { error: error instanceof Error ? error.message : String(error) });
       }
     }
+
+    // Rewrite root/index requests to the dedicated standalone hall HTML file
+    if (activeHall) {
+      const isHallRoot =
+        requestUrl.pathname === "/" ||
+        requestUrl.pathname === "/index.html" ||
+        (baseNoSlash &&
+          (requestUrl.pathname === baseNoSlash ||
+            requestUrl.pathname === `${baseNoSlash}/` ||
+            requestUrl.pathname === `${baseNoSlash}/index.html`));
+      if (isHallRoot) {
+        req.url = `${base}${activeHall}.html${requestUrl.search}`;
+      }
+    } else if (base === "/") {
+      const hallMatch = requestUrl.pathname.match(/^\/(tea|wine|coffee)\/?$/);
+      if (hallMatch) {
+        req.url = `/${hallMatch[1]}.html${requestUrl.search}`;
+      }
+    }
+
     if (baseNoSlash && req.url.startsWith(`${baseNoSlash}${baseNoSlash}/`)) {
       req.url = req.url.replace(new RegExp(`^${baseNoSlash}${baseNoSlash}/`), base);
-    } else if (req.url.startsWith("/my_drink/my_drink/")) {
-      req.url = req.url.replace(/^\/my_drink\/my_drink\//, base);
-    } else if (base === "/" && (req.url.startsWith("/drink/") || req.url.startsWith("/my_drink/"))) {
-      req.url = req.url.replace(/^\/(my_)?drink\//, "/") || "/";
     } else if (
       base !== "/" &&
       (req.url.startsWith("/photos/") ||
@@ -207,7 +246,7 @@ function attachZhuoweiMiddleware(middlewares: {
       req.url = `${baseNoSlash}${req.url}`;
     }
 
-    // Local disk-caching tile proxy: /(drink/|my_drink/)?tiles-cache/:mode/:z/:y/:x.jpg
+    // Local disk-caching tile proxy: /(tea|wine|coffee)?/tiles-cache/:mode/:z/:y/:x.jpg
     const cleanUrl = req.url.split("?")[0];
     const tileMatch = cleanUrl.match(
       /\/tiles-cache\/(topo|satellite|street|ref)\/(\d+)\/(\d+)\/(\d+)\.jpg$/,
@@ -246,23 +285,26 @@ function attachZhuoweiMiddleware(middlewares: {
   });
 }
 
+const defaultPort = activeHall === "wine" ? 5198 : activeHall === "coffee" ? 5199 : 5197;
+
 export default defineConfig({
   base,
+  cacheDir: activeHall ? `node_modules/.vite-${activeHall}` : "node_modules/.vite",
   plugins: [
     react(),
     {
-      name: "zhuowei-dual-base-and-tile-cache",
+      name: "drink-standalone-halls-and-tile-cache",
       configureServer(server) {
-        attachZhuoweiMiddleware(server.middlewares);
+        attachDrinkMiddleware(server.middlewares);
       },
       configurePreviewServer(server) {
-        attachZhuoweiMiddleware(server.middlewares);
+        attachDrinkMiddleware(server.middlewares);
       },
     },
   ],
   server: {
     host: process.env.HOST ?? "::",
-    port: Number(process.env.PORT ?? 5197),
+    port: Number(process.env.PORT ?? defaultPort),
     strictPort: true,
     allowedHosts: true,
   },
@@ -274,6 +316,11 @@ export default defineConfig({
   build: {
     chunkSizeWarningLimit: 6500,
     rollupOptions: {
+      input: {
+        tea: path.resolve(process.cwd(), "tea.html"),
+        wine: path.resolve(process.cwd(), "wine.html"),
+        coffee: path.resolve(process.cwd(), "coffee.html"),
+      },
       output: {
         manualChunks(id) {
           if (id.includes("node_modules/maplibre-gl")) {

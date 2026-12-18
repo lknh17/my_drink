@@ -132,9 +132,55 @@ KNOWN_BAD_ASSET_IDS = {
     "bj-gujinggong-gu20", "bj-yili-wangjiu", "bj-baiyunbian-20",
     "weihenstephaner-hefeweissbier", "guyuelongshan-yuanhong",
     "kuaijishan-20-jiafan", "yunnan-aoyun-cabernet", "ardbeg-10",
-    "foursquare-aged-rum", "coffee-kenya-nyeri-sl28",
+    "foursquare-aged-rum",     "coffee-kenya-nyeri-sl28",
     "coffee-yunnan-baoshan-typica", "coffee-yunnan-menglian-honey",
     "coffee-colombia-pink-bourbon-anaerobic",
+    "coffee-brazil-rainha-yellow-bourbon",
+    "coffee-colombia-el-paraiso-peach",
+    "coffee-costa-rica-musician-honey",
+    "coffee-espresso-classic-dark-blend",
+    "coffee-espresso-milan-floral-blend",
+    "coffee-ethiopia-gedeb-natural",
+    "coffee-guji-hambela-huakuai-8",
+    "coffee-hainan-xinglong-robusta",
+    "coffee-panama-esmeralda-natural",
+    "coffee-panama-gesha-washed",
+    "coffee-sumatra-mandheling-wethulled",
+    "coffee-yunnan-lancang-double-anaerobic",
+    "coffee-yunnan-lincang-sarchimor",
+    "coffee-yunnan-zhukula-1892",
+    "craft-coffee-proc-carbonic-maceration",
+    "craft-coffee-proc-swiss-water-decaf",
+    "craft-coffee-proc-thermal-shock",
+    "craft-coffee-species-arabica",
+    "craft-coffee-step4",
+    "craft-coffee-step5",
+    "drink-long-black",
+    "drink-piccolo",
+    "drink-plum-coldbrew-tonic",
+    "gear-aeropress",
+    "gear-clever-dripper",
+    "gear-comandante-c40",
+    "gear-flow-rate-scale",
+    "gear-french-press",
+    "gear-hario-v60",
+    "gear-kalita-wave",
+    "gear-linea-dual-boiler",
+    "gear-mahlkonig-ek43",
+    "gear-milk-pitcher",
+    "gear-origami-dripper",
+    "gear-pid-gooseneck-kettle",
+    "gear-single-dose-df64",
+    "gear-spring-lever",
+    "origin-brazil-minas-cerrado",
+    "origin-costa-rica-tarrazu",
+    "origin-ethiopia-yirgacheffe",
+    "origin-hainan-xinglong",
+    "origin-panama-boquete",
+    "origin-rwanda-huye",
+    "origin-yunnan-simao-lancang",
+    "city-oslo-copenhagen",
+    "city-yunnan",
 }
 
 DRINK_POSITIVE = (
@@ -246,6 +292,26 @@ POISON_KEYWORDS = (
     "book-cover",
     "封面",
     "书影",
+    "旗舰店",
+    "淘宝",
+    "天猫",
+    "京东",
+    "包邮",
+    "组合装",
+    "燃zhi",
+    "去shui肿",
+    "挂耳",
+    "袋泡",
+    "可磨粉",
+    "咨询客服",
+    "批发",
+    "一亩田",
+    "价目表",
+    "摄图",
+    "正版商用",
+    "袋装",
+    "罐装",
+    "什么值得买",
 )
 
 lock = threading.Lock()
@@ -292,8 +358,75 @@ QUERY_OVERRIDES = {
     "city-tokyo": "东京 纯喫茶 复古咖啡馆 法兰绒手冲",
     "city-shanghai": "上海 武康路 街角精品咖啡馆 梧桐街区",
     "city-chengdu-hangzhou": "成都 庭院独立咖啡馆 盖碗咖啡",
-    "city-oslo-copenhagen": "北欧 哥本哈根 奥斯陆 极简精品咖啡店",
+    "city-oslo-copenhagen": "Oslo specialty coffee bar filter coffee",
     "city-taipei": "台北 街巷自家烘焙独立咖啡馆",
+    "city-yunnan": "云南保山 普洱 高山咖啡庄园 咖啡树 云海",
+    "coffee-panama-gesha-washed": "Geisha coffee beans Panama Boquete pour over",
+    "coffee-panama-esmeralda-natural": "Panama Geisha coffee cherries drying beds",
+    "coffee-ethiopia-gedeb-natural": "Ethiopian coffee beans natural drying bed Yirgacheffe",
+    "coffee-guji-hambela-huakuai-8": "Ethiopia Guji coffee cherries natural process",
+    "coffee-kenya-nyeri-sl28": "Kenya AA coffee beans roasted",
+    "coffee-colombia-pink-bourbon-anaerobic": "Colombia Huila coffee cherries harvest",
+    "coffee-colombia-el-paraiso-peach": "Colombian coffee beans specialty pour over",
+    "coffee-costa-rica-musician-honey": "Costa Rica honey process coffee drying",
+    "coffee-brazil-rainha-yellow-bourbon": "Yellow Bourbon coffee cherries Brazil plantation",
+    "coffee-sumatra-mandheling-wethulled": "Sumatra Mandheling coffee beans green and roasted",
+    "coffee-espresso-classic-dark-blend": "dark roast espresso coffee beans crema",
+    "coffee-espresso-milan-floral-blend": "Italian espresso extraction crema portafilter",
+    "coffee-yunnan-baoshan-typica": "Yunnan coffee plantation arabica cherries",
+    "coffee-yunnan-menglian-honey": "coffee honey process parchment drying sun",
+    "coffee-yunnan-lancang-double-anaerobic": "specialty coffee beans roasted macro",
+    "coffee-yunnan-lincang-sarchimor": "coffee plantation mountain mist trees",
+    "coffee-yunnan-zhukula-1892": "old coffee trees Yunnan mountain",
+    "coffee-hainan-xinglong-robusta": "Robusta coffee beans roasted dark",
+    "craft-coffee-proc-carbonic-maceration": "coffee cherries fermentation tank carbonic",
+    "craft-coffee-proc-swiss-water-decaf": "decaf green and roasted coffee beans",
+    "craft-coffee-proc-thermal-shock": "specialty coffee cupping bowls spoons",
+    "craft-coffee-species-arabica": "Coffea arabica ripe red cherries branch",
+    "craft-coffee-step4": "Probat coffee roaster cooling tray roasted beans",
+    "craft-coffee-step5": "Hario V60 pour over coffee kettle blooming",
+    "drink-long-black": "Long Black coffee double espresso crema cup",
+    "drink-piccolo": "Cortado piccolo latte glass coffee",
+    "drink-plum-coldbrew-tonic": "espresso tonic iced coffee glass lemon",
+    "drink-coconut-latte": "iced coconut latte coffee layered glass",
+    "drink-pourover-filter": "pour over filter coffee glass server carafe",
+    "gear-aeropress": "AeroPress coffee maker brewing",
+    "gear-clever-dripper": "coffee dripper pour over filter cone",
+    "gear-comandante-c40": "manual hand coffee grinder burr",
+    "gear-flow-rate-scale": "digital coffee scale pour over espresso timer",
+    "gear-french-press": "French press coffee plunger glass carafe",
+    "gear-hario-v60": "Hario V60 ceramic dripper pour over coffee",
+    "gear-kalita-wave": "Kalita Wave stainless steel dripper coffee",
+    "gear-linea-dual-boiler": "La Marzocco Linea espresso machine cafe",
+    "gear-mahlkonig-ek43": "Mahlkonig EK43 coffee grinder cafe",
+    "gear-milk-pitcher": "barista steaming milk pitcher latte art",
+    "gear-origami-dripper": "ceramic pour over coffee dripper filter",
+    "gear-pid-gooseneck-kettle": "gooseneck pour over coffee kettle",
+    "gear-single-dose-df64": "espresso coffee grinder burr barista",
+    "gear-spring-lever": "La Pavoni lever espresso machine chrome",
+    "origin-brazil-minas-cerrado": "Minas Gerais Brazil coffee plantation harvest",
+    "origin-costa-rica-tarrazu": "Costa Rica Tarrazu coffee plantation mountains",
+    "origin-ethiopia-yirgacheffe": "Yirgacheffe Ethiopia coffee ceremony beans",
+    "origin-hainan-xinglong": "Coffea canephora robusta plantation tropical",
+    "origin-panama-boquete": "Boquete Panama Baru volcano coffee farm",
+    "origin-rwanda-huye": "Rwanda coffee washing station hills",
+    "origin-yunnan-simao-lancang": "Pu'er Yunnan mountain plantation clouds",
+    "brand-starbucks": "Starbucks Reserve Roastery coffee bar",
+    "brand-lavazza": "Lavazza espresso coffee cup Italy",
+    "brand-illy": "illy coffee espresso cup tin",
+    "brand-peets": "Peet's Coffee cafe sign roasted beans",
+    "brand-tims-costa": "Costa Coffee cafe latte cup",
+    "brand-blue-bottle": "Blue Bottle Coffee cafe pour over bar",
+    "brand-arabica": "Arabica Kyoto coffee shop espresso",
+    "brand-bacha": "Moroccan coffee pot gold salon",
+    "brand-fuglen-wendelboe": "Oslo coffee bar Fuglen pour over",
+    "brand-luckin": "Luckin Coffee store China iced latte",
+    "brand-manner": "Shanghai specialty coffee shop espresso bar",
+    "brand-mstand": "boutique specialty coffee shop latte",
+    "brand-grid-seesaw": "specialty coffee roaster cupping single origin",
+    "brand-beamtimer-mingqian": "specialty coffee roasting drum beans",
+    "brand-captain-george-frontstreet": "world brewers cup pour over coffee stage",
+    "brand-maruyama-onyx": "specialty coffee roastery bags pour over",
 }
 
 
@@ -508,6 +641,7 @@ def parse_all_items() -> list[dict[str, Any]]:
         ...pack(c.beverages, "coffee-drink"),
         ...pack(c.brewMethods, "coffee-brew", "name"),
         ...pack(c.equipment, "coffee-equipment", "name"),
+        ...pack(c.brands || [], "coffee-brand", "name"),
         ...pack(c.cityEcologies, "coffee-ecology", "cityOrRegion")
       ]));
     '''
@@ -626,7 +760,9 @@ def score_candidate_semantics(
         score += 10
 
     if provider in ("wiki-zh-hd", "wikimedia-commons-hd"):
-        score += 18
+        score += 36
+    elif cand_w == 500 and cand_h == 500:
+        score -= 25
 
     return max(0, min(100, score)), matched
 
@@ -865,10 +1001,15 @@ def ranked_candidates(item: dict[str, Any], custom_query: str = "") -> list[dict
     return ranked[:8]
 
 
+_ITEMS_CACHE: dict[str, dict[str, Any]] | None = None
+
+
 def item_by_id(cid: str) -> dict[str, Any]:
-    items = {item["id"]: item for item in parse_all_items()}
-    if cid in items:
-        return items[cid]
+    global _ITEMS_CACHE
+    if _ITEMS_CACHE is None:
+        _ITEMS_CACHE = {item["id"]: item for item in parse_all_items()}
+    if cid in _ITEMS_CACHE:
+        return _ITEMS_CACHE[cid]
     return {
         "id": cid,
         "title": cid,
@@ -966,7 +1107,7 @@ def fetch_one(item: dict[str, Any]) -> dict[str, Any]:
         candidates.extend(search_so_hd_candidates(query))
         if len(candidates) < 6:
             candidates.extend(search_baidu_flip_hd(query))
-    elif cid in QUERY_OVERRIDES or kind in ("coffee-ecology", "coffee-drink", "coffee-equipment"):
+    elif cid in QUERY_OVERRIDES or kind in ("coffee-ecology", "coffee-drink", "coffee-equipment", "coffee-brand"):
         candidates.extend(search_wikimedia_commons_hd(query))
         candidates.extend(search_so_hd_candidates(query))
         if len(candidates) < 6:
@@ -996,7 +1137,7 @@ def fetch_one(item: dict[str, Any]) -> dict[str, Any]:
 
     if len(scored) < 6:
         for cand in candidates[:10]:
-            if not any(pw in (cand["title"] or "").lower() for pw in ("logo", "地图", "二维码", "卡通")):
+            if not any(pw.lower() in (cand["title"] or "").lower() for pw in POISON_KEYWORDS):
                 scored.append((55, [f"entity:{clean}"], cand))
 
     for sem, matched, cand in scored[:12]:

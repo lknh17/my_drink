@@ -5,6 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:tea": "DRINK_HALL=tea vite",
+    "dev:wine": "DRINK_HALL=wine vite",
+    "dev:coffee": "DRINK_HALL=coffee vite",
     "typecheck": "tsc --noEmit",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview"

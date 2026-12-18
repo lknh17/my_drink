@@ -5,12 +5,10 @@ export type HallId = "portal" | "tea" | "wine" | "coffee";
 export type DrinkDomainHallId = Exclude<HallId, "portal">;
 
 export type CoffeeSubView =
-  | "botany"
-  | "terroir"
-  | "monographs"
-  | "brewing"
-  | "equipment"
-  | "ecology";
+  | "beans-origins"
+  | "beverages"
+  | "espresso-craft"
+  | "brands";
 
 export type ProvinceId =
   | "bj"
@@ -215,7 +213,9 @@ export type DrinkSearchKind =
   | "coffee-bean"
   | "coffee-drink"
   | "coffee-equipment"
-  | "coffee-origin";
+  | "coffee-origin"
+  | "coffee-brand"
+  | "coffee-varietal";
 
 export interface DrinkRouteTarget {
   hall: HallId;
@@ -234,6 +234,7 @@ export interface DrinkRouteTarget {
   drink?: string;
   gear?: string;
   origin?: string;
+  brand?: string;
   varietal?: string;
 }
 

@@ -1,12 +1,10 @@
-import type { CoffeeSubView, HallId } from "../../../core/types";
 import { useDrinkFootprints } from "../../../core/drinkFootprints";
+import type { CoffeeSubView, DrinkDomainHallId } from "../../../core/types";
 import type { CoffeeCompendiumBundle } from "../types";
-import { CoffeeBotanyAndProcessView } from "./CoffeeBotanyAndProcessView";
-import { CoffeeTerroirAtlasView } from "./CoffeeTerroirAtlasView";
-import { CoffeeBeanMonographReader } from "./CoffeeBeanMonographReader";
-import { CoffeeBeverageAndBrewLabView } from "./CoffeeBeverageAndBrewLabView";
-import { CoffeeEquipmentGalleryView } from "./CoffeeEquipmentGalleryView";
-import { CoffeeCultureAndEcologyView } from "./CoffeeCultureAndEcologyView";
+import { CoffeeBeansAndOriginsView } from "./CoffeeBeansAndOriginsView";
+import { CoffeeBeverageCompendiumView } from "./CoffeeBeverageCompendiumView";
+import { CoffeeBrandsAndSignaturesView } from "./CoffeeBrandsAndSignaturesView";
+import { CoffeeEspressoAndEquipmentView } from "./CoffeeEspressoAndEquipmentView";
 import "../coffee.css";
 import "./coffeeHall.css";
 
@@ -17,60 +15,130 @@ export interface CoffeeHallShellProps {
   selectedBeanId: string | null;
   selectedDrinkId: string | null;
   selectedGearId: string | null;
-  onSubViewChange: (sub: CoffeeSubView) => void;
-  onSelectOrigin: (originId: string | null) => void;
-  onSelectBean: (beanId: string | null) => void;
-  onSelectDrink: (drinkId: string | null) => void;
-  onSelectGear: (gearId: string | null) => void;
-  onNavigateHall: (hall: HallId) => void;
+  selectedBrandId: string | null;
+  onSubViewChange: (v: CoffeeSubView) => void;
+  onSelectOrigin: (id: string | null) => void;
+  onSelectBean: (id: string | null) => void;
+  onSelectDrink: (id: string | null) => void;
+  onSelectGear: (id: string | null) => void;
+  onSelectBrand: (id: string | null) => void;
+  onNavigateHall?: (hall: DrinkDomainHallId | "portal") => void;
   onOpenSearch: () => void;
   onOpenPassport: () => void;
   onOpenCalibration?: () => void;
 }
 
 export function CoffeeHallShell(props: CoffeeHallShellProps) {
+  const { bundle, activeSubView, onSubViewChange } = props;
   const { countsByHall } = useDrinkFootprints();
-  const volumes: Array<{ id: CoffeeSubView; label: string }> = [
-    { id: "botany", label: "卷一 · 树种与后制" },
-    { id: "terroir", label: `卷二 · 全球与云南庄园 (${props.bundle.origins.length})` },
-    { id: "monographs", label: `卷三 · 寻豆本纪 (${props.bundle.beans.length})` },
-    { id: "brewing", label: `卷四 · 饮品与萃取 (${props.bundle.beverages.length})` },
-    { id: "equipment", label: `卷五 · 器具道场 (${props.bundle.equipment.length})` },
-    { id: "ecology", label: `卷六 · 浪潮与生态 (${props.bundle.cityEcologies.length})` },
+
+  const nav: Array<{ id: CoffeeSubView; code: string; label: string; meta: string }> = [
+    {
+      id: "beans-origins",
+      code: "01",
+      label: "豆种与核心产区",
+      meta: `${bundle.origins.length} 产区 · ${bundle.beans.length} 代表豆`,
+    },
+    {
+      id: "beverages",
+      code: "02",
+      label: "咖啡饮品全谱",
+      meta: `${bundle.beverages.length} 款配方解剖`,
+    },
+    {
+      id: "espresso-craft",
+      code: "03",
+      label: "意式制作与设备",
+      meta: `7步 SOP · ${bundle.equipment.length} 器具`,
+    },
+    {
+      id: "brands",
+      code: "04",
+      label: "品牌与特色款",
+      meta: `${bundle.brands.length} 大全球/中国厂牌`,
+    },
   ];
-  const goBean = (id: string) => { props.onSelectBean(id); props.onSubViewChange("monographs"); };
-  const goOrigin = (id: string) => { props.onSelectOrigin(id); props.onSubViewChange("terroir"); };
-  const goBrew = () => props.onSubViewChange("brewing");
-  const goGear = (id: string) => { props.onSelectGear(id); props.onSubViewChange("equipment"); };
 
   return (
-    <div className="coffee-hall" data-testid="coffee-hall-shell" data-coffee-subview={props.activeSubView}>
+    <div className="coffee-hall" data-testid="coffee-hall">
       <header className="coffee-topbar">
-        <button type="button" className="coffee-home" onClick={() => props.onNavigateHall("portal")}>← 酌味总门户</button>
-        <div className="coffee-brand">
-          <span className="coffee-stamp-seal">咖典</span>
-          <strong>咖典 · 精品咖啡全集</strong>
+        <div className="coffee-topbar-left">
+          <a href="/" className="coffee-hub-link" data-testid="coffee-back-hub-link" title="返回 Web Center 中枢">
+            ← HUB
+          </a>
+          <span className="coffee-serial-badge">LAB // 03</span>
+          <div className="coffee-brand">
+            <strong>咖典 · 精品咖啡志</strong>
+            <span className="coffee-badge">NORDIC ROASTERY &amp; EXTRACTION LAB</span>
+          </div>
         </div>
-        <div className="zw-topbar-actions">
-          <button type="button" className="coffee-nav-btn" onClick={() => props.onNavigateHall("tea")}>🍵 茗典·茶馆</button>
-          <button type="button" className="coffee-nav-btn" onClick={() => props.onNavigateHall("wine")}>🥃 醺典·酒馆</button>
-          <button type="button" className="coffee-nav-btn" onClick={props.onOpenSearch}>⌘K 检索</button>
-          <button type="button" className="coffee-nav-btn" onClick={props.onOpenPassport}>📜 品饮护照 · {countsByHall.coffee}</button>
+
+        <div className="coffee-topbar-actions">
+          <button type="button" className="coffee-lab-btn" onClick={props.onOpenSearch}>
+            FIND <span className="coffee-kbd">⌘K</span>
+          </button>
+          <button type="button" className="coffee-lab-btn accent" onClick={props.onOpenPassport}>
+            CUPPING LOG [{countsByHall.coffee}]
+          </button>
           {props.onOpenCalibration && (
-            <button type="button" className="coffee-nav-btn" onClick={props.onOpenCalibration}>🖼️ 配图校准</button>
+            <button type="button" className="coffee-lab-btn" onClick={props.onOpenCalibration}>
+              PHOTO AUDIT
+            </button>
           )}
         </div>
       </header>
-      <nav className="coffee-volume-nav" aria-label="咖典六卷">
-        {volumes.map((volume) => <button key={volume.id} type="button" className={volume.id === props.activeSubView ? "active" : ""} onClick={() => props.onSubViewChange(volume.id)}>{volume.label}</button>)}
+
+      <nav className="coffee-volume-nav" aria-label="咖典四卷导航">
+        {nav.map((n) => (
+          <button
+            type="button"
+            key={n.id}
+            className={activeSubView === n.id ? "active" : ""}
+            onClick={() => onSubViewChange(n.id)}
+          >
+            <span className="coffee-vol-code">{n.code}</span>
+            <span className="coffee-vol-copy">
+              <strong>{n.label}</strong>
+              <small>{n.meta}</small>
+            </span>
+          </button>
+        ))}
       </nav>
+
       <main className="coffee-container">
-        {props.activeSubView === "botany" && <CoffeeBotanyAndProcessView bundle={props.bundle} onSelectBean={goBean} />}
-        {props.activeSubView === "terroir" && <CoffeeTerroirAtlasView bundle={props.bundle} selectedOriginId={props.selectedOriginId} onSelectOrigin={props.onSelectOrigin} onSelectBean={goBean} />}
-        {props.activeSubView === "monographs" && <CoffeeBeanMonographReader bundle={props.bundle} selectedBeanId={props.selectedBeanId} onSelectBean={props.onSelectBean} onSelectOrigin={goOrigin} onOpenBrewing={goBrew} />}
-        {props.activeSubView === "brewing" && <CoffeeBeverageAndBrewLabView bundle={props.bundle} selectedDrinkId={props.selectedDrinkId} onSelectDrink={props.onSelectDrink} onSelectGear={goGear} />}
-        {props.activeSubView === "equipment" && <CoffeeEquipmentGalleryView bundle={props.bundle} selectedGearId={props.selectedGearId} onSelectGear={props.onSelectGear} />}
-        {props.activeSubView === "ecology" && <CoffeeCultureAndEcologyView bundle={props.bundle} />}
+        {activeSubView === "beans-origins" && (
+          <CoffeeBeansAndOriginsView
+            bundle={bundle}
+            selectedOriginId={props.selectedOriginId}
+            onSelectOrigin={props.onSelectOrigin}
+            selectedBeanId={props.selectedBeanId}
+            onSelectBean={props.onSelectBean}
+            onOpenBeverages={() => onSubViewChange("beverages")}
+            onOpenEspressoCraft={() => onSubViewChange("espresso-craft")}
+          />
+        )}
+        {activeSubView === "beverages" && (
+          <CoffeeBeverageCompendiumView
+            bundle={bundle}
+            selectedDrinkId={props.selectedDrinkId}
+            onSelectDrink={props.onSelectDrink}
+            onOpenEspressoCraft={() => onSubViewChange("espresso-craft")}
+          />
+        )}
+        {activeSubView === "espresso-craft" && (
+          <CoffeeEspressoAndEquipmentView
+            bundle={bundle}
+            selectedGearId={props.selectedGearId}
+            onSelectGear={props.onSelectGear}
+          />
+        )}
+        {activeSubView === "brands" && (
+          <CoffeeBrandsAndSignaturesView
+            bundle={bundle}
+            selectedBrandId={props.selectedBrandId}
+            onSelectBrand={props.onSelectBrand}
+          />
+        )}
       </main>
     </div>
   );

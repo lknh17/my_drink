@@ -29,7 +29,7 @@ export interface TeaHallShellProps {
   onSelectMountain: (mountainId: string | null) => void;
   onSelectTea: (teaId: string | null) => void;
   onSelectWare?: (wareId: string | null) => void;
-  onNavigateHall: (hall: HallId) => void;
+  onNavigateHall?: (hall: HallId) => void;
   onOpenSearch: () => void;
   onOpenPassport: () => void;
   onOpenCalibration?: () => void;
@@ -164,7 +164,6 @@ export function TeaHallShell({
   onSelectMountain,
   onSelectTea,
   onSelectWare,
-  onNavigateHall,
   onOpenSearch,
   onOpenPassport,
   onOpenCalibration,
@@ -282,14 +281,14 @@ export function TeaHallShell({
       <header className="tea-shell-header">
         <div className="tea-topbar-row">
           <div className="tea-topbar-left">
-            <button
-              type="button"
+            <a
+              href="/"
               className="tea-back-portal-btn"
-              data-testid="tea-back-portal-btn"
-              onClick={() => onNavigateHall("portal")}
+              data-testid="tea-back-hub-link"
+              title="返回 Web Center 中枢"
             >
-              ← 酌味总门户
-            </button>
+              ← 中枢
+            </a>
 
             <span className="tea-brand-divider" aria-hidden="true" />
 
@@ -302,7 +301,7 @@ export function TeaHallShell({
                   MINGDIAN · SONG-FOLIO CHINESE TEA COMPENDIUM
                 </span>
                 <div className="tea-brand-main">
-                  <h1>茗典 · 中华茶馆</h1>
+                  <h1>茗典 · 中华茶志</h1>
                   <span className="tea-brand-sub">天青素宣 · 宋韵山岚</span>
                 </div>
               </div>
@@ -310,32 +309,13 @@ export function TeaHallShell({
           </div>
 
           <div className="tea-topbar-right">
-            <div className="tea-hall-switcher" role="group" aria-label="跨馆切换">
-              <button
-                type="button"
-                className="tea-hall-switch-btn wine"
-                data-testid="tea-switch-wine-btn"
-                onClick={() => onNavigateHall("wine")}
-              >
-                🍷 醺典·酒馆
-              </button>
-              <button
-                type="button"
-                className="tea-hall-switch-btn coffee"
-                data-testid="tea-switch-coffee-btn"
-                onClick={() => onNavigateHall("coffee")}
-              >
-                ☕ 咖典·咖啡馆
-              </button>
-            </div>
-
             <button
               type="button"
               className="tea-action-btn"
               data-testid="tea-open-search-btn"
               onClick={onOpenSearch}
             >
-              🔍 检索 <span className="zw-kbd">⌘K</span>
+              🔍 茶录检索 <span className="zw-kbd">⌘K</span>
             </button>
 
             <button
@@ -344,12 +324,16 @@ export function TeaHallShell({
               data-testid="tea-open-passport-btn"
               onClick={onOpenPassport}
             >
-              📜 品饮护照
+              📜 茶帖手记
               <span className="tea-passport-count" data-testid="tea-passport-count">
                 {countsByHall.tea}
               </span>
             </button>
-            {onOpenCalibration && <button type="button" className="tea-action-btn" onClick={onOpenCalibration}>🖼️ 配图校准</button>}
+            {onOpenCalibration && (
+              <button type="button" className="tea-action-btn" onClick={onOpenCalibration}>
+                🖼️ 配图校准
+              </button>
+            )}
           </div>
         </div>
 

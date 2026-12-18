@@ -1,3 +1,874 @@
-.coffee-topbar{min-height:64px;padding:.55rem 1rem;gap:.8rem}.coffee-home{border:0;background:none;color:#2b1911;font-weight:800}.coffee-brand{display:flex;align-items:center;gap:.65rem;white-space:nowrap}.coffee-brand strong{font-family:var(--font-serif);font-size:1.05rem}.coffee-volume-nav{position:sticky;top:64px;z-index:44;display:flex;justify-content:center;gap:.35rem;padding:.55rem 1rem;background:rgba(244,239,230,.97);border-bottom:1px solid #b7a693;overflow-x:auto}.coffee-volume-nav button{white-space:nowrap;border:1px solid #b7a693;background:#faf7f1;color:#2b1911;border-radius:999px;padding:.42rem .7rem;font-size:.75rem;font-weight:700}.coffee-volume-nav button.active{background:#2b1911;color:#faf7f1;border-color:#2b1911}.coffee-volume{display:flex;flex-direction:column;gap:3rem;padding:2.2rem 0}.coffee-title{max-width:840px}.coffee-title>span,.coffee-sheet>small,.coffee-wave-feature>small{font:700 .7rem var(--font-mono);letter-spacing:.12em;color:#c86d3b}.coffee-title h1{font:700 clamp(2rem,5vw,4.2rem)/1.05 var(--font-serif);margin:.4rem 0;color:#2b1911}.coffee-title p{max-width:65ch;color:#60483c;line-height:1.75}.coffee-sheet{background:#faf7f1;border:1.5px solid #2b1911;border-radius:5px;padding:1.15rem;box-shadow:3px 3px 0 #ddd1c1}.coffee-sheet h3{margin:.3rem 0 .6rem}.coffee-sheet p{color:#594137;line-height:1.6}.coffee-species-grid,.coffee-card-grid,.coffee-science-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.coffee-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.coffee-science-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.coffee-sheet dl,.coffee-wave-feature dl{display:grid;grid-template-columns:auto 1fr;gap:.35rem .75rem}.coffee-sheet dt,.coffee-wave-feature dt{color:#8a6d5e}.coffee-sheet dd,.coffee-wave-feature dd{font-weight:700}.coffee-sheet i{font-size:.75rem;color:#776054}.coffee-tags{display:flex;flex-wrap:wrap;gap:.3rem;margin:.5rem 0}.coffee-tags span{background:#eee6d9;border:1px solid #c8b9a6;border-radius:999px;padding:.18rem .5rem;font-size:.72rem}.coffee-link{border:0;background:none;color:#2c6e63;font-weight:800;padding:.3rem 0;text-align:left}.coffee-link:hover{text-decoration:underline}.coffee-cutaway-layout{display:grid;grid-template-columns:1.25fr .75fr;gap:1rem;align-items:center}.coffee-cutaway{width:100%;background:#faf7f1;border:1.5px solid #2b1911;border-radius:6px}.coffee-meter{display:grid;grid-template-columns:90px 1fr;gap:.5rem;align-items:center;margin:.55rem 0;font-size:.78rem}.coffee-meter i{height:9px;background:#ded3c4;border-radius:9px;overflow:hidden}.coffee-meter b{display:block;height:100%;background:#c86d3b}.coffee-filterbar,.coffee-drink-tabs,.coffee-method-tabs,.coffee-burr-tabs{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1rem}.coffee-filterbar button,.coffee-drink-tabs button,.coffee-method-tabs button,.coffee-burr-tabs button{border:1.5px solid #2b1911;background:#faf7f1;padding:.5rem .75rem;border-radius:4px}.coffee-filterbar button.active,.coffee-drink-tabs button.active,.coffee-method-tabs button.active,.coffee-burr-tabs button.active{background:#2c6e63;color:white}.coffee-drink-tabs button,.coffee-method-tabs button{display:flex;flex-direction:column;text-align:left}.coffee-drink-tabs small,.coffee-method-tabs small{opacity:.7}.coffee-map-dossier{background:#faf7f1;border:1px solid #2b1911;padding:.8rem;max-width:300px}.coffee-reader{display:grid;grid-template-columns:270px minmax(0,1fr);gap:1.25rem}.coffee-directory{position:sticky;top:128px;align-self:start;max-height:calc(100vh - 145px);overflow:auto;display:flex;flex-direction:column;gap:.4rem}.coffee-directory input,.coffee-directory select{width:100%;padding:.55rem;border:1px solid #a89383;background:#faf7f1}.coffee-directory>button{display:flex;flex-direction:column;align-items:flex-start;padding:.65rem;border:1px solid #c7b7a4;background:#faf7f1}.coffee-directory>button.active{border-color:#c86d3b;border-left:5px solid #c86d3b}.coffee-directory>button span,.coffee-directory>button small{font-size:.68rem;color:#795f52}.coffee-dossier{background:#faf7f1;border:2px solid #2b1911}.coffee-perforated{display:flex;justify-content:space-between;padding:.65rem 1rem;background:#e9dfd0;border-bottom:2px dashed #2b1911;font-family:var(--font-mono)}.coffee-dossier-grid,.coffee-drink-lab,.coffee-brew-grid{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(0,1.2fr);gap:1.3rem;padding:1.3rem}.coffee-dossier>.coffee-science-grid,.coffee-golden,.coffee-footprint{margin:1.3rem}.coffee-origin-badge{border:1px solid #2c6e63;background:#e5f0ed;color:#205b52;padding:.35rem .6rem}.coffee-agtron{width:70px;height:70px;border-radius:50%;border:8px double #faf7f1;outline:1px solid #2b1911}.coffee-roast-curve,.coffee-radar{width:100%;max-height:220px}.coffee-roast-curve text{font-size:12px}.coffee-radar-label{display:inline-block;margin:.2rem;font-size:.7rem}.coffee-golden{padding:1rem;background:#f4efe6;border:1px solid #c8b9a6}.coffee-primary{background:#c86d3b!important;color:white;border:1.5px solid #2b1911!important;padding:.6rem .9rem!important;font-weight:800}.coffee-footprint{display:flex;gap:.5rem;flex-wrap:wrap}.coffee-footprint button{padding:.5rem .8rem;border:1px solid #2b1911;background:#faf7f1}.coffee-footprint button.on{background:#2c6e63;color:white}.coffee-footprint button.wish{background:#b23a2c;color:white}.coffee-footprint textarea{flex:1;min-width:220px;min-height:70px;padding:.6rem}.coffee-drink-lab{background:#faf7f1;border:2px solid #2b1911}.coffee-cup{width:100%;height:520px}.cup-label{font-size:10px;fill:#fff;paint-order:stroke;stroke:#2b1911;stroke-width:2px}.coffee-drink-copy small{font-size:.75rem}.coffee-drink-copy blockquote,.coffee-equipment-card blockquote,.coffee-city-card blockquote{border-left:4px solid #c86d3b;background:#f4efe6;padding:.75rem;display:flex;flex-direction:column}.coffee-warning{color:#8c2e23;background:#f8e8e4;padding:.55rem}.coffee-grind-strip{display:grid;grid-template-columns:repeat(4,1fr);background:#faf7f1;border:1.5px solid #2b1911;margin-bottom:1rem}.coffee-grind-strip span{padding:.8rem;border-right:1px solid #b7a693;font-size:.75rem;background-image:radial-gradient(#4d3528 1px,transparent 1px);background-size:var(--grain,9px) 9px}.coffee-grind-strip span:nth-child(2){--grain:7px}.coffee-grind-strip span:nth-child(3){--grain:5px}.coffee-grind-strip span:nth-child(4){--grain:3px}.coffee-grind-strip span.active{outline:4px solid #c86d3b;z-index:1}.coffee-dose{display:flex;flex-direction:column;gap:.5rem}.coffee-dose input{accent-color:#c86d3b}.coffee-timed-stages{padding:0;list-style:none}.coffee-timed-stages li{padding:.65rem;border-left:4px solid #c7b7a4;margin:.4rem 0;background:#f4efe6}.coffee-timed-stages li.active{border-color:#c86d3b;background:#f6e0d3}.coffee-timed-stages li span{float:right;font: .7rem var(--font-mono)}.coffee-timer{display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;background:#2b1911;color:#faf7f1;padding:2rem}.coffee-timer>strong{font:700 clamp(3rem,8vw,6rem) var(--font-mono);color:#e29a6e}.coffee-timer>div{display:flex;gap:.5rem}.coffee-timer>div button{padding:.6rem;border:1px solid white}.coffee-burr-tabs{display:grid;grid-template-columns:repeat(3,1fr)}.coffee-burr-tabs button{display:flex;flex-direction:column;gap:.3rem;text-align:left}.coffee-burr-svg{width:100%;max-height:300px}.coffee-burr-svg>g{fill:#c86d3b;stroke:#2b1911;stroke-width:3}.coffee-gold-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.35rem}.coffee-gold-grid span{padding:1rem .35rem;text-align:center;background:#e5ddd0;font-size:.75rem}.coffee-gold-grid .gold{background:#d8a63b;color:#2b1911;font-weight:900}.coffee-equipment-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.coffee-equipment-card{padding:1rem;background:#faf7f1;border:1px solid #b7a693}.coffee-equipment-card.active{outline:4px solid #c86d3b}.coffee-equipment-card p{font-size:.82rem;line-height:1.55}.coffee-equipment-card p b{display:block;color:#2c6e63}.coffee-selected-strip{position:sticky;bottom:1rem;background:#2b1911;color:#faf7f1;padding:.8rem;display:flex;gap:1rem;align-items:center}.coffee-selected-strip span{flex:1}.coffee-wave-line{display:flex;overflow-x:auto;border-bottom:3px solid #2b1911}.coffee-wave-line button{min-width:155px;border:0;background:none;padding:1rem;text-align:left;display:flex;flex-direction:column;position:relative}.coffee-wave-line button.active{background:#2b1911;color:white}.coffee-wave-line b{color:#c86d3b;font-size:1.4rem}.coffee-wave-feature{padding:1.5rem;background:#faf7f1;border:2px solid #2b1911}.coffee-city-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.coffee-city-card{display:grid;grid-template-columns:.8fr 1.2fr;gap:1rem;background:#faf7f1;border:1px solid #b7a693;padding:1rem}.coffee-city-card p{font-size:.84rem;line-height:1.6}
-@media(max-width:1000px){.coffee-topbar{position:relative}.coffee-volume-nav{top:0}.coffee-species-grid,.coffee-equipment-grid{grid-template-columns:repeat(2,1fr)}.coffee-reader{grid-template-columns:1fr}.coffee-directory{position:relative;top:0;max-height:none;display:grid;grid-template-columns:repeat(2,1fr)}}
-@media(max-width:700px){.coffee-brand{order:-1;width:100%}.coffee-volume-nav{justify-content:flex-start}.coffee-species-grid,.coffee-card-grid,.coffee-science-grid,.coffee-cutaway-layout,.coffee-dossier-grid,.coffee-drink-lab,.coffee-brew-grid,.coffee-equipment-grid,.coffee-city-grid,.coffee-city-card{grid-template-columns:1fr}.coffee-burr-tabs{grid-template-columns:1fr}.coffee-grind-strip{grid-template-columns:repeat(2,1fr)}.coffee-cup{height:380px}.coffee-directory{display:flex}.coffee-container{padding:0 .75rem}}
+/* ==========================================================================
+   「咖典 · 精品咖啡志」Industrial Roastery Shell, Swiss Grids & Telemetry UI
+   ========================================================================== */
+
+.coffee-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 46;
+  min-height: 58px;
+  padding: 0.62rem clamp(1rem, 2.8vw, 1.9rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  background: #111315;
+  color: #FFFFFF;
+  border-bottom: 3px solid #EB4F1C;
+}
+
+.coffee-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.coffee-hub-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.34rem 0.7rem;
+  border: 1.5px solid #4A5464;
+  background: transparent;
+  color: #DDE4EE;
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.coffee-hub-link:hover {
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+  background: #232830;
+}
+
+.coffee-serial-badge {
+  display: inline-block;
+  padding: 0.24rem 0.56rem;
+  background: #EB4F1C;
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.coffee-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.coffee-brand strong {
+  font-family: var(--font-heading);
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: -0.02em;
+}
+
+.coffee-badge {
+  font: 600 0.66rem var(--font-mono);
+  color: #9AA6B8;
+  letter-spacing: 0.1em;
+}
+
+.coffee-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.coffee-lab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.38rem 0.78rem;
+  border: 1.5px solid #495364;
+  background: #1C2026;
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.coffee-lab-btn:hover {
+  border-color: #FFFFFF;
+  background: #282E38;
+}
+
+.coffee-lab-btn.accent {
+  background: #EB4F1C;
+  border-color: #EB4F1C;
+  color: #FFFFFF;
+}
+
+.coffee-lab-btn.accent:hover {
+  background: #FF6330;
+}
+
+.coffee-kbd {
+  padding: 0.06rem 0.32rem;
+  background: #111315;
+  border: 1px solid #596578;
+  color: #D2DAE6;
+  font-size: 0.68rem;
+}
+
+/* 4-Column Swiss Engineering Volume Nav */
+.coffee-volume-nav {
+  position: sticky;
+  top: 58px;
+  z-index: 44;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(190px, 1fr));
+  background: #FFFFFF;
+  border-bottom: 2px solid #111315;
+  overflow-x: auto;
+}
+
+.coffee-volume-nav button {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.72rem 1.05rem;
+  border: 0;
+  border-right: 1.5px solid #CFD6E0;
+  background: #FFFFFF;
+  color: #111315;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.coffee-volume-nav button:last-child {
+  border-right: 0;
+}
+
+.coffee-volume-nav button:hover {
+  background: #EDF1F7;
+}
+
+.coffee-vol-code {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #EB4F1C;
+  flex-shrink: 0;
+}
+
+.coffee-vol-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.coffee-vol-copy strong {
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.coffee-vol-copy small {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: #5C6675;
+  white-space: nowrap;
+}
+
+.coffee-volume-nav button.active {
+  background: #111315;
+  color: #FFFFFF;
+  box-shadow: inset 0 -4px 0 #EB4F1C;
+}
+
+.coffee-volume-nav button.active .coffee-vol-code {
+  color: #FF7849;
+}
+
+.coffee-volume-nav button.active .coffee-vol-copy small {
+  color: #B4C0D0;
+}
+
+/* Volume Layout & Typography */
+.coffee-volume {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+  padding: 1.65rem 0 2.4rem;
+}
+
+.coffee-title {
+  width: 100%;
+  padding: 1.35rem 1.55rem;
+  background: #FFFFFF;
+  border: 2px solid #111315;
+  box-shadow: 6px 6px 0 #111315;
+}
+
+.coffee-title > span,
+.coffee-sheet > small,
+.coffee-wave-feature > small,
+.coffee-sec-kicker {
+  font: 700 0.7rem var(--font-mono);
+  letter-spacing: 0.12em;
+  color: #EB4F1C;
+  text-transform: uppercase;
+  display: block;
+}
+
+.coffee-title h1 {
+  font: 800 clamp(1.65rem, 3vw, 2.45rem)/1.14 var(--font-heading);
+  margin: 0.35rem 0 0.5rem;
+  color: #111315;
+  letter-spacing: -0.025em;
+}
+
+.coffee-title p {
+  max-width: 74ch;
+  color: #465060;
+  font-size: 0.92rem;
+  line-height: 1.66;
+}
+
+/* Swiss Sub-tabs */
+.coffee-subtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding: 0.55rem;
+  background: #E9EEF4;
+  border: 2px solid #111315;
+  border-radius: 0;
+}
+
+.coffee-subtabs button {
+  padding: 0.52rem 0.96rem;
+  border-radius: 0;
+  border: 1.5px solid transparent;
+  background: transparent;
+  color: #2F3742;
+  font-family: var(--font-heading);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.coffee-subtabs button:hover {
+  background: #FFFFFF;
+  border-color: #111315;
+  color: #111315;
+}
+
+.coffee-subtabs button.active {
+  background: #111315;
+  color: #FFFFFF;
+  border-color: #111315;
+  box-shadow: 3px 3px 0 #EB4F1C;
+}
+
+.coffee-sec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 3px solid #111315;
+}
+
+.coffee-sec-head h2 {
+  margin: 0.22rem 0 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.2rem, 2.1vw, 1.52rem);
+  font-weight: 800;
+  color: #111315;
+}
+
+.coffee-sec-sub {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: #525E70;
+}
+
+.coffee-sheet .zw-editorial-photo-mat { --photo-max-h: 175px; }
+.coffee-origin-card .zw-editorial-photo-mat { --photo-max-h: 150px; }
+.coffee-equipment-card .zw-editorial-photo-mat { --photo-max-h: 158px; }
+.coffee-city-card .zw-editorial-photo-mat { --photo-max-h: 175px; }
+.coffee-dossier-grid .zw-editorial-photo-mat,
+.coffee-drink-copy .zw-editorial-photo-mat,
+.coffee-drink-lab .zw-editorial-photo-mat { --photo-max-h: 225px; }
+
+/* Pure-White Brutalist Lab Sheets */
+.coffee-sheet {
+  background: #FFFFFF;
+  border: 2px solid #111315;
+  border-radius: 0;
+  padding: 1.18rem;
+  box-shadow: 4px 4px 0 #111315;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.coffee-sheet h3 {
+  margin: 0.35rem 0 0.6rem;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  color: #111315;
+}
+
+.coffee-sheet p {
+  color: #36404F;
+  line-height: 1.62;
+}
+
+.coffee-card-highlight {
+  outline: 3px solid #EB4F1C;
+  box-shadow: 5px 5px 0 #EB4F1C;
+  background: #FFFFFF;
+}
+
+.coffee-tagline-quote {
+  margin: 0.68rem 0 0;
+  padding: 0.7rem 0.9rem;
+  border: 1.5px solid #111315;
+  border-left: 5px solid #EB4F1C;
+  background: #F4F6F9;
+  font-size: 0.84rem;
+  color: #111315;
+  line-height: 1.6;
+}
+
+.coffee-species-grid,
+.coffee-card-grid,
+.coffee-science-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.05rem;
+}
+
+.coffee-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.coffee-science-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.coffee-sheet dl,
+.coffee-wave-feature dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.35rem 0.8rem;
+}
+
+.coffee-sheet dt,
+.coffee-wave-feature dt {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: #5C6675;
+}
+
+.coffee-sheet dd,
+.coffee-wave-feature dd {
+  font-weight: 700;
+  color: #111315;
+}
+
+.coffee-sheet i {
+  font-size: 0.75rem;
+  color: #5C6675;
+  font-style: normal;
+  font-family: var(--font-mono);
+}
+
+.coffee-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.55rem 0;
+}
+
+.coffee-tags span {
+  background: #E9EEF4;
+  border: 1px solid #111315;
+  border-radius: 0;
+  padding: 0.16rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #111315;
+}
+
+.coffee-link {
+  border: 0;
+  background: none;
+  color: #1554C0;
+  font-weight: 800;
+  padding: 0.28rem 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.coffee-link:hover {
+  color: #EB4F1C;
+  text-decoration: underline;
+}
+
+.coffee-cutaway-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 1.1rem;
+  align-items: center;
+}
+
+.coffee-cutaway {
+  width: 100%;
+  max-height: 260px;
+  background: #FFFFFF;
+  border: 2px solid #111315;
+  box-shadow: 4px 4px 0 #111315;
+  border-radius: 0;
+}
+
+.coffee-meter {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 0.55rem;
+  align-items: center;
+  margin: 0.55rem 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.coffee-meter i {
+  height: 11px;
+  background: #E4EAF2;
+  border: 1.5px solid #111315;
+  border-radius: 0;
+  overflow: hidden;
+}
+
+.coffee-meter b {
+  display: block;
+  height: 100%;
+  background: #EB4F1C;
+}
+
+.coffee-filterbar,
+.coffee-drink-tabs,
+.coffee-method-tabs,
+.coffee-burr-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.48rem;
+  margin-bottom: 1rem;
+}
+
+.coffee-filterbar button,
+.coffee-drink-tabs button,
+.coffee-method-tabs button,
+.coffee-burr-tabs button {
+  border: 2px solid #111315;
+  background: #FFFFFF;
+  color: #111315;
+  padding: 0.5rem 0.8rem;
+  border-radius: 0;
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.coffee-filterbar button:hover,
+.coffee-drink-tabs button:hover,
+.coffee-method-tabs button:hover,
+.coffee-burr-tabs button:hover {
+  background: #E9EEF4;
+}
+
+.coffee-filterbar button.active,
+.coffee-drink-tabs button.active,
+.coffee-method-tabs button.active,
+.coffee-burr-tabs button.active {
+  background: #1554C0;
+  color: #FFFFFF;
+  border-color: #111315;
+  box-shadow: 3px 3px 0 #111315;
+}
+
+.coffee-drink-tabs button,
+.coffee-method-tabs button {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.coffee-drink-tabs small,
+.coffee-method-tabs small {
+  font-family: var(--font-mono);
+  opacity: 0.78;
+}
+
+.coffee-map-dossier {
+  background: #FFFFFF;
+  border: 2px solid #111315;
+  box-shadow: 4px 4px 0 #111315;
+  padding: 0.85rem;
+  max-width: 310px;
+}
+
+/* Reader Directory & Dossier */
+.coffee-reader {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 1.3rem;
+}
+
+.coffee-directory {
+  position: sticky;
+  top: 130px;
+  align-self: start;
+  max-height: calc(100vh - 150px);
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.coffee-directory input,
+.coffee-directory select {
+  width: 100%;
+  padding: 0.56rem 0.65rem;
+  border: 2px solid #111315;
+  background: #FFFFFF;
+  color: #111315;
+  font-size: 0.82rem;
+}
+
+.coffee-directory > button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0.7rem;
+  border: 1.5px solid #111315;
+  background: #FFFFFF;
+  color: #111315;
+  cursor: pointer;
+  text-align: left;
+}
+
+.coffee-directory > button:hover {
+  background: #EDF1F7;
+}
+
+.coffee-directory > button.active {
+  border: 2px solid #111315;
+  border-left: 6px solid #EB4F1C;
+  background: #111315;
+  color: #FFFFFF;
+}
+
+.coffee-directory > button span,
+.coffee-directory > button small {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  color: #5C6675;
+}
+
+.coffee-directory > button.active span,
+.coffee-directory > button.active small {
+  color: #CBD5E1;
+}
+
+.coffee-dossier {
+  background: #FFFFFF;
+  border: 2px solid #111315;
+  box-shadow: 6px 6px 0 #111315;
+}
+
+.coffee-perforated {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.7rem 1.15rem;
+  background: #111315;
+  color: #FFFFFF;
+  border-bottom: 3px solid #EB4F1C;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.coffee-dossier-grid,
+.coffee-drink-lab,
+.coffee-brew-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.25fr);
+  gap: 1.35rem;
+  padding: 1.35rem;
+}
+
+.coffee-dossier > .coffee-science-grid,
+.coffee-golden,
+.coffee-footprint {
+  margin: 1.3rem;
+}
+
+.coffee-origin-badge {
+  border: 1.5px solid #111315;
+  background: #E8F0FE;
+  color: #1554C0;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.34rem 0.62rem;
+  cursor: pointer;
+}
+
+.coffee-agtron {
+  width: 68px;
+  height: 68px;
+  border-radius: 0;
+  border: 3px solid #111315;
+  box-shadow: 3px 3px 0 #111315;
+}
+
+.coffee-roast-curve,
+.coffee-radar {
+  width: 100%;
+  max-height: 220px;
+}
+
+.coffee-roast-curve text { font-size: 12px; font-family: var(--font-mono); }
+.coffee-radar-label { display: inline-block; margin: 0.2rem; font-family: var(--font-mono); font-size: 0.7rem; }
+
+.coffee-golden {
+  padding: 1.15rem;
+  background: #F4F6F9;
+  border: 2px solid #111315;
+}
+
+.coffee-primary {
+  background: #EB4F1C !important;
+  color: #FFFFFF !important;
+  border: 2px solid #111315 !important;
+  padding: 0.58rem 0.96rem !important;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  box-shadow: 3px 3px 0 #111315;
+  cursor: pointer;
+}
+
+.coffee-primary:hover {
+  background: #111315 !important;
+}
+
+.coffee-footprint {
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.coffee-footprint button {
+  padding: 0.52rem 0.86rem;
+  border: 2px solid #111315;
+  background: #FFFFFF;
+  color: #111315;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.coffee-footprint button.on {
+  background: #1554C0;
+  color: #FFFFFF;
+}
+
+.coffee-footprint button.wish {
+  background: #EB4F1C;
+  color: #FFFFFF;
+}
+
+.coffee-footprint textarea {
+  flex: 1;
+  min-width: 220px;
+  min-height: 70px;
+  padding: 0.65rem;
+  border: 2px solid #111315;
+  background: #F4F6F9;
+}
+
+.coffee-drink-lab {
+  background: #FFFFFF;
+  border: 2px solid #111315;
+  border-radius: 0;
+  box-shadow: 6px 6px 0 #111315;
+}
+
+.coffee-cup {
+  width: 100%;
+  max-width: 270px;
+  height: 310px;
+}
+
+.cup-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  fill: #fff;
+  paint-order: stroke;
+  stroke: #111315;
+  stroke-width: 2.5px;
+}
+
+.coffee-drink-copy small { font-size: 0.75rem; font-family: var(--font-mono); color: #5C6675; }
+
+.coffee-drink-copy blockquote,
+.coffee-equipment-card blockquote,
+.coffee-city-card blockquote {
+  border: 1.5px solid #111315;
+  border-left: 5px solid #EB4F1C;
+  background: #F4F6F9;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.coffee-warning {
+  color: #9F2014;
+  background: #FEECEB;
+  border: 1.5px solid #C93022;
+  padding: 0.65rem 0.8rem;
+  font-size: 0.84rem;
+}
+
+.coffee-grind-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: #FFFFFF;
+  border: 2px solid #111315;
+  margin-bottom: 1rem;
+}
+
+.coffee-grind-strip span {
+  padding: 0.82rem;
+  border-right: 1.5px solid #111315;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  background-image: radial-gradient(rgba(17, 19, 21, 0.25) 1px, transparent 1px);
+  background-size: var(--grain, 9px) 9px;
+}
+
+.coffee-grind-strip span:last-child { border-right: 0; }
+.coffee-grind-strip span:nth-child(2) { --grain: 7px; }
+.coffee-grind-strip span:nth-child(3) { --grain: 5px; }
+.coffee-grind-strip span:nth-child(4) { --grain: 3px; }
+.coffee-grind-strip span.active { outline: 4px solid #EB4F1C; background-color: #FFF4EE; z-index: 1; }
+
+.coffee-dose { display: flex; flex-direction: column; gap: 0.5rem; }
+.coffee-dose input { accent-color: #EB4F1C; }
+
+.coffee-timed-stages { padding: 0; list-style: none; }
+.coffee-timed-stages li {
+  padding: 0.68rem;
+  border: 1.5px solid #CFD6E0;
+  border-left: 4px solid #111315;
+  margin: 0.42rem 0;
+  background: #F4F6F9;
+}
+.coffee-timed-stages li.active { border-color: #111315; border-left-color: #EB4F1C; background: #FFF2EC; }
+.coffee-timed-stages li span { float: right; font: 700 0.72rem var(--font-mono); color: #1554C0; }
+
+.coffee-timer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+  background: #111315;
+  color: #FFFFFF;
+  border: 2px solid #111315;
+  box-shadow: 6px 6px 0 #EB4F1C;
+  padding: 2rem;
+}
+.coffee-timer > strong { font: 700 clamp(3rem, 7vw, 5.5rem) var(--font-mono); color: #FF7849; }
+.coffee-timer > div { display: flex; gap: 0.55rem; margin-top: 0.6rem; }
+.coffee-timer > div button { padding: 0.6rem 0.9rem; border: 1.5px solid #FFFFFF; color: #FFFFFF; font-family: var(--font-mono); cursor: pointer; }
+
+.coffee-burr-tabs { display: grid; grid-template-columns: repeat(3, 1fr); }
+.coffee-burr-tabs button { display: flex; flex-direction: column; gap: 0.3rem; text-align: left; }
+.coffee-burr-svg { width: 100%; max-height: 300px; }
+.coffee-burr-svg > g { fill: #EB4F1C; stroke: #111315; stroke-width: 3; }
+
+.coffee-gold-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.38rem; }
+.coffee-gold-grid span { padding: 1rem 0.38rem; text-align: center; background: #E9EEF4; border: 1px solid #111315; font-size: 0.75rem; font-weight: 600; }
+.coffee-gold-grid .gold { background: #EB4F1C; color: #FFFFFF; font-weight: 900; }
+
+.coffee-equipment-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.coffee-equipment-card {
+  padding: 0.95rem;
+  background: #FFFFFF;
+  border: 2px solid #111315;
+  border-radius: 0;
+  box-shadow: 3px 3px 0 #111315;
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+.coffee-equipment-card h3 { font-size: 0.98rem; font-weight: 800; margin: 0.25rem 0 0.1rem; }
+.coffee-equipment-card.active { outline: 3px solid #EB4F1C; box-shadow: 5px 5px 0 #EB4F1C; }
+.coffee-equipment-card p { font-size: 0.81rem; line-height: 1.52; color: #36404F; }
+.coffee-equipment-card p b { display: block; color: #1554C0; font-family: var(--font-mono); font-size: 0.73rem; }
+
+.coffee-selected-strip {
+  position: sticky;
+  bottom: 1rem;
+  background: #111315;
+  color: #FFFFFF;
+  border: 2px solid #EB4F1C;
+  padding: 0.85rem 1.1rem;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+.coffee-selected-strip span { flex: 1; }
+.coffee-selected-strip button { padding: 0.35rem 0.7rem; border: 1.5px solid #FFFFFF; color: #FFFFFF; }
+
+.coffee-city-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.coffee-city-card {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 1rem;
+  background: #FFFFFF;
+  border: 2px solid #111315;
+  box-shadow: 4px 4px 0 #111315;
+  padding: 1rem;
+}
+.coffee-city-card p { font-size: 0.84rem; line-height: 1.6; color: #36404F; }
+
+@media (max-width: 1000px) {
+  .coffee-topbar { position: relative; }
+  .coffee-volume-nav { top: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .coffee-species-grid, .coffee-equipment-grid { grid-template-columns: repeat(2, 1fr); }
+  .coffee-reader { grid-template-columns: 1fr; }
+  .coffee-directory { position: relative; top: 0; max-height: none; display: grid; grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 700px) {
+  .coffee-volume-nav { grid-template-columns: 1fr; }
+  .coffee-species-grid,
+  .coffee-card-grid,
+  .coffee-science-grid,
+  .coffee-cutaway-layout,
+  .coffee-dossier-grid,
+  .coffee-drink-lab,
+  .coffee-brew-grid,
+  .coffee-equipment-grid,
+  .coffee-city-grid,
+  .coffee-city-card,
+  .coffee-burr-tabs { grid-template-columns: 1fr; }
+  .coffee-grind-strip { grid-template-columns: repeat(2, 1fr); }
+  .coffee-cup { height: 340px; }
+  .coffee-directory { display: flex; }
+  .coffee-container { padding: 0 0.75rem; }
+}

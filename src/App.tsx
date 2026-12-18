@@ -67,13 +67,21 @@ const VALID_BEER_STYLES = new Set<string>([
   "chinese-terroir-craft",
 ]);
 const VALID_COFFEE_SUBS = new Set<string>([
-  "botany",
-  "terroir",
-  "monographs",
-  "brewing",
-  "equipment",
-  "ecology",
+  "beans-origins",
+  "beverages",
+  "espresso-craft",
+  "brands",
 ]);
+
+function normalizeCoffeeSub(raw: string | null): CoffeeSubView | null {
+  if (!raw) return null;
+  if (VALID_COFFEE_SUBS.has(raw)) return raw as CoffeeSubView;
+  if (raw === "botany" || raw === "terroir" || raw === "monographs") return "beans-origins";
+  if (raw === "brewing") return "beverages";
+  if (raw === "equipment") return "espresso-craft";
+  if (raw === "ecology") return "brands";
+  return null;
+}
 
 interface RouteState {
   hall: HallId;
@@ -92,6 +100,7 @@ interface RouteState {
   origin: string | null;
   drink: string | null;
   gear: string | null;
+  brand: string | null;
 }
 
 function parseHashToRouteState(hashStr: string): RouteState {
@@ -114,6 +123,7 @@ function parseHashToRouteState(hashStr: string): RouteState {
   const originParam = params.get("origin");
   const drinkParam = params.get("drink");
   const gearParam = params.get("gear");
+  const brandParam = params.get("brand");
 
   let hall: HallId = "portal";
   if (hallParam && VALID_HALLS.has(hallParam)) {
@@ -145,15 +155,13 @@ function parseHashToRouteState(hashStr: string): RouteState {
     bstyleParam && VALID_BEER_STYLES.has(bstyleParam)
       ? (bstyleParam as BeerStyleCategoryId | "all")
       : "all";
-  let csub: CoffeeSubView =
-    csubParam && VALID_COFFEE_SUBS.has(csubParam)
-      ? (csubParam as CoffeeSubView)
-      : "botany";
-  if (!csubParam) {
-    if (gearParam) csub = "equipment";
-    else if (drinkParam) csub = "brewing";
-    else if (specimenParam) csub = "monographs";
-    else if (originParam) csub = "terroir";
+  const normalizedCsub = normalizeCoffeeSub(csubParam);
+  let csub: CoffeeSubView = normalizedCsub ?? "beans-origins";
+  if (!normalizedCsub) {
+    if (brandParam) csub = "brands";
+    else if (gearParam) csub = "espresso-craft";
+    else if (drinkParam) csub = "beverages";
+    else if (specimenParam || originParam) csub = "beans-origins";
   }
 
   return {
@@ -173,6 +181,7 @@ function parseHashToRouteState(hashStr: string): RouteState {
     origin: originParam || null,
     drink: drinkParam || null,
     gear: gearParam || null,
+    brand: brandParam || null,
   };
 }
 
@@ -193,10 +202,11 @@ export function App() {
           bstyle: "all",
           zone: null,
           specimen: null,
-          csub: "botany",
+          csub: "beans-origins",
           origin: null,
           drink: null,
           gear: null,
+          brand: null,
         },
   );
   const [searchOpen, setSearchOpen] = useState(false);
@@ -247,6 +257,7 @@ export function App() {
       if (route.specimen) params.set("specimen", route.specimen);
       if (route.drink) params.set("drink", route.drink);
       if (route.gear) params.set("gear", route.gear);
+      if (route.brand) params.set("brand", route.brand);
     }
 
     const nextHash = `#${params.toString()}`;
@@ -289,12 +300,12 @@ export function App() {
           : nextHall === "tea" && !target.sub && !target.tea
             ? "all"
             : prev.cat;
-      let nextCoffeeSub = target.csub ?? prev.csub;
+      let nextCoffeeSub = (target.csub ? normalizeCoffeeSub(target.csub) : null) ?? prev.csub;
       if (nextHall === "coffee" && !target.csub) {
-        if (target.gear) nextCoffeeSub = "equipment";
-        else if (target.drink) nextCoffeeSub = "brewing";
-        else if (target.specimen) nextCoffeeSub = "monographs";
-        else if (target.origin) nextCoffeeSub = "terroir";
+        if (target.brand) nextCoffeeSub = "brands";
+        else if (target.gear) nextCoffeeSub = "espresso-craft";
+        else if (target.drink) nextCoffeeSub = "beverages";
+        else if (target.specimen || target.origin) nextCoffeeSub = "beans-origins";
       }
 
       return {
@@ -332,6 +343,7 @@ export function App() {
         origin: nextHall === "coffee" ? target.origin ?? null : prev.origin,
         drink: nextHall === "coffee" ? target.drink ?? null : prev.drink,
         gear: nextHall === "coffee" ? target.gear ?? null : prev.gear,
+        brand: nextHall === "coffee" ? target.brand ?? null : prev.brand,
       };
     });
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -459,26 +471,27 @@ export function App() {
           selectedBeanId={route.specimen}
           selectedDrinkId={route.drink}
           selectedGearId={route.gear}
+          selectedBrandId={route.brand}
           onSubViewChange={(csub) =>
             setRoute((prev) => ({
               ...prev,
               csub,
-              specimen: null,
-              drink: null,
-              gear: null,
             }))
           }
           onSelectOrigin={(origin) =>
-            setRoute((prev) => ({ ...prev, origin, csub: origin ? "terroir" : prev.csub }))
+            setRoute((prev) => ({ ...prev, origin, csub: origin ? "beans-origins" : prev.csub }))
           }
           onSelectBean={(specimen) =>
-            setRoute((prev) => ({ ...prev, specimen, csub: specimen ? "monographs" : prev.csub }))
+            setRoute((prev) => ({ ...prev, specimen, csub: specimen ? "beans-origins" : prev.csub }))
           }
           onSelectDrink={(drink) =>
-            setRoute((prev) => ({ ...prev, drink, csub: drink ? "brewing" : prev.csub }))
+            setRoute((prev) => ({ ...prev, drink, csub: drink ? "beverages" : prev.csub }))
           }
           onSelectGear={(gear) =>
-            setRoute((prev) => ({ ...prev, gear, csub: gear ? "equipment" : prev.csub }))
+            setRoute((prev) => ({ ...prev, gear, csub: gear ? "espresso-craft" : prev.csub }))
+          }
+          onSelectBrand={(brand) =>
+            setRoute((prev) => ({ ...prev, brand, csub: brand ? "brands" : prev.csub }))
           }
           onNavigateHall={handleNavigateHall}
           onOpenSearch={() => setSearchOpen(true)}

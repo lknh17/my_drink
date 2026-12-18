@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="4" y="4" width="56" height="56" fill="#111315"/>
+  <rect x="8" y="8" width="48" height="48" fill="#FFFFFF" stroke="#111315" stroke-width="2"/>
+  <rect x="8" y="8" width="48" height="14" fill="#EB4F1C"/>
+  <rect x="44" y="44" width="12" height="12" fill="#1554C0"/>
+  <text x="30" y="47" text-anchor="middle" fill="#111315" font-family="'Space Grotesk', 'PingFang SC', sans-serif" font-size="23" font-weight="800">咖</text>
+</svg>

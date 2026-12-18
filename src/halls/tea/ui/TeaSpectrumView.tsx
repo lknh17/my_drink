@@ -142,6 +142,7 @@ export function TeaSpectrumView({
   const { isTasted, toggleTasted, teaCategoryCounts } = useDrinkFootprints();
   const [hoveredTeaId, setHoveredTeaId] = useState<string | null>(null);
   const [onlyTastedHighlight, setOnlyTastedHighlight] = useState(false);
+  const [craftSectionMode, setCraftSectionMode] = useState<"workshop" | "matrix">("workshop");
   const [craftWorkshopCategory, setCraftWorkshopCategory] = useState<TeaCategoryId>(
     selectedCategory === "all" ? "green" : selectedCategory,
   );
@@ -683,6 +684,24 @@ export function TeaSpectrumView({
 
       {/* 3. 制茶生化分水岭与工序对比 (Biochemistry & Craft Flow Comparator) */}
       <section className="tea-folio-panel" aria-label="六大茶类制茶生化与工序分水岭">
+        <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", marginBottom: "1rem" }}>
+          <button
+            type="button"
+            className={`zw-chip${craftSectionMode === "workshop" ? " on" : ""}`}
+            onClick={() => setCraftSectionMode("workshop")}
+          >
+            七艺双轨科普工坊
+          </button>
+          <button
+            type="button"
+            className={`zw-chip${craftSectionMode === "matrix" ? " on" : ""}`}
+            onClick={() => setCraftSectionMode("matrix")}
+          >
+            {activeCategoryDetail ? `${activeCategoryDetail.shortLabel}工序与代表茶` : "七大茶类酶促对照总谱"}
+          </button>
+        </div>
+
+        {craftSectionMode === "workshop" ? (
         <div className="tea-craft-workshop">
           <SongRunningHead
             volumeTag="七艺双轨工坊"
@@ -713,8 +732,7 @@ export function TeaSpectrumView({
             steps={TEA_CRAFT_SCIENCE[craftWorkshopCategory].steps}
           />
         </div>
-
-        {activeCategoryDetail ? (
+        ) : activeCategoryDetail ? (
           <>
             <SongRunningHead
               volumeTag={`生化解剖 · ${activeCategoryDetail.shortLabel}`}
