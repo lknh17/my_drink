@@ -1,40 +1,113 @@
 /* ==========================================================================
-   国酿 · 中国白酒馆 — 玄釉黑陶 · 朱砂宫红 · 鎏金曲印 (Nocturnal Dark Cellar)
+   国酿 · 中国白酒馆 — 羊脂白瓷 · 朱砂陶坛 · 鎏金碑帖 (Suet Porcelain Light Folio)
    ========================================================================== */
 .baijiu-wing-shell {
-  --red: #E14B42;
-  --gold: #DFB15B;
-  --clay: #C88C64;
-  --ink: #F4EAE0;
-  --muted: #B6A392;
-  --stone: #1C1411;
-  --surface: #241915;
+  --red: #B3261E;
+  --red-deep: #8C1C15;
+  --red-soft: rgba(179, 38, 30, 0.08);
+  --gold: #9C7228;
+  --gold-soft: rgba(156, 114, 40, 0.12);
+  --clay: #A36844;
+  --ink: #221916;
+  --ink-2: #4F4039;
+  --muted: #7B6A61;
+  --stone: #F3EDE2;
+  --surface: #FFFFFF;
+  --folio: #FBF9F4;
+
+  /* Override inherited hall tokens for shared widgets inside Baijiu wing */
+  --bg-paper: #FAF7F1;
+  --bg-primary: #FAF7F1;
+  --bg-card: #FFFFFF;
+  --bg-surface: #F3EDE2;
+  --bg-surface-hover: #EAE1D2;
+  --bg-elevated: rgba(255, 253, 249, 0.96);
+  --ink-primary: #221916;
+  --ink-secondary: #4F4039;
+  --ink-muted: #7B6A61;
+  --ink-faint: #A19288;
+  --accent-primary: #B3261E;
+  --accent-primary-soft: rgba(179, 38, 30, 0.1);
+  --accent-secondary: #9C7228;
+  --accent-seal: #B3261E;
+  --border-subtle: rgba(156, 114, 40, 0.28);
+  --border-strong: rgba(156, 114, 40, 0.45);
+  --shadow-sm: 0 3px 12px rgba(58, 36, 22, 0.06);
+  --shadow-md: 0 10px 28px rgba(58, 36, 22, 0.09);
+
   min-height: 100vh;
   color: var(--ink);
   background:
-    radial-gradient(ellipse 75% 32% at 50% 0%, rgba(225, 75, 66, 0.12), transparent 65%),
-    #110C0B;
+    radial-gradient(ellipse 78% 32% at 50% 0%, rgba(179, 38, 30, 0.045), transparent 68%),
+    radial-gradient(ellipse 46% 24% at 88% 12%, rgba(156, 114, 40, 0.05), transparent 62%),
+    #FAF7F1;
 }
-.baijiu-wing-shell button,
-.baijiu-wing-shell input,
-.baijiu-wing-shell select,
-.baijiu-wing-shell textarea { font: inherit; color: inherit; }
+
+:where(.baijiu-wing-shell button, .baijiu-wing-shell input, .baijiu-wing-shell select, .baijiu-wing-shell textarea) {
+  font: inherit;
+  color: inherit;
+}
 
 .baijiu-wing-masthead {
   display: grid;
   grid-template-columns: 140px 1fr 90px;
+  gap: 1.25rem;
   align-items: center;
   max-width: 1500px;
   margin: auto;
-  padding: 1.8rem clamp(1rem, 4vw, 3.6rem);
-  border-bottom: 3px double rgba(223, 177, 91, 0.55);
+  padding: 1.9rem clamp(1rem, 4vw, 3.6rem);
+  border-bottom: 3px double rgba(156, 114, 40, 0.48);
 }
-.baijiu-wing-masthead h1 { margin: .2rem 0; font: 600 clamp(2rem, 3.8vw, 4rem)/1.12 "Cormorant Garamond", "Noto Serif SC", serif; color: #FAF2E6; }
-.baijiu-wing-masthead p { letter-spacing: .55em; color: var(--gold); }
-.baijiu-kicker { color: var(--red); font-family: var(--font-mono); font-size: .72rem; letter-spacing: .18em; }
-.baijiu-back { border: 1px solid rgba(223, 177, 91, 0.35); background: rgba(255,255,255,0.03); padding: .42rem .75rem; color: var(--gold); cursor: pointer; }
-.baijiu-back:hover { background: rgba(223, 177, 91, 0.14); }
-.baijiu-seal { justify-self: end; padding: .52rem .68rem; border: 3px double var(--red); color: var(--red); background: rgba(225, 75, 66, 0.08); font: 700 1.35rem/1.1 serif; }
+
+.baijiu-wing-masthead h1 {
+  margin: 0.24rem 0;
+  font: 600 clamp(2rem, 3.8vw, 4rem)/1.12 "Cormorant Garamond", "Noto Serif SC", serif;
+  color: var(--ink);
+  letter-spacing: 0.04em;
+}
+
+.baijiu-wing-masthead p {
+  letter-spacing: 0.55em;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.baijiu-kicker {
+  display: inline-block;
+  color: var(--red);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+}
+
+.baijiu-back {
+  justify-self: start;
+  border: 1px solid rgba(156, 114, 40, 0.42);
+  border-radius: 3px;
+  background: var(--surface);
+  padding: 0.45rem 0.8rem;
+  color: var(--ink-2);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(58, 36, 22, 0.05);
+}
+
+.baijiu-back:hover {
+  border-color: var(--red);
+  color: var(--red);
+  background: #FDF5F3;
+}
+
+.baijiu-seal {
+  justify-self: end;
+  padding: 0.52rem 0.68rem;
+  border: 3px double var(--red);
+  border-radius: 3px;
+  color: var(--red);
+  background: #FDF4F2;
+  font: 700 1.35rem/1.1 "Noto Serif SC", serif;
+  box-shadow: 0 4px 12px rgba(179, 38, 30, 0.12);
+}
 
 .baijiu-volume-nav {
   position: sticky;
@@ -42,230 +115,1746 @@
   z-index: 25;
   display: flex;
   justify-content: center;
-  background: rgba(17, 12, 11, 0.94);
-  border-bottom: 1px solid rgba(223, 177, 91, 0.25);
-  backdrop-filter: blur(12px);
+  background: rgba(250, 247, 241, 0.96);
+  border-bottom: 1px solid rgba(156, 114, 40, 0.3);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 4px 16px rgba(58, 36, 22, 0.04);
 }
-.baijiu-volume-nav button { padding: .85rem clamp(.75rem, 2.8vw, 2.2rem); border: 0; border-bottom: 3px solid transparent; background: transparent; color: #C2B09E; cursor: pointer; }
-.baijiu-volume-nav button:hover { color: #FAF2E6; }
-.baijiu-volume-nav button.active { color: var(--gold); border-color: var(--red); background: rgba(225, 75, 66, 0.1); }
-.baijiu-volume-nav small { display: block; color: #9A8674; }
 
-.baijiu-view { max-width: 1500px; margin: auto; padding: clamp(1.2rem, 3vw, 2.8rem); }
-.baijiu-volume-heading { display: flex; gap: 1.3rem; align-items: center; margin: .6rem 0 1.8rem; }
-.baijiu-volume-heading > span { display: grid; place-items: center; width: 52px; height: 52px; border: 3px double var(--red); color: var(--red); font-family: serif; background: rgba(225, 75, 66, 0.08); }
-.baijiu-volume-heading h2 { margin: 0; font: 600 clamp(1.6rem, 2.8vw, 2.8rem) "Cormorant Garamond", "Noto Serif SC", serif; color: #FAF2E6; }
-.baijiu-volume-heading p { margin: .35rem 0; color: var(--muted); }
+.baijiu-volume-nav button {
+  padding: 0.85rem clamp(0.75rem, 2.8vw, 2.2rem);
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  font-weight: 500;
+}
 
-.baijiu-genealogy { position: relative; padding: 3.4rem 1.8rem 1.8rem; border: 1px solid rgba(223, 177, 91, 0.3); background: #18110F; }
-.baijiu-all-aromas { position: absolute; right: 1rem; top: 1rem; padding: .42rem .78rem; border: 1px solid rgba(223, 177, 91, 0.45); background: #231916; color: var(--gold); cursor: pointer; }
-.baijiu-all-aromas.active { background: var(--red); color: #fff; border-color: var(--red); }
+.baijiu-volume-nav button:hover {
+  color: var(--ink);
+  background: rgba(156, 114, 40, 0.06);
+}
 
-.baijiu-tree-row { display: grid; gap: .7rem; }
-.baijiu-tree-row.foundations { grid-template-columns: repeat(4, 1fr); }
-.baijiu-tree-row.derived { grid-template-columns: repeat(8, 1fr); }
-.baijiu-aroma-node { min-height: 105px; padding: .75rem; border: 1px solid color-mix(in srgb, var(--aroma) 45%, #30241E); border-top: 4px solid var(--aroma); background: #201714; color: #F4EAE0; cursor: pointer; }
-.baijiu-aroma-node:hover { background: #2B1F1B; }
-.baijiu-aroma-node.active { outline: 2px solid var(--gold); background: #311E1B; }
-.baijiu-aroma-node span, .baijiu-aroma-node small { display: block; margin-top: .38rem; color: #C0AD9B; }
-.baijiu-tree-lines { width: 100%; height: 105px; }
-.baijiu-tree-lines path { fill: none; stroke: rgba(223, 177, 91, 0.55); stroke-width: 1.5; }
+.baijiu-volume-nav button.active {
+  color: var(--red);
+  font-weight: 700;
+  border-color: var(--red);
+  background: rgba(179, 38, 30, 0.07);
+}
 
-.baijiu-comparator { display: grid; grid-template-columns: 150px 1fr 1fr; gap: 2rem; margin: 1.5rem 0; padding: 1.8rem; border: 3px double rgba(223, 177, 91, 0.5); background: #1B1310; }
-.baijiu-thermometer { position: relative; width: 46px; height: 220px; margin: auto; border: 4px solid #3D2E25; border-radius: 30px; background: #120D0B; box-shadow: 0 0 0 1px rgba(223, 177, 91, 0.45); overflow: hidden; }
-.baijiu-thermometer .mercury { position: absolute; bottom: 0; width: 100%; background: linear-gradient(#F0684D, #A62121); }
-.baijiu-thermometer strong, .baijiu-thermometer small { position: absolute; z-index: 1; left: 56px; white-space: nowrap; color: #F7EFE4; }
-.baijiu-thermometer strong { bottom: 50%; font-size: 1.5rem; }
-.baijiu-thermometer small { bottom: 42%; color: var(--gold); }
-.baijiu-comparator h3 { font: 600 1.9rem serif; margin: .35rem 0; color: #FAF2E6; }
-.baijiu-comparator dl div { display: grid; grid-template-columns: 30px 1fr; border-top: 1px solid rgba(223, 177, 91, 0.2); padding: .55rem; }
-.baijiu-comparator dt { color: var(--red); font-weight: 700; }
-.baijiu-tag-row { display: flex; flex-wrap: wrap; gap: .4rem; }
-.baijiu-tag-row span, .baijiu-representatives button { padding: .35rem .6rem; border: 1px solid rgba(223, 177, 91, 0.4); background: #261B17; color: #F3E6D6; }
-.baijiu-representatives button { margin: .35rem .35rem 0 0; cursor: pointer; }
-.baijiu-representatives button:hover { background: var(--red); border-color: var(--red); color: #fff; }
+.baijiu-volume-nav small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
 
-.baijiu-collection-wall { margin: 2rem 0; }
-.baijiu-collection-wall h3 { margin: .35rem 0 1rem; font: 600 clamp(1.5rem, 2.8vw, 2.3rem) serif; color: #FAF2E6; }
-.baijiu-collection-wall > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
-.baijiu-collection-wall > div > button { padding: .75rem; text-align: left; border: 1px solid rgba(223, 177, 91, 0.26); background: #1B1311; color: #F4EAE0; cursor: pointer; transition: .2s; }
-.baijiu-collection-wall > div > button:hover { transform: translateY(-4px); border-color: var(--gold); box-shadow: 0 14px 32px rgba(0,0,0,0.6); }
-.baijiu-card-copy, .baijiu-card-copy > * { display: block; }
-.baijiu-card-copy small { margin-top: .65rem; color: #B4A08C; }
-.baijiu-card-copy strong { margin: .3rem 0; font: 600 1.05rem serif; color: #FAF2E6; }
-.baijiu-card-copy em { display: inline-block; padding: .2rem .45rem; color: #19110B; background: var(--gold); font-size: .68rem; font-style: normal; font-weight: 700; }
-.baijiu-card-copy > span { margin-top: .45rem; color: #C6B5A3; font-size: .82rem; }
+.baijiu-volume-nav button.active small {
+  color: var(--gold);
+}
 
-.baijiu-scatter { margin-top: 2rem; }
-.baijiu-scatter header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .6rem; }
+.baijiu-view {
+  max-width: 1500px;
+  margin: auto;
+  padding: clamp(1.2rem, 3vw, 2.8rem);
+}
+
+.baijiu-volume-heading {
+  display: flex;
+  gap: 1.3rem;
+  align-items: center;
+  margin: 0.6rem 0 1.8rem;
+}
+
+.baijiu-volume-heading > span {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  border: 3px double rgba(179, 38, 30, 0.75);
+  border-radius: 3px;
+  color: var(--red);
+  font: 700 1.02rem "Noto Serif SC", serif;
+  background: #FDF4F2;
+  box-shadow: 0 3px 10px rgba(179, 38, 30, 0.08);
+}
+
+.baijiu-volume-heading h2 {
+  margin: 0;
+  font: 600 clamp(1.6rem, 2.8vw, 2.8rem) "Cormorant Garamond", "Noto Serif SC", serif;
+  color: var(--ink);
+}
+
+.baijiu-volume-heading p {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+}
+
+/* Volume I · 十二香型宗谱 */
+.baijiu-genealogy {
+  position: relative;
+  padding: 3.5rem 1.8rem 1.8rem;
+  border: 1px solid rgba(156, 114, 40, 0.38);
+  border-radius: 4px;
+  background: var(--folio);
+  box-shadow: 0 8px 26px rgba(58, 36, 22, 0.06);
+}
+
+.baijiu-all-aromas {
+  position: absolute;
+  right: 1rem;
+  top: 1rem;
+  padding: 0.42rem 0.85rem;
+  border: 1px solid rgba(156, 114, 40, 0.45);
+  border-radius: 3px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.baijiu-all-aromas:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.baijiu-all-aromas.active {
+  background: var(--red);
+  color: #FFFFFF;
+  border-color: var(--red);
+}
+
+.baijiu-tree-row {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.baijiu-tree-row.foundations {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.baijiu-tree-row.derived {
+  grid-template-columns: repeat(8, 1fr);
+}
+
+.baijiu-aroma-node {
+  min-height: 108px;
+  padding: 0.8rem 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--aroma) 34%, #DCD1BF);
+  border-top: 4px solid var(--aroma);
+  border-radius: 3px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(58, 36, 22, 0.04);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.baijiu-aroma-node strong {
+  color: var(--ink);
+  font-family: var(--font-serif);
+}
+
+.baijiu-aroma-node:hover {
+  background: #FFFBF4;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(58, 36, 22, 0.09);
+}
+
+.baijiu-aroma-node.active {
+  outline: 2px solid var(--red);
+  outline-offset: 1px;
+  background: #FDF5F3;
+  box-shadow: 0 8px 20px rgba(179, 38, 30, 0.12);
+}
+
+.baijiu-aroma-node span,
+.baijiu-aroma-node small {
+  display: block;
+  margin-top: 0.36rem;
+}
+
+.baijiu-aroma-node span {
+  color: var(--ink-2);
+  font-size: 0.82rem;
+}
+
+.baijiu-aroma-node small {
+  color: var(--muted);
+  font-size: 0.74rem;
+}
+
+.baijiu-tree-lines {
+  width: 100%;
+  height: 105px;
+}
+
+.baijiu-tree-lines path {
+  fill: none;
+  stroke: rgba(156, 114, 40, 0.65);
+  stroke-width: 1.65;
+}
+
+/* Comparator & Porcelain Thermometer */
+.baijiu-comparator {
+  display: grid;
+  grid-template-columns: 170px 1fr 1fr;
+  gap: 2rem;
+  margin: 1.5rem 0;
+  padding: 1.8rem;
+  border: 3px double rgba(156, 114, 40, 0.48);
+  border-radius: 4px;
+  background: var(--surface);
+  box-shadow: 0 8px 26px rgba(58, 36, 22, 0.06);
+}
+
+.baijiu-thermometer {
+  position: relative;
+  width: 46px;
+  height: 220px;
+  margin: auto auto auto 14px;
+  border: 3px solid #D9CBB6;
+  border-radius: 30px;
+  background: linear-gradient(180deg, #FFFDF9 0%, #EFE6D8 100%);
+  box-shadow:
+    inset 0 2px 8px rgba(58, 36, 22, 0.12),
+    0 0 0 1px rgba(156, 114, 40, 0.42),
+    0 6px 16px rgba(58, 36, 22, 0.08);
+  overflow: visible;
+}
+
+.baijiu-thermometer .mercury {
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  bottom: 3px;
+  max-height: calc(100% - 6px);
+  border-radius: 22px;
+  background: linear-gradient(180deg, #DE4A3F 0%, #B3261E 62%, #871B14 100%);
+  box-shadow: inset 2px 0 4px rgba(255, 225, 215, 0.35);
+}
+
+.baijiu-thermometer strong,
+.baijiu-thermometer small {
+  position: absolute;
+  z-index: 2;
+  left: 58px;
+  white-space: nowrap;
+}
+
+.baijiu-thermometer strong {
+  bottom: 50%;
+  font: 700 1.48rem "Cormorant Garamond", "Noto Serif SC", serif;
+  color: var(--ink);
+}
+
+.baijiu-thermometer small {
+  bottom: 39%;
+  color: var(--gold);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.baijiu-comparator h3 {
+  font: 600 1.9rem "Cormorant Garamond", "Noto Serif SC", serif;
+  margin: 0.35rem 0;
+  color: var(--ink);
+}
+
+.baijiu-comparator h4 {
+  margin: 0.9rem 0 0.5rem;
+  color: var(--ink);
+  font-family: var(--font-serif);
+}
+
+.baijiu-comparator h4:first-child {
+  margin-top: 0;
+}
+
+.baijiu-comparator p {
+  color: var(--ink-2);
+  line-height: 1.7;
+}
+
+.baijiu-comparator dl {
+  margin: 0.85rem 0 0;
+}
+
+.baijiu-comparator dl div {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  border-top: 1px solid rgba(156, 114, 40, 0.24);
+  padding: 0.58rem 0.45rem;
+}
+
+.baijiu-comparator dt {
+  color: var(--red);
+  font-weight: 700;
+}
+
+.baijiu-comparator dd {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+.baijiu-tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+}
+
+.baijiu-tag-row span {
+  padding: 0.34rem 0.65rem;
+  border: 1px solid rgba(156, 114, 40, 0.36);
+  border-radius: 3px;
+  background: var(--stone);
+  color: var(--ink);
+  font-size: 0.84rem;
+}
+
+.baijiu-representatives {
+  margin-top: 0.75rem;
+}
+
+.baijiu-representatives button {
+  margin: 0.35rem 0.38rem 0 0;
+  padding: 0.36rem 0.68rem;
+  border: 1px solid rgba(179, 38, 30, 0.42);
+  border-radius: 3px;
+  background: #FDF5F3;
+  color: var(--red);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.baijiu-representatives button:hover {
+  background: var(--red);
+  border-color: var(--red);
+  color: #FFFFFF;
+}
+
+/* Collection Wall */
+.baijiu-collection-wall {
+  margin: 2.2rem 0;
+}
+
+.baijiu-collection-wall h3 {
+  margin: 0.35rem 0 1.1rem;
+  font: 600 clamp(1.5rem, 2.8vw, 2.3rem) "Cormorant Garamond", "Noto Serif SC", serif;
+  color: var(--ink);
+}
+
+.baijiu-collection-wall > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.baijiu-collection-wall > div > button {
+  padding: 0.8rem;
+  text-align: left;
+  border: 1px solid rgba(156, 114, 40, 0.28);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 0 3px 12px rgba(58, 36, 22, 0.05);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.baijiu-collection-wall > div > button:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold);
+  box-shadow: 0 14px 30px rgba(58, 36, 22, 0.12);
+}
+
+.baijiu-card-copy,
+.baijiu-card-copy > * {
+  display: block;
+}
+
+.baijiu-card-copy small {
+  margin-top: 0.65rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.baijiu-card-copy strong {
+  margin: 0.3rem 0;
+  font: 600 1.06rem "Cormorant Garamond", "Noto Serif SC", serif;
+  color: var(--ink);
+}
+
+.baijiu-card-copy em {
+  display: inline-block;
+  padding: 0.18rem 0.48rem;
+  color: #704E13;
+  background: #F5E7C6;
+  border: 1px solid rgba(156, 114, 40, 0.42);
+  border-radius: 2px;
+  font-size: 0.68rem;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.baijiu-card-copy > span {
+  margin-top: 0.45rem;
+  color: var(--ink-2);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+/* Rice-Paper Scatter Plot */
+.baijiu-scatter {
+  margin-top: 2.2rem;
+}
+
+.baijiu-scatter header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.baijiu-scatter header h3 {
+  font: 600 1.5rem "Cormorant Garamond", "Noto Serif SC", serif;
+  color: var(--ink);
+}
+
+.baijiu-scatter header button {
+  padding: 0.38rem 0.82rem;
+  border: 1px solid rgba(156, 114, 40, 0.42);
+  border-radius: 3px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.baijiu-scatter header button:hover {
+  border-color: var(--red);
+  color: var(--red);
+  background: #FDF5F3;
+}
+
 .baijiu-scatter-plot {
   position: relative;
   height: 520px;
   overflow: visible;
   margin: 1.2rem 2.2rem 3.2rem;
-  border-left: 2px solid rgba(223, 177, 91, 0.6);
-  border-bottom: 2px solid rgba(223, 177, 91, 0.6);
+  border-left: 2px solid rgba(156, 114, 40, 0.68);
+  border-bottom: 2px solid rgba(156, 114, 40, 0.68);
+  border-top: 1px solid rgba(156, 114, 40, 0.22);
+  border-right: 1px solid rgba(156, 114, 40, 0.22);
   background:
-    repeating-linear-gradient(0deg, transparent 0 19%, rgba(223, 177, 91, 0.1) 20%),
-    repeating-linear-gradient(90deg, transparent 0 19%, rgba(223, 177, 91, 0.1) 20%),
-    #18110F;
+    repeating-linear-gradient(0deg, transparent 0 19.4%, rgba(156, 114, 40, 0.12) 20%),
+    repeating-linear-gradient(90deg, transparent 0 19.4%, rgba(156, 114, 40, 0.12) 20%),
+    #FFFDF9;
+  box-shadow: 0 6px 22px rgba(58, 36, 22, 0.05);
 }
-.scatter-zone { position: absolute; width: 50%; height: 50%; padding: 1rem; box-sizing: border-box; pointer-events: none; color: #EEDFC9; }
-.scatter-zone b, .scatter-zone span { display: block; }
-.scatter-zone span { font-size: .7rem; opacity: .72; }
-.z-bl { left: 0; bottom: 0; background: rgba(78, 138, 118, 0.12); }
-.z-br { right: 0; bottom: 0; background: rgba(223, 177, 91, 0.12); }
-.z-tl { left: 0; top: 0; background: rgba(168, 116, 78, 0.12); }
-.z-tr { right: 0; top: 0; background: rgba(225, 75, 66, 0.14); }
-.baijiu-scatter-plot > button { position: absolute; z-index: 2; width: 13px; height: 13px; padding: 0; border: 2px solid #FAF2E6; border-radius: 50%; transform: translate(-50%, 50%); cursor: pointer; box-shadow: 0 0 10px rgba(0,0,0,0.7); }
-.baijiu-scatter-plot > button span { display: none; position: absolute; z-index: 5; bottom: 16px; left: 0; white-space: nowrap; background: #261B17; color: #FAF2E6; border: 1px solid var(--gold); padding: .28rem .5rem; box-shadow: 0 8px 22px rgba(0,0,0,0.7); }
-.baijiu-scatter-plot > button.flip span { left: auto; right: 0; }
-.baijiu-scatter-plot > button:hover span { display: block; }
-.baijiu-scatter-plot > button i { position: absolute; left: 10px; top: -6px; white-space: nowrap; color: #E7D6C2; font-size: .64rem; font-style: normal; text-shadow: 0 1px 3px #000; }
-.baijiu-scatter-plot > button.flip i { left: auto; right: 10px; }
-.baijiu-scatter-plot .dimmed { opacity: .16; }
-.scatter-tick { position: absolute; color: #B4A08C; font-size: .68rem; }
-.tick-x { bottom: -1.3rem; transform: translateX(-50%); }
-.tick-y { left: -1.8rem; transform: translateY(50%); }
-.axis-y, .axis-x { position: absolute; color: var(--gold); font-size: .78rem; }
+
+.scatter-zone {
+  position: absolute;
+  width: 50%;
+  height: 50%;
+  padding: 1rem;
+  box-sizing: border-box;
+  pointer-events: none;
+  color: var(--ink-2);
+}
+
+.scatter-zone b,
+.scatter-zone span {
+  display: block;
+}
+
+.scatter-zone b {
+  color: var(--ink);
+  font-family: var(--font-serif);
+}
+
+.scatter-zone span {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.z-bl { left: 0; bottom: 0; background: rgba(58, 129, 112, 0.08); }
+.z-br { right: 0; bottom: 0; background: rgba(182, 134, 46, 0.09); }
+.z-tl { left: 0; top: 0; background: rgba(163, 104, 68, 0.09); }
+.z-tr { right: 0; top: 0; background: rgba(179, 38, 30, 0.09); }
+
+.baijiu-scatter-plot > button {
+  position: absolute;
+  z-index: 2;
+  width: 13px;
+  height: 13px;
+  padding: 0;
+  border: 2px solid #FFFFFF;
+  border-radius: 50%;
+  transform: translate(-50%, 50%);
+  cursor: pointer;
+  box-shadow: 0 0 0 1px rgba(34, 25, 22, 0.35), 0 2px 7px rgba(34, 25, 22, 0.22);
+}
+
+.baijiu-scatter-plot > button:hover {
+  z-index: 6;
+  transform: translate(-50%, 50%) scale(1.22);
+}
+
+.baijiu-scatter-plot > button span {
+  display: none;
+  position: absolute;
+  z-index: 8;
+  bottom: 18px;
+  left: 0;
+  white-space: nowrap;
+  background: #FFFFFF;
+  color: var(--ink);
+  border: 1px solid var(--gold);
+  border-radius: 3px;
+  padding: 0.28rem 0.55rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  box-shadow: 0 8px 20px rgba(34, 25, 22, 0.16);
+}
+
+.baijiu-scatter-plot > button.flip span {
+  left: auto;
+  right: 0;
+}
+
+.baijiu-scatter-plot > button:hover span {
+  display: block;
+}
+
+.baijiu-scatter-plot > button i {
+  position: absolute;
+  left: 11px;
+  top: -6px;
+  white-space: nowrap;
+  color: #221916;
+  font-size: 0.68rem;
+  font-style: normal;
+  font-weight: 600;
+  text-shadow:
+    0 1px 2px #FFFFFF,
+    0 -1px 2px #FFFFFF,
+    1px 0 2px #FFFFFF,
+    -1px 0 2px #FFFFFF;
+}
+
+.baijiu-scatter-plot > button.flip i {
+  left: auto;
+  right: 11px;
+}
+
+.baijiu-scatter-plot > button.lbl-top i {
+  top: -19px;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+}
+
+.baijiu-scatter-plot > button.lbl-bottom i {
+  top: 13px;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+}
+
+.baijiu-scatter-plot .dimmed {
+  opacity: 0.18;
+}
+
+.scatter-tick {
+  position: absolute;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
+
+.tick-x { bottom: -1.35rem; transform: translateX(-50%); }
+.tick-y { left: -1.9rem; transform: translateY(50%); }
+
+.baijiu-wing-shell .axis-y,
+.baijiu-wing-shell .axis-x {
+  position: absolute;
+  color: var(--gold);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
 .baijiu-scatter-plot .axis-y { left: -3.2rem; writing-mode: vertical-rl; }
 .baijiu-scatter-plot .axis-x { right: 0; bottom: -2.5rem; }
 
-.baijiu-map-modes, .baijiu-vessel-filters, .baijiu-filter-tabs, .pairing-aromas { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1rem 0; }
-.baijiu-map-modes button, .baijiu-vessel-filters button, .baijiu-filter-tabs button, .pairing-aromas button { padding: .48rem .85rem; border: 1px solid rgba(223, 177, 91, 0.34); background: #1D1512; color: #E4D4C1; cursor: pointer; }
-.baijiu-map-modes .active, .baijiu-vessel-filters .active, .baijiu-filter-tabs .active, .pairing-aromas .active { background: var(--red); border-color: var(--red); color: #fff; }
-.baijiu-china-map { border: 3px double rgba(223, 177, 91, 0.5); background: #17110F; }
-.baijiu-map-master { display: grid; grid-template-columns: minmax(0, 4fr) minmax(300px, 3fr); gap: 1rem; align-items: start; }
-.baijiu-map-master > div { aspect-ratio: 4/3; overflow: hidden; }
-.baijiu-map-master .baijiu-china-map { height: 100% !important; }
-.baijiu-map-summary { padding: 1.25rem; border: 3px double rgba(223, 177, 91, 0.5); background: #1B1311; }
-.baijiu-map-summary h3, .baijiu-map-summary h4 { font-family: serif; color: #FAF2E6; }
-.baijiu-map-summary h3 { font-size: 1.55rem; }
-.baijiu-zone-ledger { display: grid; grid-template-columns: 300px 1fr; gap: 1rem; margin-top: 1rem; }
-.baijiu-zone-list { max-height: 560px; overflow: auto; background: #191210; border: 1px solid rgba(223, 177, 91, 0.28); }
-.baijiu-zone-list > button { display: flex; width: 100%; gap: .7rem; padding: .8rem; text-align: left; border: 0; border-bottom: 1px solid rgba(223, 177, 91, 0.14); background: transparent; color: #ECE0D0; cursor: pointer; }
-.baijiu-zone-list > button.active { background: rgba(225, 75, 66, 0.2); color: #FFD8D4; }
-.baijiu-zone-list small { display: block; color: #AE9A86; }
-.baijiu-zone-card { max-width: 390px; padding: 1rem; background: rgba(22, 16, 13, 0.96); color: #F4EAE0; border: 3px double rgba(223, 177, 91, 0.65); box-shadow: 0 12px 35px rgba(0,0,0,0.7); }
-.baijiu-zone-card h3 { font: 600 1.45rem serif; margin: .3rem 0; color: var(--gold); }
-.baijiu-zone-card p b { display: block; color: var(--red); }
-.baijiu-zone-card button { margin: .25rem; padding: .34rem .55rem; border: 1px solid var(--red); background: rgba(225, 75, 66, 0.14); color: #FFE3DF; }
+/* Volume II · 黄金产区 */
+.baijiu-map-modes,
+.baijiu-vessel-filters,
+.baijiu-filter-tabs,
+.pairing-aromas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 1rem 0;
+}
 
-.baijiu-reader { display: grid; grid-template-columns: 310px minmax(0, 1fr); max-width: 1500px; margin: auto; }
-.baijiu-reader-index { position: sticky; top: 162px; height: calc(100vh - 162px); padding: 1.2rem; background: #18110F; border-right: 3px double rgba(223, 177, 91, 0.45); }
-.baijiu-reader-index > input, .baijiu-reader-index > select { width: 100%; box-sizing: border-box; margin: .45rem 0; padding: .6rem .7rem; border: 1px solid rgba(223, 177, 91, 0.34); background: #231916; color: #FAF2E6; }
-.baijiu-index-scroll { height: calc(100% - 190px); overflow: auto; }
-.baijiu-index-scroll button { position: relative; width: 100%; padding: .65rem; text-align: left; border: 0; border-bottom: 1px solid rgba(223, 177, 91, 0.14); background: transparent; color: #D9C8B6; cursor: pointer; }
-.baijiu-index-scroll button.active { background: rgba(225, 75, 66, 0.18); color: #FFF3E8; border-left: 3px solid var(--red); }
-.baijiu-index-scroll small { display: block; color: #A69280; }
-.baijiu-index-scroll b { position: absolute; right: .4rem; top: .4rem; color: var(--gold); font-size: .65rem; }
+.baijiu-map-modes button,
+.baijiu-vessel-filters button,
+.baijiu-filter-tabs button,
+.pairing-aromas button {
+  padding: 0.48rem 0.88rem;
+  border: 1px solid rgba(156, 114, 40, 0.36);
+  border-radius: 3px;
+  background: var(--surface);
+  color: var(--ink-2);
+  cursor: pointer;
+}
 
-.baijiu-folio { padding: clamp(1.2rem, 3.8vw, 3.5rem); background: #16100E; }
-.baijiu-folio-header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, 500px); gap: 2rem; align-items: center; border-bottom: 3px double rgba(223, 177, 91, 0.5); padding-bottom: 1.5rem; }
-.baijiu-folio-visuals { display: grid; grid-template-columns: minmax(150px, 1fr) 190px; gap: 1rem; align-items: center; }
-.baijiu-folio h1 { font: 600 clamp(2.1rem, 4.4vw, 4.2rem) "Cormorant Garamond", "Noto Serif SC", serif; margin: .35rem 0; color: #FAF2E6; }
-.baijiu-honor { display: inline-block; padding: .4rem .8rem; color: #19110A; font-weight: 700; background: linear-gradient(110deg, #F0D68F, #C9963A, #F3DC9C); }
-.baijiu-inscription-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin: 1.8rem 0; }
-.baijiu-plaque { display: flex; gap: .8rem; padding: 1rem; border: 1px solid rgba(223, 177, 91, 0.34); background: #1E1512; }
-.baijiu-plaque > span { display: grid; place-items: center; min-width: 38px; height: 38px; background: var(--red); color: #fff; font-weight: 700; }
-.baijiu-plaque p { margin: .3rem 0; color: #C2B09E; }
-.baijiu-sensory-section { display: grid; grid-template-columns: 1fr 340px; gap: 2rem; }
-.baijiu-four-steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: .75rem; padding: 0; list-style: none; }
-.baijiu-four-steps li { padding: 1rem; border: 1px solid rgba(223, 177, 91, 0.25); background: #1D1512; }
-.baijiu-four-steps b { display: block; color: var(--gold); font-size: 1.15rem; }
-.baijiu-radar svg { width: 100%; }
-.baijiu-radar polygon { fill: none; stroke: rgba(223, 177, 91, 0.35); }
-.baijiu-radar polygon.data { fill: rgba(225, 75, 66, 0.35); stroke: var(--red); stroke-width: 2; }
-.baijiu-radar text { font-size: 9px; fill: #E6D6C2; }
-.baijiu-service-card, .baijiu-essay, .baijiu-notebook { margin-top: 1.2rem; padding: 1.5rem; border: 1px solid rgba(223, 177, 91, 0.36); background: #1B1311; }
-.baijiu-notebook textarea { width: 100%; min-height: 100px; box-sizing: border-box; margin-top: 1rem; padding: 1rem; background: #120D0B; border: 1px solid rgba(223, 177, 91, 0.35); color: #FAF2E6; }
-.baijiu-notebook button { padding: .5rem 1rem; border: 1px solid var(--red); background: rgba(225, 75, 66, 0.1); color: #F7D8D4; }
-.baijiu-notebook button.active { background: var(--red); color: #fff; }
+.baijiu-map-modes button:hover,
+.baijiu-vessel-filters button:hover,
+.baijiu-filter-tabs button:hover,
+.pairing-aromas button:hover {
+  border-color: var(--red);
+  color: var(--red);
+  background: #FDF5F3;
+}
 
-.baijiu-cup-figure { text-align: center; margin: 1rem auto; }
-.baijiu-cup { position: relative; border-radius: 50%; background: radial-gradient(circle at 40% 30%, #fff 0 25%, #e8dfd0 57%, #9f8c70 74%, #fff 78%); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.72), 0 0 26px rgba(223, 177, 91, 0.18); }
-.baijiu-cup > span, .baijiu-cup img { position: absolute; border-radius: 50%; }
-.baijiu-cup img { display: none; }
-.baijiu-cup-rim { inset: 8%; border: 2px solid #d9cdbd; }
-.baijiu-cup-liquor { inset: 13%; background: radial-gradient(circle at 35% 25%, #fff9, transparent 23%), color-mix(in srgb, var(--liquor-hue), transparent 25%); box-shadow: inset 0 0 25px #9b6d3033; }
-.baijiu-cup-shimmer { inset: 15%; border: 1px solid #fff; animation: cup-shimmer 3s ease-in-out infinite; }
-.baijiu-cup-tears { inset: 9%; border: 6px dotted #ffffffaa; filter: drop-shadow(0 3px 2px #a2763c99); }
-.baijiu-cup-figure figcaption { font-size: .72rem; color: #BCA994; margin-top: .5rem; }
-@keyframes cup-shimmer { 50% { transform: rotate(12deg) scale(.96); opacity: .4; } }
+.baijiu-map-modes .active,
+.baijiu-vessel-filters .active,
+.baijiu-filter-tabs .active,
+.pairing-aromas .active {
+  background: var(--red);
+  border-color: var(--red);
+  color: #FFFFFF;
+  font-weight: 600;
+}
 
-.baijiu-craft-deck { margin-bottom: 2rem; }
-.baijiu-craft-walkthrough { display: grid; grid-template-columns: 360px 1fr; border: 3px double rgba(223, 177, 91, 0.48); background: #1B1311; }
-.baijiu-craft-walkthrough nav button { display: flex; width: 100%; gap: 1rem; padding: 1rem; text-align: left; border: 0; border-bottom: 1px solid rgba(223, 177, 91, 0.16); background: #16100E; color: #E4D4C2; }
-.baijiu-craft-walkthrough nav button.active { background: var(--red); color: #fff; }
-.baijiu-craft-walkthrough small { display: block; opacity: .75; }
-.baijiu-craft-walkthrough article { padding: clamp(1.8rem, 4.5vw, 4rem); background: #1E1512; }
-.baijiu-craft-walkthrough article h3 { font: 600 2.5rem serif; color: #FAF2E6; }
-.baijiu-craft-walkthrough blockquote { margin: 1.8rem 0 0; padding: 1rem; border-left: 4px solid var(--gold); background: #140E0C; color: #E8D9C5; }
+.baijiu-china-map {
+  border: 3px double rgba(156, 114, 40, 0.48);
+  background: #FFFDF9;
+}
 
-.baijiu-fermenters { margin: 2rem 0; }
-.baijiu-fermenters > div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
-.baijiu-fermenters article { padding: 1rem; border: 1px solid rgba(223, 177, 91, 0.28); background: #1B1311; }
-.fermenter-shape { display: grid; place-items: end center; height: 150px; background: linear-gradient(90deg, #9c6e51, #d0aa83 12%, #866047 13% 87%, #d0aa83 88%, #9c6e51); clip-path: polygon(10% 0, 90% 0, 100% 100%, 0 100%); }
-.fermenter-shape span { width: 60%; height: 75%; background: repeating-linear-gradient(#7c4d34 0 10px, #5f3929 11px 16px); }
-.fermenter-shape.f2 { background: #b8a28b; border-radius: 0 0 45% 45%; }
-.fermenter-shape.f3 { background: repeating-linear-gradient(90deg, #8c5b36 0 5px, #af7e50 6px 9px); clip-path: polygon(20% 0, 80% 0, 100% 25%, 85% 100%, 15% 100%, 0 25%); }
+.baijiu-map-master {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(300px, 3fr);
+  gap: 1.1rem;
+  align-items: start;
+}
 
-.baijiu-cuts-lab { display: grid; grid-template-columns: minmax(340px, 500px) 1fr; gap: 2.5rem; padding: 2.2rem; border: 3px double rgba(223, 177, 91, 0.5); background: #1B1311; }
-.baijiu-distillation-visual { display: grid; gap: 1rem; }
-.baijiu-distillation-curve { margin: 0; }
-.baijiu-distillation-curve svg { width: 100%; background: #130D0B; border: 1px solid rgba(223, 177, 91, 0.3); }
-.baijiu-distillation-curve path { fill: none; stroke-width: 4; }
-.baijiu-distillation-curve .grid { stroke: rgba(223, 177, 91, 0.16); stroke-width: 1; }
-.baijiu-distillation-curve .abv { stroke: #62B5A5; }
-.baijiu-distillation-curve .ester { stroke: #DFB15B; }
-.baijiu-distillation-curve .acid { stroke: #E14B42; }
-.baijiu-distillation-curve .cursor { stroke: #FAF2E6; stroke-width: 2; stroke-dasharray: 5 4; }
-.baijiu-distillation-curve text { font-size: 12px; fill: #D9C8B6; }
-.baijiu-distillation-curve figcaption { text-align: center; color: #B4A08C; font-size: .75rem; margin-top: .4rem; }
-.baijiu-foam-bowl > div { position: relative; width: 280px; height: 280px; margin: auto; border-radius: 50%; background: #261B17; box-shadow: inset 0 0 0 32px #3A2A22, inset 0 0 25px rgba(223, 177, 91, 0.25); }
-.baijiu-foam-bowl i { position: absolute; left: calc(10% + (var(--i) * 37px) % 75%); top: calc(12% + (var(--i) * 51px) % 70%); width: calc(12px * var(--foam-scale)); height: calc(12px * var(--foam-scale)); border: 2px solid #F0CA7A; border-radius: 50%; animation: foam var(--foam-life) infinite alternate; }
-.baijiu-foam-bowl > span { display: block; text-align: center; margin-top: 1rem; font: 600 1.35rem serif; color: var(--gold); }
-@keyframes foam { to { transform: scale(.65); opacity: .35; } }
-.baijiu-cut-controls input { width: 100%; accent-color: var(--red); }
-.cut-labels { display: flex; justify-content: space-between; }
-.cut-labels button { border: 0; background: transparent; color: #C2B09E; }
-.cut-labels .active { color: var(--gold); font-weight: 700; }
-.baijiu-cut-controls dl { display: grid; grid-template-columns: repeat(2, 1fr); gap: .5rem; }
-.baijiu-cut-controls dl div { padding: 1rem; border: 1px solid rgba(223, 177, 91, 0.25); background: #140E0C; }
-.baijiu-cut-controls dt { color: var(--gold); }
+.baijiu-map-master > div {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
 
-.baijiu-cabinet { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
-.baijiu-cabinet article { padding: 1rem; border: 1px solid rgba(223, 177, 91, 0.34); background: #1B1311; scroll-margin: 100px; }
-.baijiu-cabinet article.active { border-color: var(--red); box-shadow: 0 0 0 3px rgba(225, 75, 66, 0.25), 0 16px 35px rgba(0, 0, 0, 0.65); }
-.baijiu-cabinet-image { display: grid; place-items: center; height: auto; background: #130D0B; }
-.baijiu-cabinet-image .zw-editorial-photo { width: 100%; margin: 0; }
-.baijiu-pairing-matrix { margin-top: 3rem; }
-.baijiu-pairing-matrix header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .5rem; }
-.pairing-table { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid rgba(223, 177, 91, 0.3); background: #1A1310; }
-.pairing-table > div { padding: 1rem; border: 1px solid rgba(223, 177, 91, 0.16); }
-.pairing-intro { grid-row: span 3; background: #231915; }
-.pairing-table span, .pairing-table i { display: block; }
-.pairing-table i { color: #7C6B5C; }
-.pairing-table .good i { color: var(--gold); }
-.pairing-table .best { background: rgba(225, 75, 66, 0.18); }
-.pairing-table .best i { color: #FF8C85; }
+.baijiu-map-master .baijiu-china-map {
+  height: 100% !important;
+}
+
+.baijiu-map-summary {
+  padding: 1.35rem;
+  border: 3px double rgba(156, 114, 40, 0.48);
+  border-radius: 4px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgba(58, 36, 22, 0.06);
+}
+
+.baijiu-map-summary h3,
+.baijiu-map-summary h4 {
+  font-family: var(--font-serif);
+  color: var(--ink);
+  margin: 0.45rem 0;
+}
+
+.baijiu-map-summary h3 {
+  font-size: 1.55rem;
+}
+
+.baijiu-map-summary p {
+  color: var(--ink-2);
+  margin: 0.4rem 0 0.85rem;
+}
+
+.baijiu-zone-ledger {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 1.1rem;
+  margin-top: 1.1rem;
+}
+
+.baijiu-zone-list {
+  max-height: 560px;
+  overflow: auto;
+  background: var(--surface);
+  border: 1px solid rgba(156, 114, 40, 0.34);
+  border-radius: 4px;
+}
+
+.baijiu-zone-list > button {
+  display: flex;
+  width: 100%;
+  gap: 0.7rem;
+  padding: 0.8rem 0.85rem;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid rgba(156, 114, 40, 0.16);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.baijiu-zone-list > button b {
+  color: var(--gold);
+  font-family: var(--font-mono);
+}
+
+.baijiu-zone-list > button:hover {
+  background: var(--folio);
+}
+
+.baijiu-zone-list > button.active {
+  background: rgba(179, 38, 30, 0.08);
+  color: var(--red);
+  border-left: 3px solid var(--red);
+  font-weight: 600;
+}
+
+.baijiu-zone-list > button.active b {
+  color: var(--red);
+}
+
+.baijiu-zone-list small {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.baijiu-zone-card {
+  max-width: 390px;
+  padding: 1.1rem;
+  background: rgba(255, 253, 249, 0.97);
+  color: var(--ink);
+  border: 3px double rgba(156, 114, 40, 0.62);
+  border-radius: 4px;
+  box-shadow: 0 14px 36px rgba(58, 36, 22, 0.18);
+}
+
+.baijiu-zone-card > span {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.baijiu-zone-card h3 {
+  font: 600 1.45rem var(--font-serif);
+  margin: 0.3rem 0;
+  color: var(--gold);
+}
+
+.baijiu-zone-card p {
+  color: var(--ink-2);
+  font-size: 0.88rem;
+  margin: 0.45rem 0;
+}
+
+.baijiu-zone-card p b {
+  display: block;
+  color: var(--red);
+}
+
+.baijiu-zone-card button {
+  margin: 0.25rem 0.3rem 0 0;
+  padding: 0.34rem 0.6rem;
+  border: 1px solid rgba(179, 38, 30, 0.48);
+  border-radius: 3px;
+  background: #FDF5F3;
+  color: var(--red);
+  font-weight: 600;
+}
+
+.baijiu-zone-card button:hover {
+  background: var(--red);
+  color: #FFFFFF;
+}
+
+/* Volume III · 名酒本纪 */
+.baijiu-reader {
+  display: grid;
+  grid-template-columns: 310px minmax(0, 1fr);
+  max-width: 1500px;
+  margin: auto;
+}
+
+.baijiu-reader-index {
+  position: sticky;
+  top: 162px;
+  height: calc(100vh - 162px);
+  padding: 1.2rem;
+  background: var(--folio);
+  border-right: 3px double rgba(156, 114, 40, 0.42);
+}
+
+.baijiu-reader-index > input,
+.baijiu-reader-index > select {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0.45rem 0;
+  padding: 0.58rem 0.7rem;
+  border: 1px solid rgba(156, 114, 40, 0.38);
+  border-radius: 3px;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.baijiu-reader-index > input::placeholder {
+  color: var(--muted);
+}
+
+.baijiu-reader-index > label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.35rem 0;
+  font-size: 0.84rem;
+  color: var(--ink-2);
+}
+
+.baijiu-reader-index > label input[type="checkbox"] {
+  accent-color: var(--red);
+}
+
+.baijiu-index-scroll {
+  height: calc(100% - 196px);
+  overflow: auto;
+}
+
+.baijiu-index-scroll button {
+  position: relative;
+  width: 100%;
+  padding: 0.65rem 0.7rem;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid rgba(156, 114, 40, 0.16);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.baijiu-index-scroll button:hover {
+  background: rgba(156, 114, 40, 0.07);
+}
+
+.baijiu-index-scroll button.active {
+  background: rgba(179, 38, 30, 0.09);
+  color: var(--red);
+  font-weight: 600;
+  border-left: 3px solid var(--red);
+}
+
+.baijiu-index-scroll small {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 0.78rem;
+}
+
+.baijiu-index-scroll b {
+  position: absolute;
+  right: 0.45rem;
+  top: 0.45rem;
+  color: var(--gold);
+  font-size: 0.66rem;
+}
+
+.baijiu-folio {
+  padding: clamp(1.2rem, 3.8vw, 3.5rem);
+  background: #FFFDF9;
+}
+
+.baijiu-folio-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 500px);
+  gap: 2rem;
+  align-items: center;
+  border-bottom: 3px double rgba(156, 114, 40, 0.48);
+  padding-bottom: 1.5rem;
+}
+
+.baijiu-folio-visuals {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) 190px;
+  gap: 1rem;
+  align-items: center;
+}
+
+.baijiu-folio h1 {
+  font: 600 clamp(2.1rem, 4.4vw, 4.2rem) "Cormorant Garamond", "Noto Serif SC", serif;
+  margin: 0.35rem 0;
+  color: var(--ink);
+}
+
+.baijiu-folio h2 {
+  font: 600 1.45rem var(--font-serif);
+  color: var(--ink);
+  margin: 0 0 0.75rem;
+}
+
+.baijiu-folio-header p {
+  color: var(--ink-2);
+  margin: 0.45rem 0 0.9rem;
+}
+
+.baijiu-honor {
+  display: inline-block;
+  padding: 0.38rem 0.85rem;
+  color: #4A320A;
+  font-weight: 700;
+  border: 1px solid rgba(156, 114, 40, 0.55);
+  border-radius: 3px;
+  background: linear-gradient(110deg, #F8EBC9, #DFBE75, #F6E6BF);
+}
+
+.baijiu-inscription-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8rem;
+  margin: 1.8rem 0;
+}
+
+.baijiu-plaque {
+  display: flex;
+  gap: 0.85rem;
+  padding: 1rem;
+  border: 1px solid rgba(156, 114, 40, 0.32);
+  border-radius: 3px;
+  background: var(--folio);
+}
+
+.baijiu-plaque > span {
+  display: grid;
+  place-items: center;
+  min-width: 38px;
+  height: 38px;
+  border-radius: 2px;
+  background: var(--red);
+  color: #FFFFFF;
+  font-family: var(--font-serif);
+  font-weight: 700;
+}
+
+.baijiu-plaque b {
+  color: var(--ink);
+}
+
+.baijiu-plaque p {
+  margin: 0.3rem 0 0;
+  color: var(--ink-2);
+  font-size: 0.88rem;
+}
+
+.baijiu-sensory-section {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 2rem;
+  align-items: center;
+}
+
+.baijiu-four-steps {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.baijiu-four-steps li {
+  padding: 1rem;
+  border: 1px solid rgba(156, 114, 40, 0.28);
+  border-radius: 3px;
+  background: var(--folio);
+  color: var(--ink-2);
+}
+
+.baijiu-four-steps b {
+  display: block;
+  margin-bottom: 0.28rem;
+  color: var(--gold);
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+}
+
+.baijiu-radar {
+  margin: 0;
+  padding: 0.8rem;
+  border: 1px solid rgba(156, 114, 40, 0.24);
+  border-radius: 4px;
+  background: var(--folio);
+  text-align: center;
+}
+
+.baijiu-radar svg {
+  width: 100%;
+}
+
+.baijiu-radar polygon {
+  fill: none;
+  stroke: rgba(156, 114, 40, 0.38);
+}
+
+.baijiu-radar polygon.data {
+  fill: rgba(179, 38, 30, 0.2);
+  stroke: var(--red);
+  stroke-width: 2;
+}
+
+.baijiu-radar text {
+  font-size: 9.5px;
+  font-weight: 600;
+  fill: #2F2420;
+}
+
+.baijiu-radar figcaption {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.baijiu-service-card,
+.baijiu-essay,
+.baijiu-notebook {
+  margin-top: 1.25rem;
+  padding: 1.5rem;
+  border: 1px solid rgba(156, 114, 40, 0.34);
+  border-radius: 4px;
+  background: var(--folio);
+  color: var(--ink-2);
+}
+
+.baijiu-service-card b {
+  color: var(--red);
+  margin-right: 0.75rem;
+}
+
+.baijiu-service-card p,
+.baijiu-essay p {
+  margin-top: 0.55rem;
+  line-height: 1.8;
+}
+
+.baijiu-notebook > div {
+  display: flex;
+  gap: 0.65rem;
+}
+
+.baijiu-notebook textarea {
+  width: 100%;
+  min-height: 100px;
+  box-sizing: border-box;
+  margin-top: 1rem;
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid rgba(156, 114, 40, 0.38);
+  border-radius: 3px;
+  color: var(--ink);
+}
+
+.baijiu-notebook textarea::placeholder {
+  color: var(--muted);
+}
+
+.baijiu-notebook button {
+  padding: 0.5rem 1.05rem;
+  border: 1px solid var(--red);
+  border-radius: 3px;
+  background: var(--surface);
+  color: var(--red);
+  font-weight: 600;
+}
+
+.baijiu-notebook button.active {
+  background: var(--red);
+  color: #FFFFFF;
+}
+
+/* Ding Ware Suet Porcelain Cup (Crisp contrast against ivory folio) */
+.baijiu-cup-figure {
+  text-align: center;
+  margin: 1rem auto;
+}
+
+.baijiu-cup {
+  position: relative;
+  border-radius: 50%;
+  border: 1.5px solid #D5C5AE;
+  background: radial-gradient(circle at 38% 28%, #FFFFFF 0 26%, #F2EADE 57%, #B8A386 75%, #FAF6EE 81%);
+  box-shadow:
+    0 16px 32px rgba(74, 52, 34, 0.22),
+    0 4px 12px rgba(74, 52, 34, 0.12),
+    0 0 0 5px rgba(243, 237, 226, 0.85),
+    inset 0 2px 6px rgba(255, 255, 255, 0.9);
+}
+
+.baijiu-cup > span,
+.baijiu-cup img {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.baijiu-cup img {
+  display: none;
+}
+
+.baijiu-cup-rim {
+  inset: 8%;
+  border: 2px solid #CBB9A0;
+}
+
+.baijiu-cup-liquor {
+  inset: 13%;
+  background:
+    radial-gradient(circle at 35% 25%, rgba(255, 255, 255, 0.7), transparent 26%),
+    color-mix(in srgb, var(--liquor-hue), #E8D5A8 18%);
+  box-shadow: inset 0 0 24px rgba(156, 114, 40, 0.3);
+}
+
+.baijiu-cup-shimmer {
+  inset: 15%;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  animation: cup-shimmer 3s ease-in-out infinite;
+}
+
+.baijiu-cup-tears {
+  inset: 9%;
+  border: 6px dotted rgba(255, 255, 255, 0.85);
+  filter: drop-shadow(0 2px 2px rgba(156, 114, 40, 0.45));
+}
+
+.baijiu-cup-figure figcaption {
+  font-size: 0.74rem;
+  color: var(--muted);
+  margin-top: 0.7rem;
+}
+
+@keyframes cup-shimmer {
+  50% { transform: rotate(12deg) scale(0.96); opacity: 0.45; }
+}
+
+/* Volume IV · 固态匠艺 & 看花摘酒实验室 */
+.baijiu-craft-deck {
+  margin-bottom: 2rem;
+}
+
+.baijiu-craft-walkthrough {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  border: 3px double rgba(156, 114, 40, 0.48);
+  background: var(--surface);
+}
+
+.baijiu-craft-walkthrough nav button {
+  display: flex;
+  width: 100%;
+  gap: 1rem;
+  padding: 1rem;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid rgba(156, 114, 40, 0.18);
+  background: var(--folio);
+  color: var(--ink);
+}
+
+.baijiu-craft-walkthrough nav button.active {
+  background: var(--red);
+  color: #FFFFFF;
+}
+
+.baijiu-craft-walkthrough small {
+  display: block;
+  opacity: 0.78;
+}
+
+.baijiu-craft-walkthrough article {
+  padding: clamp(1.8rem, 4.5vw, 4rem);
+  background: var(--surface);
+}
+
+.baijiu-craft-walkthrough article h3 {
+  font: 600 2.5rem var(--font-serif);
+  color: var(--ink);
+}
+
+.baijiu-craft-walkthrough blockquote {
+  margin: 1.8rem 0 0;
+  padding: 1rem;
+  border-left: 4px solid var(--gold);
+  background: var(--folio);
+  color: var(--ink-2);
+}
+
+.baijiu-fermenters {
+  margin: 2.2rem 0;
+}
+
+.baijiu-fermenters header h2 {
+  font: 600 1.75rem var(--font-serif);
+  color: var(--ink);
+}
+
+.baijiu-fermenters header p {
+  margin: 0.3rem 0 1.1rem;
+  color: var(--muted);
+}
+
+.baijiu-fermenters > div {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.baijiu-fermenters article {
+  padding: 1rem;
+  border: 1px solid rgba(156, 114, 40, 0.32);
+  border-radius: 4px;
+  background: var(--surface);
+  box-shadow: 0 4px 14px rgba(58, 36, 22, 0.05);
+}
+
+.baijiu-fermenters article small {
+  display: inline-block;
+  margin-top: 0.75rem;
+  color: var(--red);
+  font-weight: 600;
+}
+
+.baijiu-fermenters article h3 {
+  margin: 0.3rem 0;
+  color: var(--ink);
+  font-family: var(--font-serif);
+}
+
+.baijiu-fermenters article p {
+  color: var(--ink-2);
+  font-size: 0.88rem;
+}
+
+.fermenter-shape {
+  display: grid;
+  place-items: end center;
+  height: 150px;
+  background: linear-gradient(90deg, #9c6e51, #d0aa83 12%, #866047 13% 87%, #d0aa83 88%, #9c6e51);
+  clip-path: polygon(10% 0, 90% 0, 100% 100%, 0 100%);
+}
+
+.fermenter-shape span {
+  width: 60%;
+  height: 75%;
+  background: repeating-linear-gradient(#7c4d34 0 10px, #5f3929 11px 16px);
+}
+
+.fermenter-shape.f2 {
+  background: #c4b099;
+  border-radius: 0 0 45% 45%;
+}
+
+.fermenter-shape.f3 {
+  background: repeating-linear-gradient(90deg, #8c5b36 0 5px, #af7e50 6px 9px);
+  clip-path: polygon(20% 0, 80% 0, 100% 25%, 85% 100%, 15% 100%, 0 25%);
+}
+
+.baijiu-cuts-lab {
+  display: grid;
+  grid-template-columns: minmax(340px, 500px) 1fr;
+  gap: 2.5rem;
+  padding: 2.2rem;
+  border: 3px double rgba(156, 114, 40, 0.48);
+  border-radius: 4px;
+  background: var(--surface);
+  box-shadow: 0 10px 28px rgba(58, 36, 22, 0.06);
+}
+
+.baijiu-distillation-visual {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.baijiu-distillation-curve {
+  margin: 0;
+}
+
+.baijiu-distillation-curve svg {
+  width: 100%;
+  background: #FAF6EE;
+  border: 1px solid rgba(156, 114, 40, 0.36);
+  border-radius: 3px;
+}
+
+.baijiu-distillation-curve path {
+  fill: none;
+  stroke-width: 3.6;
+  stroke-linecap: round;
+}
+
+.baijiu-distillation-curve .grid {
+  stroke: rgba(156, 114, 40, 0.22);
+  stroke-width: 1;
+}
+
+.baijiu-distillation-curve .abv { stroke: #1D6F63; }
+.baijiu-distillation-curve .ester { stroke: #A6751F; }
+.baijiu-distillation-curve .acid { stroke: #B3261E; }
+
+.baijiu-distillation-curve .cursor {
+  stroke: #221916;
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+
+.baijiu-distillation-curve text {
+  font-size: 12px;
+  font-weight: 600;
+  fill: #2F2420;
+}
+
+.baijiu-distillation-curve figcaption {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.78rem;
+  margin-top: 0.45rem;
+}
+
+/* Porcelain Tasting Foam Bowl */
+.baijiu-foam-bowl > div {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  margin: auto;
+  border-radius: 50%;
+  border: 1.5px solid #D8C9B2;
+  background: radial-gradient(circle at 42% 38%, #FFFDF8 0%, #F5EEE0 56%, #E8DCC8 100%);
+  box-shadow:
+    inset 0 0 0 26px #F3EDE1,
+    inset 0 0 0 28px rgba(156, 114, 40, 0.32),
+    inset 0 0 28px rgba(156, 114, 40, 0.16),
+    0 12px 26px rgba(58, 36, 22, 0.14);
+}
+
+.baijiu-foam-bowl i {
+  position: absolute;
+  left: calc(14% + (var(--i) * 37px) % 68%);
+  top: calc(14% + (var(--i) * 51px) % 66%);
+  width: calc(12px * var(--foam-scale));
+  height: calc(12px * var(--foam-scale));
+  border: 2px solid #B6832C;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9), rgba(236, 203, 128, 0.32));
+  border-radius: 50%;
+  animation: foam var(--foam-life) infinite alternate;
+}
+
+.baijiu-foam-bowl > span {
+  display: block;
+  text-align: center;
+  margin-top: 1rem;
+  font: 600 1.35rem var(--font-serif);
+  color: var(--gold);
+}
+
+@keyframes foam {
+  to { transform: scale(0.65); opacity: 0.4; }
+}
+
+.baijiu-cut-controls h2 {
+  font: 600 1.85rem var(--font-serif);
+  color: var(--ink);
+  margin: 0.35rem 0 1rem;
+}
+
+.baijiu-cut-controls input {
+  width: 100%;
+  accent-color: var(--red);
+}
+
+.cut-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin: 0.5rem 0 1.1rem;
+}
+
+.cut-labels button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.84rem;
+  padding: 0.25rem 0.4rem;
+}
+
+.cut-labels button:hover {
+  color: var(--ink);
+}
+
+.cut-labels .active {
+  color: var(--red);
+  font-weight: 700;
+  border-bottom: 2px solid var(--red);
+}
+
+.baijiu-cut-controls dl {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.65rem;
+}
+
+.baijiu-cut-controls dl div {
+  padding: 1rem;
+  border: 1px solid rgba(156, 114, 40, 0.28);
+  border-radius: 3px;
+  background: var(--folio);
+}
+
+.baijiu-cut-controls dt {
+  color: var(--gold);
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.baijiu-cut-controls dd {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+/* Volume V · 器礼配餐 */
+.baijiu-cabinet {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.baijiu-cabinet article {
+  padding: 1rem;
+  border: 1px solid rgba(156, 114, 40, 0.32);
+  border-radius: 4px;
+  background: var(--surface);
+  box-shadow: 0 4px 14px rgba(58, 36, 22, 0.05);
+  scroll-margin: 100px;
+}
+
+.baijiu-cabinet article > span {
+  display: inline-block;
+  margin-top: 0.7rem;
+  font-size: 0.76rem;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.baijiu-cabinet article h3 {
+  margin: 0.25rem 0;
+  color: var(--ink);
+  font-family: var(--font-serif);
+}
+
+.baijiu-cabinet article small {
+  display: block;
+  color: var(--muted);
+  margin-bottom: 0.45rem;
+}
+
+.baijiu-cabinet article p {
+  color: var(--ink-2);
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+.baijiu-cabinet article details {
+  margin-top: 0.65rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid rgba(156, 114, 40, 0.2);
+}
+
+.baijiu-cabinet article summary {
+  color: var(--red);
+  font-weight: 600;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.baijiu-cabinet article.active {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(179, 38, 30, 0.16), 0 14px 30px rgba(58, 36, 22, 0.12);
+}
+
+.baijiu-cabinet-image {
+  display: grid;
+  place-items: center;
+  height: auto;
+  background: var(--stone);
+  border-radius: 2px;
+}
+
+.baijiu-cabinet-image .zw-editorial-photo {
+  width: 100%;
+  margin: 0;
+}
+
+.baijiu-pairing-matrix {
+  margin-top: 3rem;
+}
+
+.baijiu-pairing-matrix header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.baijiu-pairing-matrix header h2 {
+  font: 600 1.8rem var(--font-serif);
+  color: var(--ink);
+}
+
+.baijiu-pairing-matrix header p {
+  color: var(--muted);
+}
+
+.pairing-table {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid rgba(156, 114, 40, 0.36);
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: 0 6px 20px rgba(58, 36, 22, 0.05);
+}
+
+.pairing-table > div {
+  padding: 1rem;
+  border: 1px solid rgba(156, 114, 40, 0.18);
+  color: var(--ink-2);
+}
+
+.pairing-table > div b {
+  color: var(--ink);
+}
+
+.pairing-intro {
+  grid-row: span 3;
+  background: var(--stone);
+}
+
+.pairing-intro h3 {
+  font: 600 1.35rem var(--font-serif);
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+
+.pairing-intro strong {
+  display: block;
+  margin-top: 0.85rem;
+  color: var(--red);
+}
+
+.pairing-table span,
+.pairing-table i {
+  display: block;
+  font-style: normal;
+}
+
+.pairing-table i {
+  margin-top: 0.25rem;
+  color: #C7B9A7;
+}
+
+.pairing-table .good i {
+  color: var(--gold);
+}
+
+.pairing-table .best {
+  background: rgba(179, 38, 30, 0.07);
+}
+
+.pairing-table .best b,
+.pairing-table .best i {
+  color: var(--red);
+}
+
+/* Wing-scoped light framing for shared EditorialPhoto, CraftStepDeck & Maps */
+.baijiu-wing-shell .zw-editorial-photo.zw-editorial-photo .zw-editorial-photo-mat {
+  padding: 6px;
+  border: 1px solid rgba(156, 114, 40, 0.34);
+  background: #FBF9F4;
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.85), 0 6px 18px rgba(58, 36, 22, 0.08);
+}
+
+.baijiu-wing-shell .zw-editorial-photo.zw-editorial-photo .zw-editorial-photo-mat::after {
+  inset: 5px;
+  border-color: rgba(156, 114, 40, 0.18);
+  box-shadow: inset 0 0 12px rgba(58, 36, 22, 0.06);
+}
+
+.baijiu-wing-shell .zw-editorial-photo.zw-editorial-photo .zw-editorial-photo-badge {
+  background: rgba(34, 25, 22, 0.85);
+  color: #FAF7F1;
+  border: 1px solid rgba(156, 114, 40, 0.55);
+}
+
+.baijiu-wing-shell .zw-editorial-photo.zw-editorial-photo.warm img {
+  filter: sepia(0.04) saturate(0.98) contrast(1.02) brightness(1);
+}
+
+.baijiu-wing-shell .zw-craft-deck.zw-craft-deck {
+  background: #FBF9F4;
+  border: 1px solid rgba(156, 114, 40, 0.36);
+  color: var(--ink);
+  box-shadow: 0 8px 24px rgba(58, 36, 22, 0.06);
+}
+
+.baijiu-wing-shell .zw-craft-deck.zw-craft-deck .zw-craft-timeline button {
+  background: #FFFFFF;
+  border-color: rgba(156, 114, 40, 0.3);
+  color: var(--ink);
+}
+
+.baijiu-wing-shell .zw-craft-deck.zw-craft-deck .zw-craft-timeline button.active {
+  background: #FDF5F3;
+  border-color: var(--red);
+  box-shadow: 0 0 0 2px rgba(179, 38, 30, 0.15);
+}
+
+.baijiu-wing-shell .zw-craft-deck.zw-craft-deck .zw-craft-explain-grid article {
+  background: #FFFFFF;
+  border: 1px solid rgba(156, 114, 40, 0.24);
+  border-top: 3px solid var(--red);
+}
+
+.baijiu-wing-shell .zw-craft-deck.zw-craft-deck .zw-craft-metrics {
+  background: var(--stone);
+  border: 1px solid rgba(156, 114, 40, 0.24);
+  color: var(--ink);
+}
+
+.baijiu-wing-shell .zw-craft-deck.zw-craft-deck .zw-craft-metrics span {
+  background: #FFFFFF;
+  color: var(--ink);
+  border-color: rgba(156, 114, 40, 0.38);
+}
+
+.baijiu-wing-shell .zw-prov-map-wrap.zw-prov-map-wrap .zw-prov-map-svg {
+  background: radial-gradient(circle at 50% 45%, rgba(156, 114, 40, 0.06), #FFFDF9 75%);
+}
+
+.baijiu-wing-shell .zw-prov-map-wrap.zw-prov-map-wrap .zw-prov-path {
+  stroke: rgba(79, 64, 57, 0.36);
+}
+
+.baijiu-wing-shell .zw-prov-map-wrap.zw-prov-map-wrap .zw-prov-subpath {
+  stroke: rgba(79, 64, 57, 0.26);
+}
+
+.baijiu-wing-shell .zw-prov-map-wrap.zw-prov-map-wrap .zw-prov-label {
+  fill: #3E3029;
+  stroke: rgba(255, 253, 249, 0.94);
+}
+
+.baijiu-wing-shell .zw-prov-map-wrap.zw-prov-map-wrap .zw-prov-city-label,
+.baijiu-wing-shell .zw-prov-map-wrap.zw-prov-map-wrap .zw-prov-marker-label {
+  fill: #221916;
+  stroke: rgba(255, 253, 249, 0.96);
+}
+
+.baijiu-wing-shell .zw-prov-map-wrap.zw-prov-map-wrap .inset-water { fill: #EFECE3; }
+.baijiu-wing-shell .zw-prov-map-wrap.zw-prov-map-wrap .inset-land { fill: #DDD3C2; stroke: #7B6A61; }
+.baijiu-wing-shell .zw-prov-map-wrap.zw-prov-map-wrap .inset-dash { stroke: var(--red); }
+.baijiu-wing-shell .zw-prov-map-wrap.zw-prov-map-wrap .inset-grid-lbl { fill: #7B6A61; }
+.baijiu-wing-shell .zw-prov-map-wrap.zw-prov-map-wrap .inset-label { fill: #221916; }
+
+.baijiu-wing-shell .zw-prov-map-wrap.zw-prov-map-wrap .zw-chip {
+  background: #FAF7F1;
+  color: var(--ink);
+  border-color: rgba(156, 114, 40, 0.36);
+}
+
+.baijiu-wing-shell .zw-prov-map-wrap.zw-prov-map-wrap .zw-chip:hover,
+.baijiu-wing-shell .zw-prov-map-wrap.zw-prov-map-wrap .zw-chip.on {
+  background: var(--red);
+  border-color: var(--red);
+  color: #FFFFFF;
+}
+
+.baijiu-wing-shell .zw-terroir-stage.zw-terroir-stage {
+  border-color: rgba(156, 114, 40, 0.42);
+  background: #EFE9DD;
+}
+
+.baijiu-wing-shell .zw-terroir-stage.zw-terroir-stage .zw-terroir-hud,
+.baijiu-wing-shell .zw-terroir-stage.zw-terroir-stage .zw-terroir-jumper {
+  background: rgba(255, 253, 249, 0.95);
+  color: var(--ink);
+  border-color: rgba(156, 114, 40, 0.36);
+}
+
+.baijiu-wing-shell .zw-terroir-stage.zw-terroir-stage .zw-terroir-coords,
+.baijiu-wing-shell .zw-terroir-stage.zw-terroir-stage .zw-zoom-group span {
+  color: var(--muted);
+}
+
+.baijiu-wing-shell .zw-terroir-stage.zw-terroir-stage .zw-basemap-seg,
+.baijiu-wing-shell .zw-terroir-stage.zw-terroir-stage .zw-zoom-group {
+  background: var(--folio);
+  border-color: rgba(156, 114, 40, 0.36);
+}
+
+.baijiu-wing-shell .zw-terroir-stage.zw-terroir-stage .zw-basemap-seg button,
+.baijiu-wing-shell .zw-terroir-stage.zw-terroir-stage .zw-zoom-group button {
+  color: var(--ink-2);
+}
+
+.baijiu-wing-shell .zw-terroir-stage.zw-terroir-stage .zw-basemap-seg button.on {
+  background: var(--red);
+  color: #FFFFFF;
+}
+
+.baijiu-wing-shell .zw-terroir-stage.zw-terroir-stage .zw-terroir-jumper-list button {
+  background: #FFFFFF;
+  color: var(--ink);
+  border-color: rgba(156, 114, 40, 0.34);
+}
+
+.baijiu-wing-shell .zw-terroir-stage.zw-terroir-stage .zw-terroir-jumper-list button.active {
+  background: var(--red);
+  border-color: var(--red);
+  color: #FFFFFF;
+}
 
 @media (max-width: 900px) {
   .baijiu-wing-masthead { grid-template-columns: 1fr 60px; }
-  .baijiu-back { grid-column: 1/-1; text-align: left; }
+  .baijiu-back { grid-column: 1 / -1; text-align: left; }
   .baijiu-tree-row.derived { grid-template-columns: repeat(4, 1fr); }
   .baijiu-tree-lines { display: none; }
-  .baijiu-comparator, .baijiu-zone-ledger, .baijiu-reader, .baijiu-craft-walkthrough, .baijiu-cuts-lab, .baijiu-map-master { grid-template-columns: 1fr; }
+  .baijiu-comparator,
+  .baijiu-zone-ledger,
+  .baijiu-reader,
+  .baijiu-craft-walkthrough,
+  .baijiu-cuts-lab,
+  .baijiu-map-master { grid-template-columns: 1fr; }
   .baijiu-map-master > div { aspect-ratio: auto; }
   .baijiu-reader-index { position: relative; top: auto; height: auto; }
   .baijiu-index-scroll { max-height: 260px; }
-  .baijiu-folio-header, .baijiu-sensory-section { grid-template-columns: 1fr; }
+  .baijiu-folio-header,
+  .baijiu-sensory-section { grid-template-columns: 1fr; }
   .baijiu-folio-visuals { grid-template-columns: minmax(140px, 1fr) 170px; }
-  .baijiu-inscription-grid, .baijiu-fermenters > div, .baijiu-cabinet { grid-template-columns: repeat(2, 1fr); }
+  .baijiu-inscription-grid,
+  .baijiu-fermenters > div,
+  .baijiu-cabinet { grid-template-columns: repeat(2, 1fr); }
 }
+
 @media (max-width: 560px) {
   .baijiu-volume-nav { overflow: auto; justify-content: flex-start; }
-  .baijiu-tree-row.foundations, .baijiu-tree-row.derived, .baijiu-inscription-grid, .baijiu-fermenters > div, .baijiu-cabinet, .pairing-table, .baijiu-folio-visuals { grid-template-columns: 1fr; }
+  .baijiu-tree-row.foundations,
+  .baijiu-tree-row.derived,
+  .baijiu-inscription-grid,
+  .baijiu-fermenters > div,
+  .baijiu-cabinet,
+  .pairing-table,
+  .baijiu-folio-visuals { grid-template-columns: 1fr; }
   .baijiu-four-steps { grid-template-columns: 1fr; }
   .baijiu-collection-wall > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

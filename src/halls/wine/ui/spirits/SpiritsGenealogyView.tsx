@@ -34,6 +34,6 @@ export function SpiritsGenealogyView({ families, specimens, selectedId, onSelect
         <div className="bottle-grid">{bottles.map((item) => <button key={item.id} className={selectedId === item.id ? "on" : ""} onClick={() => onSelect(item.id)}><EditorialDrinkPhoto src={assetUrl(item.photoUrl ?? "")} alt={item.title} aspectRatio="3/4" fit="contain" warmFilter fallbackKind="bottle" /><strong>{item.title}</strong><span>{item.originRegion}</span></button>)}</div>
       </div>
     </div>
-    <WorldTerroirBeltMap markers={markers} selectedMarkerId={selectedId} onSelectMarker={onSelect} title="32 款世界烈酒原产坐标" subtitle="从艾雷岛泥煤海岸到宜兰亚热带酒窖、哈利斯科红土与马提尼克甘蔗田。" accentHex="#D4943A" />
+    <WorldTerroirBeltMap markers={markers} selectedMarkerId={selectedId} onSelectMarker={onSelect} title="32 款世界烈酒原产坐标" subtitle="从艾雷岛泥煤海岸到宜兰亚热带酒窖、哈利斯科红土与马提尼克甘蔗田。" accentHex="#9C4F24" />
   </section>;
 }

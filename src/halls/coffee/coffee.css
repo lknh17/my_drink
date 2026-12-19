@@ -1,161 +1,217 @@
 /* ==========================================================================
-   「咖典 · 精品咖啡志」Nordic Industrial Roastery & Swiss Bauhaus Lab
-   Cool Engineering White #F4F6F9 · Pure White #FFFFFF · Jet Ink #111315
-   Roast Signal Orange #EB4F1C · Extraction Cobalt Blue #1554C0
+   「咖典 · 精品咖啡馆」Warm Boutique Café — Sunlit Linen & Walnut Espresso Bar
+   Oat Linen #F6F0E6 · Cream Card #FCF9F4 · Walnut Bar #2B1D16
+   Crema Caramel #A85D32 · Coffee-Leaf Green #3D6B59 · Cherry Seal #A93E31
    ========================================================================== */
 
 .coffee-hall {
   min-height: 100vh;
-  background-color: #F4F6F9;
-  background-image: radial-gradient(rgba(17, 19, 21, 0.13) 1px, transparent 1px);
-  background-size: 20px 20px;
-  color: #111315;
+  background-color: #F6F0E6;
+  background-image:
+    radial-gradient(circle at 10% 0%, rgba(212, 157, 102, 0.14), transparent 42%),
+    radial-gradient(circle at 90% 10%, rgba(61, 107, 89, 0.08), transparent 38%),
+    linear-gradient(180deg, #F8F3EA 0%, #F6F0E6 36%, #F2EAE0 100%);
+  color: #261A14;
   font-family: var(--font-sans);
   padding-bottom: 4.5rem;
 }
 
 .coffee-container {
-  max-width: 1320px;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 0 1.6rem;
+  padding: 0 1.75rem;
   display: flex;
   flex-direction: column;
-  gap: 2.4rem;
+  gap: 2.25rem;
 }
 
+/* Warm Pill Buttons */
 .coffee-nav-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.48rem 0.92rem;
-  border-radius: 0;
-  border: 2px solid #111315;
-  background: #FFFFFF;
-  color: #111315;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 700;
-  box-shadow: 2px 2px 0 #111315;
+  justify-content: center;
+  gap: 0.42rem;
+  padding: 0.52rem 1.05rem;
+  border-radius: 999px;
+  border: 1px solid #DFD3C2;
+  background: #FCF9F4;
+  color: #4F3D33;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 500;
+  box-shadow: 0 2px 10px rgba(43, 29, 22, 0.05);
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
 }
 
 .coffee-nav-btn:hover {
-  background: #111315;
-  color: #FFFFFF;
-  transform: translate(-1px, -1px);
-  box-shadow: 3px 3px 0 #EB4F1C;
+  background: #EFE7DA;
+  border-color: #A85D32;
+  color: #261A14;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(43, 29, 22, 0.09);
 }
 
 .coffee-nav-btn.accent {
-  background: #EB4F1C;
-  border-color: #111315;
-  color: #FFFFFF;
-  box-shadow: 3px 3px 0 #111315;
+  background: linear-gradient(135deg, #B56235 0%, #964D26 100%);
+  border-color: #964D26;
+  color: #FCF9F4;
+  box-shadow: 0 5px 16px rgba(168, 93, 50, 0.24);
 }
 
 .coffee-nav-btn.accent:hover {
-  background: #111315;
-  color: #FFFFFF;
+  background: #2B1D16;
+  border-color: #2B1D16;
+  color: #FAF5EC;
+  box-shadow: 0 8px 20px rgba(43, 29, 22, 0.22);
 }
 
-/* Swiss Grid KPI Strip */
+.coffee-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.38rem 0.82rem;
+  border: 1px solid #DFD3C2;
+  border-radius: 999px;
+  background: #FCF9F4;
+  color: #4F3D33;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  box-shadow: 0 2px 8px rgba(43, 29, 22, 0.04);
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.16s ease;
+}
+
+.coffee-mini-btn:hover {
+  background: #EFE7DA;
+  border-color: #A85D32;
+  color: #261A14;
+  transform: translateY(-1px);
+}
+
+.coffee-mini-btn.on {
+  background: #3D6B59;
+  border-color: #3D6B59;
+  color: #FCF9F4;
+}
+
+.coffee-mini-btn.wish {
+  background: #A93E31;
+  border-color: #A93E31;
+  color: #FCF9F4;
+}
+
+/* Editorial 4-Column KPI Strip */
 .coffee-swiss-kpis {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  border: 2px solid #111315;
-  background: #FFFFFF;
-  box-shadow: 5px 5px 0 #111315;
+  border: 1px solid #DFD3C2;
+  border-radius: 16px;
+  background: #FCF9F4;
+  box-shadow: 0 4px 18px rgba(43, 29, 22, 0.05);
+  overflow: hidden;
 }
 
 .coffee-kpi-cell {
-  padding: 0.95rem 1.05rem;
-  border-right: 2px solid #111315;
-  background: #FFFFFF;
+  padding: 1.15rem 1.25rem;
+  border-right: 1px solid #E9DFD1;
+  background: #FCF9F4;
+  transition: background-color 0.18s ease;
 }
 
 .coffee-kpi-cell:last-child {
   border-right: none;
 }
 
+.coffee-kpi-cell:hover {
+  background: #FAF5EC;
+}
+
 .coffee-kpi-code {
   display: block;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 700;
-  color: #EB4F1C;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #A85D32;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
 }
 
 .coffee-kpi-cell strong {
   display: block;
   font-family: var(--font-heading);
-  font-size: 1.15rem;
-  font-weight: 800;
-  color: #111315;
-  margin-top: 0.2rem;
+  font-size: 1.22rem;
+  font-weight: 700;
+  color: #261A14;
+  margin-top: 0.28rem;
 }
 
 .coffee-kpi-cell small {
   display: block;
-  margin-top: 0.25rem;
-  font-size: 0.78rem;
-  color: #465060;
-  line-height: 1.5;
+  margin-top: 0.3rem;
+  font-size: 0.8rem;
+  color: #7C685C;
+  line-height: 1.56;
 }
 
 /* Processing Method Tabs */
 .coffee-process-tabs {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.55rem;
-  margin-bottom: 1rem;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
 }
 
 .coffee-proc-tab {
-  padding: 0.7rem 0.8rem;
-  border: 2px solid #111315;
-  border-radius: 0;
-  background: #FFFFFF;
-  color: #111315;
+  padding: 0.85rem 1rem;
+  border: 1px solid #DFD3C2;
+  border-radius: 12px;
+  background: #FCF9F4;
+  color: #261A14;
   text-align: left;
   display: flex;
   flex-direction: column;
-  gap: 0.16rem;
-  box-shadow: 2px 2px 0 #111315;
+  gap: 0.2rem;
+  box-shadow: 0 2px 10px rgba(43, 29, 22, 0.04);
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
 }
 
 .coffee-proc-tab:hover {
-  background: #E9EEF4;
+  background: #F4ECE0;
+  border-color: #CBBBA6;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(43, 29, 22, 0.07);
 }
 
 .coffee-proc-tab.active {
-  background: #111315;
-  border-color: #111315;
-  color: #FFFFFF;
-  box-shadow: 4px 4px 0 #EB4F1C;
+  background: linear-gradient(145deg, #2B1D16 0%, #3D2A20 100%);
+  border-color: #2B1D16;
+  color: #FAF5EC;
+  box-shadow: 0 8px 22px rgba(43, 29, 22, 0.18);
 }
 
 .coffee-proc-tab small {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  color: #5C6675;
+  font-size: 0.7rem;
+  color: #7C685C;
 }
 
 .coffee-proc-tab.active small {
-  color: #FF8C61;
+  color: #E2A97B;
 }
 
 .coffee-proc-tab strong {
-  font-size: 0.9rem;
-  font-weight: 800;
+  font-family: var(--font-heading);
+  font-size: 0.98rem;
+  font-weight: 700;
 }
 
 /* Global Coffee Belt + China Origins */
 .coffee-origin-grid {
-  margin-top: 1.1rem;
+  margin-top: 1.25rem;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
 }
 
 .coffee-world-map {
@@ -163,175 +219,241 @@
 }
 
 .coffee-world-map header {
-  background: #FFFFFF;
-  border-bottom: 2px solid #111315;
+  background: #FCF9F4;
+  border-bottom: 1px solid #EAE0D2;
 }
 
 .coffee-craft-deck {
-  --craft-accent: #EB4F1C;
+  --craft-accent: #A85D32;
 }
 
 .coffee-origin-card {
-  padding: 1rem;
-  background: #FFFFFF;
-  border: 2px solid #111315;
-  border-top: 5px solid #1554C0;
-  border-radius: 0;
-  box-shadow: 3px 3px 0 #111315;
+  padding: 1.2rem;
+  background: #FCF9F4;
+  border: 1px solid #DFD3C2;
+  border-top: 3px solid #3D6B59;
+  border-radius: 16px;
+  box-shadow: 0 4px 18px rgba(43, 29, 22, 0.05);
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.55rem;
   cursor: pointer;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .coffee-origin-card:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 5px 5px 0 #111315;
+  transform: translateY(-3px);
+  border-color: #CBBBA6;
+  box-shadow: 0 12px 28px rgba(43, 29, 22, 0.1);
 }
 
 .coffee-origin-card.active {
-  outline: 3px solid #EB4F1C;
-  box-shadow: 5px 5px 0 #EB4F1C;
+  border-color: #A85D32;
+  box-shadow: 0 0 0 3px rgba(168, 93, 50, 0.15), 0 12px 28px rgba(43, 29, 22, 0.1);
 }
 
 .coffee-origin-card.yunnan {
-  border-top-color: #EB4F1C;
-  background: #FFFFFF;
+  border-top-color: #A85D32;
+  background: #FCF9F4;
 }
 
 .coffee-origin-meta {
   display: flex;
   justify-content: space-between;
-  gap: 0.4rem;
+  gap: 0.5rem;
+  flex-wrap: wrap;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 600;
-  color: #1554C0;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #3D6B59;
+}
+
+.coffee-origin-card.yunnan .coffee-origin-meta {
+  color: #A85D32;
 }
 
 .coffee-origin-card h3 {
-  font-size: 1.02rem;
-  font-weight: 800;
-  color: #111315;
+  font-family: var(--font-heading);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #261A14;
 }
 
 .coffee-origin-desc {
-  font-size: 0.82rem;
-  color: #36404F;
-  line-height: 1.56;
+  font-size: 0.84rem;
+  color: #4F3D33;
+  line-height: 1.62;
 }
 
 /* Recipe Matrix & Stages */
 .coffee-recipe-matrix {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  border: 2px solid #111315;
-  background: #F4F6F9;
+  gap: 1px;
+  border: 1px solid #DFD3C2;
+  border-radius: 12px;
+  background: #DFD3C2;
+  overflow: hidden;
 }
 
 .coffee-param-box {
-  padding: 0.68rem 0.82rem;
-  border-right: 1.5px solid #111315;
-  border-bottom: 1.5px solid #111315;
-  background: #FFFFFF;
-}
-
-.coffee-param-box:nth-child(3n) {
-  border-right: none;
+  padding: 0.78rem 0.92rem;
+  background: #FCF9F4;
 }
 
 .coffee-param-box small {
   display: block;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  color: #5C6675;
+  font-size: 0.7rem;
+  color: #7C685C;
   text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .coffee-param-box strong {
   display: block;
   font-family: var(--font-mono);
   font-size: 0.94rem;
-  font-weight: 700;
-  color: #111315;
-  margin-top: 0.16rem;
+  font-weight: 600;
+  color: #261A14;
+  margin-top: 0.2rem;
 }
 
 .coffee-stages-list {
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  gap: 0.65rem;
 }
 
 .coffee-stage-step {
   display: flex;
   align-items: flex-start;
-  gap: 0.75rem;
-  padding: 0.72rem 0.9rem;
-  background: #F4F6F9;
-  border: 1.5px solid #111315;
-  border-left: 5px solid #EB4F1C;
-  border-radius: 0;
+  gap: 0.85rem;
+  padding: 0.85rem 1rem;
+  background: #F6F0E6;
+  border: 1px solid #E5DAC9;
+  border-left: 3px solid #A85D32;
+  border-radius: 12px;
 }
 
 .coffee-stage-idx {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 700;
-  padding: 0.16rem 0.48rem;
-  background: #111315;
-  color: #FFFFFF;
-  border-radius: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.2rem 0.62rem;
+  background: #2B1D16;
+  color: #FAF5EC;
+  border-radius: 999px;
   flex-shrink: 0;
 }
 
 .coffee-stage-step p {
-  font-size: 0.85rem;
-  color: #111315;
-  line-height: 1.58;
+  font-size: 0.86rem;
+  color: #3D2B22;
+  line-height: 1.62;
 }
 
-.coffee-mini-btn {
-  padding: 0.34rem 0.68rem;
-  border: 1.5px solid #111315;
-  border-radius: 0;
-  background: #FFFFFF;
-  color: #111315;
-  font-family: var(--font-mono);
-  font-size: 0.73rem;
+/* Preview Hall Warm Compatibility Primitives */
+.coffee-stamp-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.3rem 0.65rem;
+  border-radius: 8px;
+  background: linear-gradient(145deg, #B86538, #8E4823);
+  color: #FAF5EC;
+  font-family: var(--font-heading);
   font-weight: 700;
-  box-shadow: 2px 2px 0 #111315;
+  font-size: 0.9rem;
 }
 
-.coffee-mini-btn:hover {
-  background: #111315;
-  color: #FFFFFF;
+.coffee-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.58rem;
+  border-radius: 999px;
+  background: #EFE7DA;
+  border: 1px solid #E2D6C5;
+  color: #4F3D33;
+  font-size: 0.74rem;
+  font-weight: 500;
 }
 
-@media (max-width: 1100px) {
+.coffee-tag.mono {
+  font-family: var(--font-mono);
+}
+
+.coffee-zone-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.coffee-zone-pill {
+  padding: 0.4rem 0.88rem;
+  border-radius: 999px;
+  border: 1px solid #DFD3C2;
+  background: #FCF9F4;
+  color: #4F3D33;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.coffee-zone-pill:hover {
+  border-color: #A85D32;
+  background: #EFE7DA;
+  color: #261A14;
+}
+
+.coffee-zone-pill.active {
+  background: #2B1D16;
+  border-color: #2B1D16;
+  color: #FAF5EC;
+}
+
+.coffee-bar-track {
+  height: 8px;
+  border-radius: 999px;
+  background: #EAE0D2;
+  overflow: hidden;
+}
+
+.coffee-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+@media (max-width: 1080px) {
   .coffee-process-tabs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .coffee-origin-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .coffee-swiss-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .coffee-kpi-cell {
+    border-bottom: 1px solid #E9DFD1;
+  }
 }
 
-@media (max-width: 680px) {
+@media (max-width: 720px) {
   .coffee-container {
-    padding: 0 0.9rem;
+    padding: 0 1rem;
+    gap: 1.75rem;
   }
   .coffee-swiss-kpis,
   .coffee-origin-grid,
-  .coffee-recipe-matrix {
+  .coffee-recipe-matrix,
+  .coffee-process-tabs {
     grid-template-columns: 1fr;
   }
   .coffee-kpi-cell {
     border-right: none;
-    border-bottom: 2px solid #111315;
+    border-bottom: 1px solid #E9DFD1;
   }
-  .coffee-process-tabs {
-    grid-template-columns: 1fr;
+  .coffee-kpi-cell:last-child {
+    border-bottom: none;
   }
 }

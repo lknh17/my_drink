@@ -6,7 +6,13 @@ import { PhotoCalibrationModal } from "../core/PhotoCalibrationModal";
 import { coffeeCompendium } from "../halls/coffee/content/index";
 import { CoffeeHallShell } from "../halls/coffee/ui/CoffeeHallShell";
 
-const VALID_COFFEE_SUBS = new Set<string>(["beans-origins", "beverages", "espresso-craft", "brands"]);
+const VALID_COFFEE_SUBS = new Set<string>([
+  "lobby",
+  "beverages",
+  "beans-origins",
+  "espresso-craft",
+  "brands",
+]);
 
 function normalizeCoffeeSub(raw: string | null): CoffeeSubView | null {
   if (!raw) return null;
@@ -37,7 +43,7 @@ function parseCoffeeHash(hashStr: string): CoffeeRouteState {
   const brandParam = params.get("brand");
 
   const normalized = normalizeCoffeeSub(csubParam);
-  let csub: CoffeeSubView = normalized ?? "beans-origins";
+  let csub: CoffeeSubView = normalized ?? "lobby";
   if (!normalized) {
     if (brandParam) csub = "brands";
     else if (gearParam) csub = "espresso-craft";
@@ -59,7 +65,7 @@ export function CoffeeStandaloneApp() {
   const [route, setRoute] = useState<CoffeeRouteState>(() =>
     typeof window !== "undefined"
       ? parseCoffeeHash(window.location.hash)
-      : { csub: "beans-origins", origin: null, specimen: null, drink: null, gear: null, brand: null },
+      : { csub: "lobby", origin: null, specimen: null, drink: null, gear: null, brand: null },
   );
   const [searchOpen, setSearchOpen] = useState(false);
   const [passportOpen, setPassportOpen] = useState(false);
@@ -135,7 +141,10 @@ export function CoffeeStandaloneApp() {
         selectedDrinkId={route.drink}
         selectedGearId={route.gear}
         selectedBrandId={route.brand}
-        onSubViewChange={(csub) => setRoute((prev) => ({ ...prev, csub }))}
+        onSubViewChange={(csub) => {
+          setRoute((prev) => ({ ...prev, csub }));
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }}
         onSelectOrigin={(origin) =>
           setRoute((prev) => ({ ...prev, origin, csub: origin ? "beans-origins" : prev.csub }))
         }

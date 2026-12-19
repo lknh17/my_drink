@@ -3,8 +3,8 @@
 /* ==========================================================================
    Three Independent Visual Universes:
      1. [data-hall="tea"]    茗典 · 中华茶志 — 宋画天青 · 宣纸竹韵（暖白古典书卷）
-     2. [data-hall="wine"]   醺典 · 中外酒志 — 暗夜酒窖 · 鎏金琥珀（极暗黑金剧场）
-     3. [data-hall="coffee"] 咖典 · 精品咖啡志 — 北欧烘豆局 · 瑞士工业台（冷白黑框橘蓝）
+     2. [data-hall="wine"]   醺典 · 中外酒志 — 博物石廊 · 一院六境（暖白明亮 · 六境六风）
+     3. [data-hall="coffee"] 咖典 · 精品咖啡馆 — 暖木吧台 · 燕麦棉纸与焦糖油脂
    ========================================================================== */
 
 :root,
@@ -50,177 +50,294 @@
 }
 
 /* ==========================================================================
-   WORLD 02 · 「醺典 · 中外酒志」— 暗夜酒窖 · 鎏金琥珀 (Nocturnal Obsidian Cellar)
+   WORLD 02 · 「醺典 · 中外酒志」— 博物石廊 · 一院六境 (Museum Limestone & Six Light Pavilions)
    ========================================================================== */
 [data-hall="wine"] {
-  --bg-paper: #0D0B0A;
-  --bg-primary: #0D0B0A;
-  --bg-card: #171311;
-  --bg-surface: #211B17;
-  --bg-surface-hover: #2C231D;
-  --bg-elevated: rgba(18, 14, 12, 0.94);
+  --bg-paper: #F6F3EC;
+  --bg-primary: #F6F3EC;
+  --bg-card: #FFFDF9;
+  --bg-surface: #ECE7DC;
+  --bg-surface-hover: #E3DCCE;
+  --bg-elevated: rgba(255, 253, 249, 0.96);
 
-  --ink-primary: #F4EAE0;
-  --ink-secondary: #D4C3B0;
-  --ink-muted: #9B8A79;
-  --ink-faint: #6D5E50;
+  --ink-primary: #1E1B18;
+  --ink-secondary: #433D36;
+  --ink-muted: #70675D;
+  --ink-faint: #9B9286;
 
-  --accent-primary: #E0A64B;
-  --accent-primary-soft: rgba(224, 166, 75, 0.16);
-  --accent-soft: rgba(224, 166, 75, 0.14);
-  --accent-secondary: #C93B55;
-  --accent-secondary-soft: rgba(201, 59, 85, 0.18);
-  --accent-seal: #C93B55;
-  --accent-seal-soft: rgba(201, 59, 85, 0.2);
-  --accent-fresh: #E0A64B;
+  --accent-primary: #9A6B2F;
+  --accent-primary-soft: rgba(154, 107, 47, 0.12);
+  --accent-soft: rgba(154, 107, 47, 0.10);
+  --accent-secondary: #7B1E32;
+  --accent-secondary-soft: rgba(123, 30, 50, 0.11);
+  --accent-seal: #B3261E;
+  --accent-seal-soft: rgba(179, 38, 30, 0.11);
+  --accent-fresh: #2D6A3E;
 
-  --border-subtle: rgba(224, 166, 75, 0.18);
-  --border-strong: rgba(224, 166, 75, 0.38);
-  --border-accent: rgba(224, 166, 75, 0.62);
+  --border-subtle: #DFD8CA;
+  --border-strong: #C6BCA8;
+  --border-accent: rgba(154, 107, 47, 0.45);
 
-  --modal-backdrop: rgba(4, 3, 3, 0.8);
-  --shadow-sm: 0 3px 12px rgba(0, 0, 0, 0.45);
-  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.62);
-  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.78);
+  --modal-backdrop: rgba(28, 24, 20, 0.54);
+  --shadow-sm: 0 2px 10px rgba(30, 27, 24, 0.05);
+  --shadow-md: 0 8px 26px rgba(30, 27, 24, 0.09);
+  --shadow-lg: 0 18px 46px rgba(30, 27, 24, 0.15);
 
   --font-serif: "Cormorant Garamond", "Noto Serif SC", "Songti SC", Georgia, serif;
   --font-heading: "Cormorant Garamond", "Noto Serif SC", "Songti SC", Georgia, serif;
-  --font-sans: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", "SFMono-Regular", Menlo, monospace;
 
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+}
+
+[data-hall="wine"][data-wine-wing="baijiu"],
+[data-hall="wine"] [data-wine-wing="baijiu"] {
+  --bg-paper: #FAF7F1;
+  --bg-primary: #FAF7F1;
+  --bg-card: #FFFFFF;
+  --bg-surface: #F2ECE0;
+  --bg-surface-hover: #E9DFCE;
+  --bg-elevated: rgba(255, 252, 247, 0.96);
+
+  --ink-primary: #221916;
+  --ink-secondary: #4D3D37;
+  --ink-muted: #7C6A61;
+  --ink-faint: #A4948B;
+
+  --accent-primary: #B3261E;
+  --accent-primary-soft: rgba(179, 38, 30, 0.10);
+  --accent-soft: rgba(179, 38, 30, 0.09);
+  --accent-secondary: #9C7228;
+  --accent-secondary-soft: rgba(156, 114, 40, 0.11);
+  --accent-seal: #B3261E;
+  --accent-seal-soft: rgba(179, 38, 30, 0.11);
+
+  --border-subtle: #E4D7C5;
+  --border-strong: #CBB597;
+  --border-accent: rgba(179, 38, 30, 0.42);
+
   --radius-xs: 2px;
-  --radius-sm: 3px;
-  --radius-md: 4px;
-  --radius-lg: 4px;
-  --radius-xl: 6px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
 }
 
-[data-hall="wine"][data-wine-wing="baijiu"] {
-  --bg-paper: #110C0B;
-  --bg-primary: #110C0B;
-  --bg-card: #1B1311;
-  --bg-surface: #261A17;
-  --bg-surface-hover: #33221E;
-  --accent-primary: #E14B42;
-  --accent-primary-soft: rgba(225, 75, 66, 0.18);
-  --accent-soft: rgba(225, 75, 66, 0.16);
-  --accent-secondary: #DFB15B;
-  --border-subtle: rgba(223, 177, 91, 0.2);
-  --border-strong: rgba(223, 177, 91, 0.4);
+[data-hall="wine"][data-wine-wing="beer"],
+[data-hall="wine"] [data-wine-wing="beer"] {
+  --bg-paper: #FBF6EA;
+  --bg-primary: #FBF6EA;
+  --bg-card: #FFFDF8;
+  --bg-surface: #F3EAD6;
+  --bg-surface-hover: #E9DCBF;
+  --bg-elevated: rgba(255, 253, 247, 0.96);
+
+  --ink-primary: #1E241C;
+  --ink-secondary: #3F4A3B;
+  --ink-muted: #697464;
+  --ink-faint: #929D8D;
+
+  --accent-primary: #2D6A3E;
+  --accent-primary-soft: rgba(45, 106, 62, 0.11);
+  --accent-soft: rgba(45, 106, 62, 0.09);
+  --accent-secondary: #C46D1B;
+  --accent-secondary-soft: rgba(196, 109, 27, 0.12);
+  --accent-seal: #C46D1B;
+  --accent-seal-soft: rgba(196, 109, 27, 0.12);
+
+  --border-subtle: #E3D7BC;
+  --border-strong: #C8B692;
+  --border-accent: rgba(45, 106, 62, 0.42);
+
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
 }
 
-[data-hall="wine"][data-wine-wing="beer"] {
-  --bg-paper: #10130E;
-  --bg-primary: #10130E;
-  --bg-card: #181D15;
-  --bg-surface: #22291E;
-  --bg-surface-hover: #2C3527;
-  --accent-primary: #E49A3A;
-  --accent-primary-soft: rgba(228, 154, 58, 0.18);
-  --accent-soft: rgba(228, 154, 58, 0.16);
-  --accent-secondary: #68B85D;
-  --border-subtle: rgba(228, 154, 58, 0.2);
-  --border-strong: rgba(228, 154, 58, 0.4);
+[data-hall="wine"][data-wine-wing="huangjiu"],
+[data-hall="wine"] [data-wine-wing="huangjiu"] {
+  --bg-paper: #F4F0E6;
+  --bg-primary: #F4F0E6;
+  --bg-card: #FCF9F2;
+  --bg-surface: #EAE2D2;
+  --bg-surface-hover: #DFD4BE;
+  --bg-elevated: rgba(252, 249, 242, 0.96);
+
+  --ink-primary: #242B28;
+  --ink-secondary: #454F4B;
+  --ink-muted: #707A75;
+  --ink-faint: #98A29D;
+
+  --accent-primary: #944329;
+  --accent-primary-soft: rgba(148, 67, 41, 0.11);
+  --accent-soft: rgba(148, 67, 41, 0.09);
+  --accent-secondary: #B6772A;
+  --accent-secondary-soft: rgba(182, 119, 42, 0.12);
+  --accent-seal: #944329;
+  --accent-seal-soft: rgba(148, 67, 41, 0.12);
+
+  --border-subtle: #DDD3BF;
+  --border-strong: #C2B399;
+  --border-accent: rgba(148, 67, 41, 0.42);
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
 }
 
-[data-hall="wine"][data-wine-wing="huangjiu"] {
-  --bg-paper: #140F0C;
-  --bg-primary: #140F0C;
-  --bg-card: #1F1712;
-  --bg-surface: #2A1F18;
-  --bg-surface-hover: #36281F;
-  --accent-primary: #D96846;
-  --accent-primary-soft: rgba(217, 104, 70, 0.18);
-  --accent-soft: rgba(217, 104, 70, 0.16);
-  --accent-secondary: #E0A64B;
-  --border-subtle: rgba(224, 166, 75, 0.22);
-  --border-strong: rgba(224, 166, 75, 0.42);
+[data-hall="wine"][data-wine-wing="grape"],
+[data-hall="wine"] [data-wine-wing="grape"] {
+  --bg-paper: #FBF7F2;
+  --bg-primary: #FBF7F2;
+  --bg-card: #FFFFFF;
+  --bg-surface: #F3EAE3;
+  --bg-surface-hover: #E9DCD2;
+  --bg-elevated: rgba(255, 252, 249, 0.96);
+
+  --ink-primary: #26181C;
+  --ink-secondary: #533B42;
+  --ink-muted: #80676E;
+  --ink-faint: #A79097;
+
+  --accent-primary: #7B1E32;
+  --accent-primary-soft: rgba(123, 30, 50, 0.10);
+  --accent-soft: rgba(123, 30, 50, 0.09);
+  --accent-secondary: #4A6542;
+  --accent-secondary-soft: rgba(74, 101, 66, 0.11);
+  --accent-seal: #7B1E32;
+  --accent-seal-soft: rgba(123, 30, 50, 0.11);
+
+  --border-subtle: #E6D8D2;
+  --border-strong: #CEB7B0;
+  --border-accent: rgba(123, 30, 50, 0.42);
+
+  --radius-xs: 3px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
 }
 
-[data-hall="wine"][data-wine-wing="grape"] {
-  --bg-paper: #140B0E;
-  --bg-primary: #140B0E;
-  --bg-card: #1F1216;
-  --bg-surface: #2A181D;
-  --bg-surface-hover: #372027;
-  --accent-primary: #D44762;
-  --accent-primary-soft: rgba(212, 71, 98, 0.2);
-  --accent-soft: rgba(212, 71, 98, 0.16);
-  --accent-secondary: #DEC07A;
-  --border-subtle: rgba(222, 192, 122, 0.2);
-  --border-strong: rgba(222, 192, 122, 0.42);
+[data-hall="wine"][data-wine-wing="spirits"],
+[data-hall="wine"] [data-wine-wing="spirits"] {
+  --bg-paper: #F5EFE4;
+  --bg-primary: #F5EFE4;
+  --bg-card: #FCF9F3;
+  --bg-surface: #EAE0CF;
+  --bg-surface-hover: #DFD1BA;
+  --bg-elevated: rgba(252, 249, 243, 0.96);
+
+  --ink-primary: #261D17;
+  --ink-secondary: #514034;
+  --ink-muted: #7E695A;
+  --ink-faint: #A59284;
+
+  --accent-primary: #9C4F24;
+  --accent-primary-soft: rgba(156, 79, 36, 0.11);
+  --accent-soft: rgba(156, 79, 36, 0.09);
+  --accent-secondary: #B87822;
+  --accent-secondary-soft: rgba(184, 120, 34, 0.12);
+  --accent-seal: #9C4F24;
+  --accent-seal-soft: rgba(156, 79, 36, 0.12);
+
+  --border-subtle: #DFD0BA;
+  --border-strong: #C4AE90;
+  --border-accent: rgba(156, 79, 36, 0.42);
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
 }
 
-[data-hall="wine"][data-wine-wing="spirits"] {
-  --bg-paper: #100C0A;
-  --bg-primary: #100C0A;
-  --bg-card: #1B1410;
-  --bg-surface: #251C16;
-  --bg-surface-hover: #31251D;
-  --accent-primary: #E3A042;
-  --accent-primary-soft: rgba(227, 160, 66, 0.18);
-  --accent-soft: rgba(227, 160, 66, 0.16);
-  --accent-secondary: #CC7A4E;
-  --border-subtle: rgba(227, 160, 66, 0.2);
-  --border-strong: rgba(227, 160, 66, 0.42);
-}
+[data-hall="wine"][data-wine-wing="cocktails"],
+[data-hall="wine"] [data-wine-wing="cocktails"] {
+  --bg-paper: #F2F7F5;
+  --bg-primary: #F2F7F5;
+  --bg-card: #FFFFFF;
+  --bg-surface: #E4EFEC;
+  --bg-surface-hover: #D6E7E2;
+  --bg-elevated: rgba(255, 255, 255, 0.96);
 
-[data-hall="wine"][data-wine-wing="cocktails"] {
-  --bg-paper: #0B1417;
-  --bg-primary: #0B1417;
-  --bg-card: #132025;
-  --bg-surface: #1B2C32;
-  --bg-surface-hover: #243941;
-  --accent-primary: #DBAF65;
-  --accent-primary-soft: rgba(219, 175, 101, 0.18);
-  --accent-soft: rgba(219, 175, 101, 0.15);
-  --accent-secondary: #D94A52;
-  --border-subtle: rgba(219, 175, 101, 0.2);
-  --border-strong: rgba(219, 175, 101, 0.42);
+  --ink-primary: #132624;
+  --ink-secondary: #314E4B;
+  --ink-muted: #5F7D79;
+  --ink-faint: #89A6A2;
+
+  --accent-primary: #155E58;
+  --accent-primary-soft: rgba(21, 94, 88, 0.11);
+  --accent-soft: rgba(21, 94, 88, 0.09);
+  --accent-secondary: #C73E3A;
+  --accent-secondary-soft: rgba(199, 62, 58, 0.11);
+  --accent-seal: #C73E3A;
+  --accent-seal-soft: rgba(199, 62, 58, 0.11);
+
+  --border-subtle: #CFE0DC;
+  --border-strong: #A9C5BF;
+  --border-accent: rgba(21, 94, 88, 0.42);
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
 }
 
 /* ==========================================================================
-   WORLD 03 · 「咖典 · 精品咖啡志」— 北欧工业烘豆局 · 瑞士包豪斯实验台
+   WORLD 03 · 「咖典 · 精品咖啡馆」— 暖木吧台 · 燕麦棉纸与焦糖油脂
    ========================================================================== */
 [data-hall="coffee"] {
-  --bg-paper: #F4F6F9;
-  --bg-card: #FFFFFF;
-  --bg-surface: #E9EEF4;
-  --bg-surface-hover: #DCE3EE;
-  --bg-elevated: rgba(255, 255, 255, 0.96);
+  --bg-paper: #F6F0E6;
+  --bg-card: #FCF9F4;
+  --bg-surface: #EFE7DA;
+  --bg-surface-hover: #E7DBC9;
+  --bg-elevated: rgba(252, 249, 244, 0.96);
 
-  --ink-primary: #111315;
-  --ink-secondary: #2F3742;
-  --ink-muted: #5C6675;
-  --ink-faint: #8D98A8;
+  --coffee-espresso: #2B1D16;
+  --coffee-walnut: #3D2A20;
 
-  --accent-primary: #EB4F1C;
-  --accent-primary-soft: rgba(235, 79, 28, 0.12);
-  --accent-secondary: #1554C0;
-  --accent-secondary-soft: rgba(21, 84, 192, 0.11);
-  --accent-seal: #EB4F1C;
-  --accent-seal-soft: rgba(235, 79, 28, 0.13);
-  --accent-fresh: #1554C0;
+  --ink-primary: #261A14;
+  --ink-secondary: #4F3D33;
+  --ink-muted: #7C685C;
+  --ink-faint: #A79688;
 
-  --border-subtle: #CFD6E0;
-  --border-strong: #111315;
-  --border-accent: #EB4F1C;
+  --accent-primary: #A85D32;
+  --accent-primary-soft: rgba(168, 93, 50, 0.12);
+  --accent-secondary: #3D6B59;
+  --accent-secondary-soft: rgba(61, 107, 89, 0.12);
+  --accent-seal: #A93E31;
+  --accent-seal-soft: rgba(169, 62, 49, 0.11);
+  --accent-fresh: #3D6B59;
 
-  --modal-backdrop: rgba(11, 15, 22, 0.68);
-  --shadow-sm: 2px 2px 0 #111315;
-  --shadow-md: 4px 4px 0 #111315;
-  --shadow-lg: 8px 8px 0 #111315;
+  --border-subtle: #DFD3C2;
+  --border-strong: #CBBBA6;
+  --border-accent: rgba(168, 93, 50, 0.45);
 
-  --font-serif: "Space Grotesk", "Noto Sans SC", "PingFang SC", -apple-system, sans-serif;
-  --font-heading: "Space Grotesk", "Noto Sans SC", "PingFang SC", -apple-system, sans-serif;
-  --font-sans: "Noto Sans SC", "PingFang SC", "Helvetica Neue", -apple-system, BlinkMacSystemFont, sans-serif;
+  --modal-backdrop: rgba(34, 23, 17, 0.58);
+  --shadow-sm: 0 2px 10px rgba(43, 29, 22, 0.05);
+  --shadow-md: 0 8px 26px rgba(43, 29, 22, 0.08);
+  --shadow-lg: 0 18px 46px rgba(43, 29, 22, 0.15);
+
+  --font-serif: "Cormorant Garamond", "Noto Serif SC", "Songti SC", Georgia, serif;
+  --font-heading: "Cormorant Garamond", "Noto Serif SC", "Songti SC", Georgia, serif;
+  --font-sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
 
-  --radius-xs: 0px;
-  --radius-sm: 2px;
-  --radius-md: 2px;
-  --radius-lg: 3px;
-  --radius-xl: 4px;
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
 }
 
 /* ==========================================================================
@@ -267,8 +384,8 @@ h6 {
 [data-hall="coffee"] h2,
 [data-hall="coffee"] h3,
 [data-hall="coffee"] h4 {
-  letter-spacing: -0.02em;
-  font-weight: 800;
+  letter-spacing: 0.01em;
+  font-weight: 700;
 }
 
 p {
@@ -335,20 +452,20 @@ img {
 }
 
 [data-hall="wine"] .zw-seal {
-  background: linear-gradient(145deg, #271E17, #140F0D);
-  color: var(--accent-primary);
-  border: 1px solid var(--accent-primary);
-  box-shadow: inset 0 0 0 2px rgba(224, 166, 75, 0.24), 0 4px 14px rgba(0, 0, 0, 0.6);
+  background: var(--accent-primary);
+  color: #FFFDF9;
+  border: 1.5px solid rgba(255, 253, 249, 0.85);
+  box-shadow: 0 0 0 1px var(--accent-primary), 0 3px 10px rgba(30, 27, 24, 0.14);
 }
 
 [data-hall="coffee"] .zw-seal {
-  background: #111315;
-  color: #FFFFFF;
-  border: 2px solid #111315;
-  box-shadow: 3px 3px 0 #EB4F1C;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  border-radius: 0;
+  background: linear-gradient(145deg, #B86538, #8E4823);
+  color: #FAF5EC;
+  border: 1.5px solid rgba(250, 245, 236, 0.72);
+  box-shadow: 0 3px 10px rgba(43, 29, 22, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  font-family: var(--font-heading, var(--font-serif));
+  font-size: 0.9rem;
+  border-radius: 8px;
 }
 
 .zw-seal-sm {
@@ -369,14 +486,14 @@ img {
 }
 
 [data-hall="wine"] .zw-liquor-ring {
-  border-color: #2B221D;
-  box-shadow: 0 0 0 1.5px rgba(224, 166, 75, 0.5), inset 0 2px 5px rgba(0, 0, 0, 0.45);
+  border-color: var(--bg-card);
+  box-shadow: 0 0 0 1.5px var(--border-strong), inset 0 2px 5px rgba(30, 27, 24, 0.18);
 }
 
 [data-hall="coffee"] .zw-liquor-ring {
-  border-radius: 2px;
-  border: 2px solid #111315;
-  box-shadow: none;
+  border-radius: 50%;
+  border: 2.5px solid #FCF9F4;
+  box-shadow: 0 0 0 1px #CBBBA6, inset 0 2px 5px rgba(43, 29, 22, 0.2);
 }
 
 .zw-topbar {
@@ -490,14 +607,16 @@ img {
 }
 
 [data-hall="wine"] .zw-modal-dialog {
-  border: 1px solid rgba(224, 166, 75, 0.45);
-  box-shadow: 0 0 0 1px rgba(224, 166, 75, 0.14), 0 28px 70px rgba(0, 0, 0, 0.85);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--ink-primary);
+  box-shadow: var(--shadow-lg);
 }
 
 [data-hall="coffee"] .zw-modal-dialog {
-  border: 2px solid #111315;
-  border-radius: 0;
-  box-shadow: 8px 8px 0 #111315;
+  border: 1px solid #DFD3C2;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 22px 56px rgba(43, 29, 22, 0.22);
 }
 
 .zw-modal-dialog.zw-search-dialog {
@@ -515,26 +634,32 @@ img {
 }
 
 [data-hall="coffee"] .zw-modal-header {
-  background: #111315;
-  color: #FFFFFF;
-  border-bottom: 2px solid #111315;
+  background: linear-gradient(135deg, #2B1D16 0%, #3D2A20 100%);
+  color: #FAF5EC;
+  border-bottom: 1px solid rgba(198, 123, 72, 0.35);
 }
 
 [data-hall="coffee"] .zw-modal-header h2,
 [data-hall="coffee"] .zw-modal-header h3 {
-  color: #FFFFFF;
+  color: #FAF5EC;
 }
 
 [data-hall="coffee"] .zw-modal-header .zw-modal-kicker {
-  color: #FF8A5C;
+  color: #E2A97B;
 }
 
 [data-hall="coffee"] .zw-modal-header .zw-modal-close {
-  background: #FFFFFF;
-  color: #111315;
-  border: 1.5px solid #FFFFFF;
-  font-family: var(--font-mono);
-  font-weight: 700;
+  background: rgba(250, 245, 236, 0.12);
+  color: #FAF5EC;
+  border: 1px solid rgba(250, 245, 236, 0.3);
+  border-radius: 999px;
+  font-weight: 500;
+}
+
+[data-hall="coffee"] .zw-modal-header .zw-modal-close:hover {
+  background: rgba(250, 245, 236, 0.22);
+  border-color: rgba(250, 245, 236, 0.55);
+  color: #FFFFFF;
 }
 
 .zw-modal-header-left {
@@ -628,18 +753,20 @@ img {
 }
 
 [data-hall="wine"] .zw-chip {
-  border-radius: 2px;
-  border-color: rgba(224, 166, 75, 0.26);
+  border-radius: var(--radius-xs);
+  border-color: var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
 }
 
 [data-hall="coffee"] .zw-chip {
-  border-radius: 0;
-  border: 1.5px solid #111315;
-  background: #FFFFFF;
-  color: #111315;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 600;
+  border-radius: 999px;
+  border: 1px solid #DFD3C2;
+  background: #EFE7DA;
+  color: #4F3D33;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
 }
 
 .zw-chip:hover,
@@ -651,15 +778,17 @@ img {
 
 [data-hall="wine"] .zw-chip:hover,
 [data-hall="wine"] .zw-chip.on {
-  color: #140F0B;
-  font-weight: 700;
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: #FFFDF9;
+  font-weight: 600;
 }
 
 [data-hall="coffee"] .zw-chip:hover,
 [data-hall="coffee"] .zw-chip.on {
-  background: #111315;
-  border-color: #111315;
-  color: #FFFFFF;
+  background: #A85D32;
+  border-color: #A85D32;
+  color: #FCF9F4;
 }
 
 .zw-search-results {
@@ -684,8 +813,9 @@ img {
 }
 
 [data-hall="coffee"] .zw-search-item {
-  border: 1.5px solid #111315;
-  background: #FFFFFF;
+  border: 1px solid #DFD3C2;
+  border-radius: var(--radius-md);
+  background: #F6F0E6;
 }
 
 .zw-search-item:hover,
@@ -763,9 +893,10 @@ img {
 }
 
 [data-hall="coffee"] .zw-stat-card {
-  border: 2px solid #111315;
-  background: #FFFFFF;
-  box-shadow: 3px 3px 0 #111315;
+  border: 1px solid #DFD3C2;
+  border-radius: var(--radius-md);
+  background: #F6F0E6;
+  box-shadow: var(--shadow-sm);
 }
 
 .zw-stat-label {
@@ -867,8 +998,9 @@ img {
 }
 
 [data-hall="coffee"] .zw-zone-card {
-  border: 1.5px solid #111315;
-  background: #FFFFFF;
+  border: 1px solid #DFD3C2;
+  border-radius: var(--radius-sm);
+  background: #F6F0E6;
 }
 
 .zw-zone-card.unlocked {
@@ -893,8 +1025,9 @@ img {
 }
 
 [data-hall="coffee"] .zw-passport-card {
-  border: 1.5px solid #111315;
-  background: #FFFFFF;
+  border: 1px solid #DFD3C2;
+  border-radius: var(--radius-md);
+  background: #F6F0E6;
 }
 
 .zw-passport-card-top {
@@ -958,7 +1091,7 @@ img {
 }
 
 [data-hall="wine"] .inset-water {
-  fill: #1A1412;
+  fill: var(--bg-paper);
 }
 
 .inset-land {
@@ -968,8 +1101,8 @@ img {
 }
 
 [data-hall="wine"] .inset-land {
-  fill: #342923;
-  stroke: #B8935B;
+  fill: var(--bg-surface);
+  stroke: var(--border-strong);
 }
 
 .inset-dash {
@@ -980,7 +1113,7 @@ img {
 }
 
 [data-hall="wine"] .inset-dash {
-  stroke: #E0A64B;
+  stroke: var(--accent-primary);
 }
 
 .inset-grid-lbl {
@@ -990,7 +1123,7 @@ img {
 }
 
 [data-hall="wine"] .inset-grid-lbl {
-  fill: #9E8A74;
+  fill: var(--ink-muted);
 }
 
 .inset-label {
@@ -1001,7 +1134,7 @@ img {
 }
 
 [data-hall="wine"] .inset-label {
-  fill: #EEDFC9;
+  fill: var(--ink-primary);
 }
 
 /* ChinaProvinceMap */
@@ -1018,8 +1151,9 @@ img {
 }
 
 [data-hall="coffee"] .zw-prov-map-wrap {
-  border: 2px solid #111315;
-  border-radius: 0;
+  border: 1px solid #DFD3C2;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
 }
 
 .zw-prov-map-svg {
@@ -1030,7 +1164,7 @@ img {
 }
 
 [data-hall="wine"] .zw-prov-map-svg {
-  background: radial-gradient(circle at 50% 45%, rgba(224, 166, 75, 0.08), #120E0C 74%);
+  background: radial-gradient(circle at 50% 45%, var(--accent-primary-soft), var(--bg-paper) 74%);
 }
 
 .zw-prov-path {
@@ -1041,7 +1175,7 @@ img {
 }
 
 [data-hall="wine"] .zw-prov-path {
-  stroke: rgba(224, 166, 75, 0.42);
+  stroke: var(--border-strong);
 }
 
 .zw-prov-path:hover {
@@ -1064,7 +1198,7 @@ img {
 }
 
 [data-hall="wine"] .zw-prov-subpath {
-  stroke: rgba(244, 234, 224, 0.35);
+  stroke: color-mix(in srgb, var(--ink-muted) 42%, transparent);
 }
 
 .zw-prov-label {
@@ -1078,9 +1212,9 @@ img {
 }
 
 [data-hall="wine"] .zw-prov-label {
-  fill: #F4EAE0;
-  stroke: rgba(16, 12, 10, 0.92);
-  stroke-width: 2.6px;
+  fill: var(--ink-secondary);
+  stroke: rgba(255, 253, 249, 0.92);
+  stroke-width: 2.4px;
 }
 
 .zw-prov-city-label,
@@ -1097,8 +1231,8 @@ img {
 
 [data-hall="wine"] .zw-prov-city-label,
 [data-hall="wine"] .zw-prov-marker-label {
-  fill: #F9EFDF;
-  stroke: rgba(15, 11, 9, 0.96);
+  fill: var(--ink-primary);
+  stroke: rgba(255, 253, 249, 0.96);
 }
 
 .zw-prov-city-label { font-size: 10px; }
@@ -1167,14 +1301,16 @@ img {
 }
 
 [data-hall="wine"] .zw-terroir-stage {
-  border-color: rgba(224, 166, 75, 0.38);
-  background: #171210;
+  border-color: var(--border-subtle);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
 }
 
 [data-hall="coffee"] .zw-terroir-stage {
-  border: 2px solid #111315;
-  border-radius: 0;
-  background: #E6ECF4;
+  border: 1px solid #DFD3C2;
+  border-radius: var(--radius-lg);
+  background: #EFE7DA;
+  box-shadow: var(--shadow-sm);
 }
 
 .zw-terroir-tiles-fallback {
@@ -1220,17 +1356,18 @@ img {
 }
 
 [data-hall="wine"] .zw-terroir-hud {
-  background: rgba(20, 15, 13, 0.92);
-  color: #F4EAE0;
-  border-color: rgba(224, 166, 75, 0.35);
+  background: var(--bg-elevated);
+  color: var(--ink-primary);
+  border-color: var(--border-subtle);
+  box-shadow: var(--shadow-sm);
 }
 
 [data-hall="coffee"] .zw-terroir-hud {
-  background: rgba(255, 255, 255, 0.96);
-  color: #111315;
-  border: 2px solid #111315;
-  border-radius: 0;
-  box-shadow: 3px 3px 0 #111315;
+  background: rgba(252, 249, 244, 0.95);
+  color: #261A14;
+  border: 1px solid #DFD3C2;
+  border-radius: var(--radius-md);
+  box-shadow: 0 6px 20px rgba(43, 29, 22, 0.1);
 }
 
 .zw-terroir-hud-left {
@@ -1248,7 +1385,7 @@ img {
 }
 
 [data-hall="wine"] .zw-terroir-coords {
-  color: #C4B09B;
+  color: var(--ink-muted);
 }
 
 .zw-terroir-controls {
@@ -1267,14 +1404,14 @@ img {
 }
 
 [data-hall="wine"] .zw-basemap-seg {
-  background: #231B17;
-  border-color: rgba(224, 166, 75, 0.35);
+  background: var(--bg-paper);
+  border-color: var(--border-strong);
 }
 
 [data-hall="coffee"] .zw-basemap-seg {
-  border: 1.5px solid #111315;
-  border-radius: 0;
-  background: #FFFFFF;
+  border: 1px solid #CBBBA6;
+  border-radius: var(--radius-sm);
+  background: #F6F0E6;
 }
 
 .zw-basemap-seg button {
@@ -1285,8 +1422,8 @@ img {
 }
 
 [data-hall="wine"] .zw-basemap-seg button {
-  color: #D7C6B3;
-  border-right-color: rgba(224, 166, 75, 0.22);
+  color: var(--ink-secondary);
+  border-right-color: var(--border-subtle);
 }
 
 .zw-basemap-seg button:last-child {
@@ -1300,7 +1437,8 @@ img {
 }
 
 [data-hall="wine"] .zw-basemap-seg button.on {
-  color: #140F0B;
+  background: var(--accent-primary);
+  color: #FFFDF9;
 }
 
 .zw-zoom-group {
@@ -1313,14 +1451,14 @@ img {
 }
 
 [data-hall="wine"] .zw-zoom-group {
-  background: #231B17;
-  border-color: rgba(224, 166, 75, 0.35);
+  background: var(--bg-paper);
+  border-color: var(--border-strong);
 }
 
 [data-hall="coffee"] .zw-zoom-group {
-  border: 1.5px solid #111315;
-  border-radius: 0;
-  background: #FFFFFF;
+  border: 1px solid #CBBBA6;
+  border-radius: var(--radius-sm);
+  background: #F6F0E6;
 }
 
 .zw-zoom-group button {
@@ -1331,7 +1469,7 @@ img {
 }
 
 [data-hall="wine"] .zw-zoom-group button {
-  color: #F4EAE0;
+  color: var(--ink-primary);
 }
 
 .zw-zoom-group span {
@@ -1342,7 +1480,7 @@ img {
 }
 
 [data-hall="wine"] .zw-zoom-group span {
-  color: #C4B09B;
+  color: var(--ink-muted);
 }
 
 .zw-terroir-pins-layer {
@@ -1422,17 +1560,18 @@ img {
 }
 
 [data-hall="wine"] .zw-terroir-jumper {
-  background: rgba(18, 14, 12, 0.94);
-  color: #F4EAE0;
-  border-color: rgba(224, 166, 75, 0.35);
+  background: var(--bg-elevated);
+  color: var(--ink-primary);
+  border-color: var(--border-subtle);
+  box-shadow: var(--shadow-md);
 }
 
 [data-hall="coffee"] .zw-terroir-jumper {
-  background: #FFFFFF;
-  color: #111315;
-  border: 2px solid #111315;
-  border-radius: 0;
-  box-shadow: 3px 3px 0 #111315;
+  background: rgba(252, 249, 244, 0.96);
+  color: #261A14;
+  border: 1px solid #DFD3C2;
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 24px rgba(43, 29, 22, 0.12);
 }
 
 .zw-terroir-overlay-slot + .zw-terroir-jumper { left: auto; right: 12px; width: min(560px, calc(100% - 24px)); }
@@ -1441,11 +1580,11 @@ img {
 .zw-terroir-jumper-context span { color: var(--ink-muted); font: 0.68rem var(--font-mono); }
 .zw-terroir-jumper-list { display: flex; gap: 0.3rem; overflow-x: auto; padding-bottom: 0.1rem; }
 .zw-terroir-jumper-list button { flex: 0 0 auto; padding: 0.28rem 0.48rem; border: 1px solid #d6d0c2; border-radius: 999px; background: #fff; color: #1E2421; font-size: 0.7rem; }
-[data-hall="wine"] .zw-terroir-jumper-list button { border-radius: 2px; border-color: rgba(224, 166, 75, 0.28); background: #211B17; color: #EEDFC9; }
-[data-hall="coffee"] .zw-terroir-jumper-list button { border-radius: 0; border: 1.5px solid #111315; background: #FFFFFF; color: #111315; font-family: var(--font-mono); }
+[data-hall="wine"] .zw-terroir-jumper-list button { border-radius: var(--radius-xs); border-color: var(--border-subtle); background: var(--bg-card); color: var(--ink-secondary); }
+[data-hall="coffee"] .zw-terroir-jumper-list button { border-radius: 999px; border: 1px solid #DFD3C2; background: #FCF9F4; color: #4F3D33; font-family: var(--font-sans); }
 .zw-terroir-jumper-list button.active { background: #202823; color: #fff; }
-[data-hall="wine"] .zw-terroir-jumper-list button.active { background: var(--accent-primary); color: #140F0B; font-weight: 700; }
-[data-hall="coffee"] .zw-terroir-jumper-list button.active { background: #EB4F1C; color: #FFFFFF; border-color: #111315; }
+[data-hall="wine"] .zw-terroir-jumper-list button.active { background: var(--accent-primary); border-color: var(--accent-primary); color: #FFFDF9; font-weight: 600; }
+[data-hall="coffee"] .zw-terroir-jumper-list button.active { background: #A85D32; color: #FCF9F4; border-color: #A85D32; }
 .zw-terroir-jumper-list button b { margin-right: 0.28rem; color: var(--accent-seal); }
 .zw-terroir-jumper-list button.overview { border-color: var(--accent-primary); color: var(--accent-primary); font-weight: 700; }
 
@@ -1470,63 +1609,77 @@ img {
   box-shadow: inset 0 0 0 4px rgba(255,255,255,.72), 0 8px 22px rgba(31,36,33,.1);
 }
 [data-hall="wine"] .zw-editorial-photo-mat {
-  padding: 5px;
-  border: 1px solid rgba(224, 166, 75, 0.36);
-  background: #140F0D;
-  box-shadow: inset 0 0 0 1px rgba(224, 166, 75, 0.14), 0 12px 28px rgba(0, 0, 0, 0.58);
+  padding: 6px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.78), var(--shadow-sm);
+}
+[data-hall="wine"] .zw-editorial-photo-mat img,
+[data-hall="wine"] .zw-editorial-photo-mat svg {
+  border-radius: var(--radius-xs);
 }
 [data-hall="wine"] .zw-editorial-photo-mat::after {
-  inset: 4px;
-  border-color: rgba(224, 166, 75, 0.24);
-  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.45);
+  inset: 6px;
+  border-radius: var(--radius-xs);
+  border-color: rgba(255, 255, 255, 0.52);
+  box-shadow: inset 0 0 14px rgba(30, 27, 24, 0.08);
 }
 [data-hall="coffee"] .zw-editorial-photo-mat {
-  padding: 0;
-  border: 2px solid #111315;
-  background: #E9EEF4;
-  box-shadow: none;
+  padding: 6px;
+  border-radius: 12px;
+  border: 1px solid #DFD3C2;
+  background: #F7F1E7;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.72), 0 6px 18px rgba(43, 29, 22, 0.08);
+}
+[data-hall="coffee"] .zw-editorial-photo-mat img,
+[data-hall="coffee"] .zw-editorial-photo-mat svg {
+  border-radius: 8px;
 }
 [data-hall="coffee"] .zw-editorial-photo-mat::after {
-  display: none;
+  inset: 6px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: inset 0 0 14px rgba(43, 29, 22, 0.08);
 }
 .zw-editorial-photo-mat::after { content: ""; position: absolute; inset: 7px; pointer-events: none; border: 1px solid rgba(255,255,255,.54); box-shadow: inset 0 0 14px rgba(53,42,24,.1); }
 .zw-editorial-photo img, .zw-editorial-photo svg { display: block; width: 100%; height: 100%; object-fit: cover; }
 .zw-editorial-photo.warm img { filter: sepia(.06) saturate(.94) contrast(1.03) brightness(.99); }
-[data-hall="wine"] .zw-editorial-photo.warm img { filter: contrast(1.06) saturate(1.02) brightness(.93); }
-[data-hall="coffee"] .zw-editorial-photo.warm img { filter: contrast(1.04) saturate(1.02); }
+[data-hall="wine"] .zw-editorial-photo.warm img { filter: contrast(1.03) saturate(0.98) brightness(1); }
+[data-hall="coffee"] .zw-editorial-photo.warm img { filter: sepia(.05) saturate(.98) contrast(1.02) brightness(.99); }
 .zw-editorial-photo-badge { position: absolute; z-index: 2; top: 0.9rem; left: 0.9rem; padding: .2rem .5rem; color: #fff; background: color-mix(in srgb, var(--photo-accent) 88%, #202823); font-size: .66rem; letter-spacing: .1em; }
-[data-hall="wine"] .zw-editorial-photo-badge { background: rgba(14, 10, 9, 0.86); color: #F0C578; border: 1px solid rgba(224, 166, 75, 0.55); font-family: var(--font-mono); }
-[data-hall="coffee"] .zw-editorial-photo-badge { top: 0; left: 0; background: #111315; color: #FFFFFF; font-family: var(--font-mono); font-weight: 700; padding: .28rem .58rem; }
+[data-hall="wine"] .zw-editorial-photo-badge { background: var(--bg-elevated); color: var(--ink-primary); border: 1px solid var(--border-strong); border-radius: var(--radius-xs); font-family: var(--font-mono); font-weight: 600; box-shadow: var(--shadow-sm); }
+[data-hall="coffee"] .zw-editorial-photo-badge { top: 0.78rem; left: 0.78rem; border-radius: 999px; background: rgba(43, 29, 22, 0.82); backdrop-filter: blur(6px); color: #FAF5EC; border: 1px solid rgba(250, 245, 236, 0.22); font-family: var(--font-sans); font-weight: 600; letter-spacing: .04em; padding: .24rem .68rem; }
 .zw-editorial-photo figcaption { padding: .42rem .12rem 0; font: .76rem/1.45 var(--font-serif); color: var(--ink-muted); }
-[data-hall="coffee"] .zw-editorial-photo figcaption { font-family: var(--font-mono); font-size: .71rem; }
+[data-hall="coffee"] .zw-editorial-photo figcaption { font-family: var(--font-sans); font-size: .75rem; color: #7C685C; }
 
 /* ==========================================================================
-   Craft science deck — Adapts cleanly to Tea / Wine (Dark) / Coffee (Swiss Lab)
+   Craft science deck — Adapts cleanly to Tea / Wine (Six Light Pavilions) / Coffee (Boutique Café)
    ========================================================================== */
 .zw-craft-deck { padding: clamp(.9rem, 1.8vw, 1.45rem); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); background: #f8f5ec; }
-[data-hall="wine"] .zw-craft-deck { background: #191311; border-color: rgba(224, 166, 75, 0.34); color: var(--ink-primary); }
-[data-hall="coffee"] .zw-craft-deck { background: #FFFFFF; border: 2px solid #111315; border-radius: 0; box-shadow: 4px 4px 0 #111315; }
+[data-hall="wine"] .zw-craft-deck { background: var(--bg-card); border-color: var(--border-subtle); color: var(--ink-primary); box-shadow: var(--shadow-sm); }
+[data-hall="coffee"] .zw-craft-deck { background: #FCF9F4; border: 1px solid #DFD3C2; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
 .zw-craft-deck-heading > span { color: var(--craft-accent); font: 700 .7rem var(--font-mono); letter-spacing: .14em; }
 .zw-craft-deck-heading h2 { margin: .3rem 0; font-family: var(--font-heading, var(--font-serif)); font-size: 1.3rem; }
 .zw-craft-deck-heading p { max-width: 70ch; color: var(--ink-muted); font-size: .88rem; }
 .zw-craft-timeline { display: flex; gap: .45rem; margin: .9rem 0; overflow-x: auto; padding: .2rem; }
 .zw-craft-timeline button { min-width: 155px; display: flex; align-items: center; gap: .55rem; padding: .55rem .65rem; text-align: left; border: 1px solid #d8d0c1; background: #fff; color: #1E2421; }
-[data-hall="wine"] .zw-craft-timeline button { border-color: rgba(224, 166, 75, 0.25); background: #221B17; color: #F4EAE0; }
-[data-hall="coffee"] .zw-craft-timeline button { border: 1.5px solid #111315; background: #F4F6F9; color: #111315; }
+[data-hall="wine"] .zw-craft-timeline button { border-color: var(--border-subtle); border-radius: var(--radius-sm); background: var(--bg-paper); color: var(--ink-primary); }
+[data-hall="coffee"] .zw-craft-timeline button { border: 1px solid #DFD3C2; border-radius: var(--radius-sm); background: #F6F0E6; color: #261A14; }
 .zw-craft-timeline button.active { border-color: var(--craft-accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--craft-accent) 18%, transparent); }
-[data-hall="wine"] .zw-craft-timeline button.active { background: #2F241D; border-color: var(--accent-primary); }
-[data-hall="coffee"] .zw-craft-timeline button.active { background: #111315; color: #FFFFFF; box-shadow: 3px 3px 0 #EB4F1C; }
-[data-hall="coffee"] .zw-craft-timeline button.active small { color: #CBD5E1; }
+[data-hall="wine"] .zw-craft-timeline button.active { background: var(--bg-surface); border-color: var(--accent-primary); box-shadow: 0 0 0 2px var(--accent-primary-soft); }
+[data-hall="coffee"] .zw-craft-timeline button.active { background: #2B1D16; border-color: #2B1D16; color: #FAF5EC; box-shadow: 0 6px 16px rgba(43, 29, 22, 0.16); }
+[data-hall="coffee"] .zw-craft-timeline button.active small { color: #D6C3B3; }
 .zw-craft-timeline b { display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; color: #fff; background: var(--craft-accent); font: .7rem var(--font-mono); flex-shrink: 0; }
-[data-hall="coffee"] .zw-craft-timeline b { border-radius: 0; background: #EB4F1C; }
+[data-hall="coffee"] .zw-craft-timeline b { border-radius: 50%; background: #A85D32; }
 .zw-craft-timeline span { font-weight: 700; font-size: .86rem; }.zw-craft-timeline small { display: block; margin-top: .14rem; color: var(--ink-muted); font-weight: 400; font-size: .74rem; }
 .zw-craft-visual-track { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; align-items: start; }
 .zw-craft-visual-track > div { position: relative; }
 .zw-craft-visual-track .zw-editorial-photo-mat { --photo-max-h: 255px; }
 .zw-craft-track-label { position: absolute; right: .6rem; bottom: .6rem; z-index: 3; padding: .22rem .45rem; background: #202823; color: #fff; font-size: .65rem; }
 .zw-craft-diagram { margin: 0; }.zw-craft-diagram svg { width: 100%; max-height: 255px; height: auto; display: block; }
-[data-hall="wine"] .zw-craft-diagram { background: #FAF6EE; border: 1px solid rgba(224, 166, 75, 0.35); border-radius: 2px; padding: 0.35rem; }
-[data-hall="coffee"] .zw-craft-diagram { border: 2px solid #111315; background: #FFFFFF; }
+[data-hall="wine"] .zw-craft-diagram { background: var(--bg-paper); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 0.35rem; }
+[data-hall="coffee"] .zw-craft-diagram { border: 1px solid #DFD3C2; border-radius: 12px; background: #FCF9F4; padding: 0.35rem; }
 .craft-svg-kicker { font: 700 11px var(--font-mono); letter-spacing: 2px; fill: var(--craft-accent); }
 .craft-svg-title { font: 700 20px var(--font-serif); fill: #202823; }
 .craft-svg-side { font: 700 12px var(--font-sans); fill: #303b36; }
@@ -1535,39 +1688,39 @@ img {
 .craft-svg-metric { font: 11px var(--font-mono); fill: #36443e; }
 .zw-craft-explain-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; margin-top: .85rem; }
 .zw-craft-explain-grid article { padding: .85rem; border-top: 3px solid var(--craft-accent); background: #fff; }
-[data-hall="wine"] .zw-craft-explain-grid article { background: #221B17; border: 1px solid rgba(224, 166, 75, 0.22); border-top: 3px solid var(--accent-primary); }
-[data-hall="coffee"] .zw-craft-explain-grid article { background: #F4F6F9; border: 1.5px solid #111315; border-top: 4px solid #EB4F1C; }
+[data-hall="wine"] .zw-craft-explain-grid article { background: var(--bg-paper); border: 1px solid var(--border-subtle); border-top: 3px solid var(--accent-primary); border-radius: var(--radius-sm); }
+[data-hall="coffee"] .zw-craft-explain-grid article { background: #F6F0E6; border: 1px solid #DFD3C2; border-top: 3px solid #A85D32; border-radius: var(--radius-sm); }
 .zw-craft-explain-grid small { color: var(--craft-accent); font-weight: 700; font-size: .72rem; }.zw-craft-explain-grid h3 { margin: .3rem 0; font-family: var(--font-heading, var(--font-serif)); font-size: 1rem; }.zw-craft-explain-grid p { margin: 0; color: var(--ink-secondary); font-size: .84rem; line-height: 1.62; }
 .zw-craft-metrics { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; margin-top: .7rem; padding: .6rem; background: color-mix(in srgb, var(--craft-accent) 8%, #fff); }
-[data-hall="wine"] .zw-craft-metrics { background: rgba(224, 166, 75, 0.1); border: 1px solid rgba(224, 166, 75, 0.24); }
-[data-hall="coffee"] .zw-craft-metrics { background: #111315; color: #FFFFFF; }
+[data-hall="wine"] .zw-craft-metrics { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); color: var(--ink-secondary); }
+[data-hall="coffee"] .zw-craft-metrics { background: #EFE7DA; border: 1px solid #DFD3C2; border-radius: var(--radius-sm); color: #4F3D33; }
 .zw-craft-metrics span { padding: .24rem .5rem; border-radius: 999px; background: #fff; border: 1px solid color-mix(in srgb, var(--craft-accent) 35%, #ddd); font: .71rem var(--font-mono); }
-[data-hall="wine"] .zw-craft-metrics span { background: #1A1411; color: #F2D29B; border-color: rgba(224, 166, 75, 0.35); border-radius: 2px; }
-[data-hall="coffee"] .zw-craft-metrics span { background: #FFFFFF; color: #111315; border: 1px solid #111315; border-radius: 0; font-weight: 700; }
+[data-hall="wine"] .zw-craft-metrics span { background: var(--bg-card); color: var(--ink-primary); border-color: var(--border-strong); border-radius: var(--radius-xs); font-weight: 600; }
+[data-hall="coffee"] .zw-craft-metrics span { background: #FCF9F4; color: #261A14; border: 1px solid #DFD3C2; border-radius: 999px; font-weight: 600; }
 
 /* ==========================================================================
    WorldTerroirBeltMap — Hall-Specific Cartography Styling
    ========================================================================== */
 .zw-world-belt-map { border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); overflow: hidden; background: #f8f5ec; }
-[data-hall="wine"] .zw-world-belt-map { background: #171210; border-color: rgba(224, 166, 75, 0.34); color: #F4EAE0; }
-[data-hall="coffee"] .zw-world-belt-map { background: #FFFFFF; border: 2px solid #111315; border-radius: 0; box-shadow: 4px 4px 0 #111315; }
+[data-hall="wine"] .zw-world-belt-map { background: var(--bg-card); border-color: var(--border-subtle); color: var(--ink-primary); box-shadow: var(--shadow-sm); }
+[data-hall="coffee"] .zw-world-belt-map { background: #FCF9F4; border: 1px solid #DFD3C2; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
 .zw-world-belt-map > header { display: flex; justify-content: space-between; gap: 1rem; padding: .85rem 1.15rem .3rem; }.zw-world-belt-map header span { color: var(--world-accent); font: 700 .7rem var(--font-mono); letter-spacing: .14em; }.zw-world-belt-map header h2 { margin: .18rem 0; font-family: var(--font-heading, var(--font-serif)); font-size: 1.25rem; }.zw-world-belt-map header p { max-width: 48ch; color: var(--ink-muted); font-size: .84rem; }
 .zw-world-belt-map svg { display: block; width: 100%; height: auto; max-height: 370px; }
 .world-ocean { fill: #edf1eb; }.world-land path { fill: #d8d0bd; stroke: #716c60; stroke-width: 1.4; stroke-linejoin: round; }
-[data-hall="wine"] .world-ocean { fill: #120E0D; }
-[data-hall="wine"] .world-land path { fill: #2E241E; stroke: #9E7B48; stroke-width: 1.2; }
-[data-hall="coffee"] .world-ocean { fill: #F1F5FA; }
-[data-hall="coffee"] .world-land path { fill: #DCE3EE; stroke: #111315; stroke-width: 1.2; }
+[data-hall="wine"] .world-ocean { fill: var(--bg-paper); }
+[data-hall="wine"] .world-land path { fill: var(--bg-surface); stroke: var(--border-strong); stroke-width: 1.2; }
+[data-hall="coffee"] .world-ocean { fill: #F3ECE1; }
+[data-hall="coffee"] .world-land path { fill: #DED2C0; stroke: #7D685A; stroke-width: 1.2; }
 .world-lat { stroke: #a6402c; stroke-width: 1; stroke-dasharray: 7 5; opacity: .6; }.world-lat.equator { stroke-width: 1.8; }.world-lat-label,.world-belt-label { font: 10px var(--font-mono); fill: #704437; }
-[data-hall="wine"] .world-lat { stroke: #E0A64B; opacity: .45; }
-[data-hall="wine"] .world-lat-label, [data-hall="wine"] .world-belt-label { fill: #D8B476; }
-[data-hall="coffee"] .world-lat { stroke: #1554C0; opacity: .55; }
-[data-hall="coffee"] .world-lat-label, [data-hall="coffee"] .world-belt-label { fill: #1554C0; font-weight: 700; }
+[data-hall="wine"] .world-lat { stroke: var(--accent-primary); opacity: .48; }
+[data-hall="wine"] .world-lat-label, [data-hall="wine"] .world-belt-label { fill: var(--accent-primary); font-weight: 600; }
+[data-hall="coffee"] .world-lat { stroke: #A85D32; opacity: .55; }
+[data-hall="coffee"] .world-lat-label, [data-hall="coffee"] .world-belt-label { fill: #8E4A24; font-weight: 600; }
 .world-pins > g { cursor: pointer; }.world-pins path { fill: none; stroke-width: 1.4; opacity: .8; }.world-pin-no { font: 700 9px var(--font-mono); fill: #fff; }.world-pin-label { font: 700 11px var(--font-sans); fill: #202823; paint-order: stroke; stroke: #fff; stroke-width: 3px; }.world-pin-sub { font: 9px var(--font-sans); fill: #5c6660; paint-order: stroke; stroke: #fff; stroke-width: 2px; }.world-pin-pulse { transform-box: fill-box; transform-origin: center; animation: zw-map-pulse 1.7s ease-out infinite; }
-[data-hall="wine"] .world-pin-label { fill: #F9EFE1; stroke: #120E0D; stroke-width: 3.2px; }
-[data-hall="wine"] .world-pin-sub { fill: #C8B49E; stroke: #120E0D; stroke-width: 2.4px; }
-[data-hall="coffee"] .world-pin-label { fill: #111315; stroke: #FFFFFF; stroke-width: 3px; }
-[data-hall="coffee"] .world-pin-sub { fill: #4E5A6A; stroke: #FFFFFF; stroke-width: 2.4px; }
+[data-hall="wine"] .world-pin-label { fill: var(--ink-primary); stroke: var(--bg-card); stroke-width: 3px; }
+[data-hall="wine"] .world-pin-sub { fill: var(--ink-muted); stroke: var(--bg-card); stroke-width: 2.4px; }
+[data-hall="coffee"] .world-pin-label { fill: #261A14; stroke: #FCF9F4; stroke-width: 3px; }
+[data-hall="coffee"] .world-pin-sub { fill: #6E594C; stroke: #FCF9F4; stroke-width: 2.4px; }
 
 /* Full-screen visual photo calibration studio */
 .photo-calibration-modal { position: fixed; inset: 0; z-index: 10000; display: grid; grid-template-rows: auto auto 1fr; color: #f5f1e8; background: #111614; }

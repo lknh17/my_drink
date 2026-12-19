@@ -5,8 +5,9 @@ export type HallId = "portal" | "tea" | "wine" | "coffee";
 export type DrinkDomainHallId = Exclude<HallId, "portal">;
 
 export type CoffeeSubView =
-  | "beans-origins"
+  | "lobby"
   | "beverages"
+  | "beans-origins"
   | "espresso-craft"
   | "brands";
 
@@ -154,8 +155,8 @@ export const HALL_META: Record<HallId, HallMetaSpec> = {
     code: "咖",
     name: "咖典 · 精品咖啡馆",
     shortName: "精品咖啡馆",
-    englishKicker: "KADIAN · SPECIALTY COFFEE LAB",
-    aestheticTitle: "生豆羊皮纸 · 烘焙实验室",
+    englishKicker: "KADIAN · WARM SPECIALTY CAFÉ",
+    aestheticTitle: "暖木吧台 · 燕麦棉纸与焦糖油脂",
     accentHex: "#C86D3B",
     icon: "☕",
   },

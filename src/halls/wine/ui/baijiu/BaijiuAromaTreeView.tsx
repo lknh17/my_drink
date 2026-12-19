@@ -105,7 +105,13 @@ export function BaijiuAromaTreeView({
             const x = Math.max(6, Math.min(94, 6 + ((item.aromaIntensityScore - 56) / 44) * 88));
             const y = Math.max(8, Math.min(92, 8 + ((item.cellarBodyScore - 50) / 50) * 84));
             const benchmark = ["bj-feitian-maotai", "bj-wuliangye-puwu", "bj-fenjiu-qinghua30", "bj-xifeng-hongxifeng", "bj-dongjiu-baicaoxiang", "bj-jiugui-neican", "bj-hengshui-1915", "bj-guilin-sanhua"].includes(item.id);
-            return <button key={item.id} className={`${dimmed ? "dimmed " : ""}${x > 75 ? "flip " : ""}${benchmark ? "benchmark" : ""}`} title={`${item.title} · ${item.aromaIntensityScore}/${item.cellarBodyScore}`} style={{ left: `${x}%`, bottom: `${y}%`, background: aromaMap.get(item.aroma)?.colorHex }} onClick={() => onSelectBaijiu(item.id)}><span>{item.title}</span>{benchmark && <i>{item.title.split(" · ")[0]}</i>}</button>;
+            const lblPos =
+              item.id === "bj-dongjiu-baicaoxiang"
+                ? "lbl-top "
+                : item.id === "bj-feitian-maotai" || item.id === "bj-xifeng-hongxifeng"
+                  ? "lbl-bottom "
+                  : "";
+            return <button key={item.id} className={`${dimmed ? "dimmed " : ""}${x > 75 ? "flip " : ""}${lblPos}${benchmark ? "benchmark" : ""}`} title={`${item.title} · ${item.aromaIntensityScore}/${item.cellarBodyScore}`} style={{ left: `${x}%`, bottom: `${y}%`, background: aromaMap.get(item.aroma)?.colorHex }} onClick={() => onSelectBaijiu(item.id)}><span>{item.title}</span>{benchmark && <i>{item.title.split(" · ")[0]}</i>}</button>;
           })}
         </div>
       </section>

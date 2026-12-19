@@ -527,17 +527,16 @@
   cursor: pointer;
 }
 
-/* Facade III: 咖典 · 精品咖啡馆 (Washed Parchment #F4EFE6, Espresso #2B1911, Maillard #C86D3B) */
+/* Facade III: 咖典 · 精品咖啡馆 (Warm Oat Paper #F6F0E6, Soft Border #CBBBA6, Caramel Crema #A85D32) */
 .portal-facade.coffee-facade {
-  background-color: #F4EFE6;
+  background-color: #F6F0E6;
   background-image:
-    linear-gradient(rgba(43, 25, 17, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(43, 25, 17, 0.035) 1px, transparent 1px);
-  background-size: 24px 24px;
-  border: 2px solid #2B1911;
-  border-radius: 14px;
-  box-shadow: 6px 6px 0 rgba(43, 25, 17, 0.16);
-  color: #2B1911;
+    radial-gradient(circle at 90% 14%, rgba(168, 93, 50, 0.13), transparent 46%),
+    linear-gradient(168deg, #FBF8F3 0%, #F6F0E6 58%, #EFE5D6 100%);
+  border: 1.5px solid #CBBBA6;
+  border-radius: 18px;
+  box-shadow: 0 18px 40px rgba(62, 38, 22, 0.1), inset 0 1px 0 #FFFDF9;
+  color: #2F2018;
 }
 
 .coffee-facade::before {
@@ -545,37 +544,37 @@
   position: absolute;
   inset: 0 0 auto 0;
   height: 5px;
-  background: linear-gradient(90deg, #2B1911 0%, #C86D3B 58%, #2C6E63 100%);
+  background: linear-gradient(90deg, #5C3A28 0%, #A85D32 55%, #C98B5B 100%);
 }
 
 .coffee-facade .portal-building-no {
-  color: #C86D3B;
+  color: #A85D32;
 }
 
 .coffee-facade .portal-status-pill {
-  background: #2B1911;
-  color: #FAF7F1;
-  border-radius: 4px;
-  font-family: var(--font-mono);
+  background: rgba(168, 93, 50, 0.12);
+  border: 1px solid rgba(168, 93, 50, 0.34);
+  color: #7D4120;
+  border-radius: 999px;
 }
 
 .coffee-facade .portal-facade-title {
-  color: #2B1911;
+  color: #2F2018;
 }
 
 .coffee-facade .portal-facade-subtitle {
-  color: #6E5346;
+  color: #7A5E4D;
 }
 
 .coffee-facade .portal-facade-summary {
-  color: #4A3226;
+  color: #543D30;
 }
 
 .coffee-spec-box {
-  padding: 0.78rem 0.88rem;
-  background: #FAF7F1;
-  border: 1.5px solid #2B1911;
-  border-radius: 6px;
+  padding: 0.8rem 0.9rem;
+  background: rgba(255, 253, 249, 0.78);
+  border: 1px solid #DDD0BE;
+  border-radius: 12px;
   display: flex;
   flex-direction: column;
   gap: 0.46rem;
@@ -587,7 +586,7 @@
   justify-content: space-between;
   gap: 0.5rem;
   font-size: 0.79rem;
-  color: #2B1911;
+  color: #3B281E;
   min-width: 0;
 }
 
@@ -601,7 +600,7 @@
 .coffee-spec-line code {
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  color: #B23A2C;
+  color: #A85D32;
   font-weight: 700;
   flex-shrink: 0;
   white-space: nowrap;
@@ -616,31 +615,32 @@
 
 .coffee-volume-pills button {
   padding: 0.42rem 0.45rem;
-  border: 1px solid rgba(44, 110, 99, 0.42);
+  border: 1px solid rgba(168, 93, 50, 0.32);
   border-radius: 999px;
-  background: #f4efe6;
-  color: #2b514a;
+  background: #FAF5EC;
+  color: #754022;
   font: 700 0.73rem var(--font-serif);
   white-space: nowrap;
   cursor: pointer;
 }
 
 .coffee-volume-pills button:hover {
-  background: #2c6e63;
-  color: #faf7f1;
+  background: #A85D32;
+  border-color: #A85D32;
+  color: #FFFBF5;
 }
 
 .portal-cta-btn.coffee-cta {
-  background: #C86D3B;
-  border: 1.5px solid #2B1911;
-  border-radius: 6px;
-  color: #FAF7F1;
-  box-shadow: 3px 3px 0 #2B1911;
+  background: linear-gradient(135deg, #A85D32 0%, #8E4B26 100%);
+  border: 1px solid rgba(125, 65, 32, 0.45);
+  border-radius: 11px;
+  color: #FFFBF5;
+  box-shadow: 0 8px 20px rgba(168, 93, 50, 0.26);
 }
 
 .portal-cta-btn.coffee-cta:hover {
-  background: #2B1911;
-  color: #FAF7F1;
+  background: linear-gradient(135deg, #8E4B26 0%, #6D371B 100%);
+  color: #FFFBF5;
 }
 
 /* ==========================================================================

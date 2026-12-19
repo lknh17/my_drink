@@ -76,10 +76,10 @@ const TEA_SUB_PILLS: { sub: TeaSubView; label: string; hint: string }[] = [
 ];
 
 const COFFEE_SUB_PILLS: { sub: CoffeeSubView; label: string }[] = [
-  { sub: "beans-origins", label: "① 豆种与产区" },
-  { sub: "beverages", label: "② 饮品全谱" },
-  { sub: "espresso-craft", label: "③ 意式与设备" },
-  { sub: "brands", label: "④ 品牌图鉴" },
+  { sub: "beverages", label: "① 饮品菜单" },
+  { sub: "beans-origins", label: "② 豆种与风土" },
+  { sub: "espresso-craft", label: "③ 冲煮吧台" },
+  { sub: "brands", label: "④ 品牌与文化" },
 ];
 
 const SHICHEN_PERIODS: ShichenPeriodMeta[] = [
@@ -566,48 +566,48 @@ export function DrinkGrandPortal({
           <article className="portal-facade coffee-facade" data-testid="portal-card-coffee">
             <div className="portal-facade-top">
               <span className="portal-building-no">PAVILION III · 咖啡馆</span>
-              <span className="portal-status-pill">四大核心卷</span>
+              <span className="portal-status-pill">暖木吧台 · 四大篇章</span>
             </div>
 
             <div className="portal-facade-motif-row">
               <div>
                 <h2 className="portal-facade-title">咖典 · 精品咖啡馆</h2>
-                <p className="portal-facade-subtitle">豆种产区 · 饮品全谱 · 意式设备 · 品牌</p>
+                <p className="portal-facade-subtitle">饮品菜单 · 豆种风土 · 冲煮吧台 · 品牌文化</p>
               </div>
 
               <svg width="58" height="48" viewBox="0 0 78 66" fill="none" aria-hidden="true">
-                <ellipse cx="22" cy="34" rx="13" ry="16" fill="rgba(178, 58, 44, 0.15)" stroke="#B23A2C" strokeWidth="1.7" />
-                <path d="M18 25 C14 28, 14 40, 18 43 C21 43, 21 25, 18 25 Z" fill="#FAF7F1" stroke="#2B1911" strokeWidth="1.4" />
-                <path d="M26 25 C30 28, 30 40, 26 43 C23 43, 23 25, 26 25 Z" fill="#FAF7F1" stroke="#2B1911" strokeWidth="1.4" />
-                <polygon points="40,14 72,14 60,38 52,38" fill="#FAF7F1" stroke="#2B1911" strokeWidth="1.8" />
-                <line x1="47" y1="14" x2="54" y2="38" stroke="#C86D3B" strokeWidth="1.3" />
-                <line x1="65" y1="14" x2="58" y2="38" stroke="#C86D3B" strokeWidth="1.3" />
-                <path d="M47 40 H65 L68 55 H44 Z" fill="#C86D3B" stroke="#2B1911" strokeWidth="1.6" />
+                <ellipse cx="22" cy="34" rx="13" ry="16" fill="rgba(168, 93, 50, 0.16)" stroke="#A85D32" strokeWidth="1.7" />
+                <path d="M18 25 C14 28, 14 40, 18 43 C21 43, 21 25, 18 25 Z" fill="#FFFBF5" stroke="#4A3224" strokeWidth="1.4" />
+                <path d="M26 25 C30 28, 30 40, 26 43 C23 43, 23 25, 26 25 Z" fill="#FFFBF5" stroke="#4A3224" strokeWidth="1.4" />
+                <polygon points="40,14 72,14 60,38 52,38" fill="#FFFBF5" stroke="#4A3224" strokeWidth="1.7" />
+                <line x1="47" y1="14" x2="54" y2="38" stroke="#A85D32" strokeWidth="1.3" />
+                <line x1="65" y1="14" x2="58" y2="38" stroke="#A85D32" strokeWidth="1.3" />
+                <path d="M47 40 H65 L68 55 H44 Z" fill="#C47D4A" stroke="#4A3224" strokeWidth="1.5" />
               </svg>
             </div>
 
             <p className="portal-facade-summary">
-              从全球与云南核心产区、18款饮品液态分层，到意式 7 步 SOP 锅炉设备与中外品牌招牌全图鉴。
+              推门即入的暖木精品咖啡馆：从 {coffeeBundle.beverages.length} 款饮品分层菜单、全球与云南豆种风土，到居家手冲计时、意式 7 步 SOP 与中外品牌指南。
             </p>
 
             <div className="coffee-spec-box">
               <div className="coffee-spec-line">
-                <span>① 豆种品种 · 全球及云南产区</span>
-                <code>{coffeeBundle.origins.length} 产区 · {coffeeBundle.beans.length} 豆</code>
-              </div>
-              <div className="coffee-spec-line">
-                <span>② 黑咖、奶咖与创意饮品全谱</span>
+                <span>① 饮品菜单 · 点单分层与易混辨析</span>
                 <code>{coffeeBundle.beverages.length} 款</code>
               </div>
               <div className="coffee-spec-line">
-                <span>③ 意式7步SOP · 锅炉与核心设备</span>
-                <code>7 步 · {coffeeBundle.equipment.length} 器</code>
+                <span>② 豆种风土 · 全球及云南产区代表豆</span>
+                <code>{coffeeBundle.origins.length} 产区 · {coffeeBundle.beans.length} 豆</code>
               </div>
               <div className="coffee-spec-line">
-                <span>④ 全球与中国咖啡品牌及特色款</span>
+                <span>③ 冲煮吧台 · 居家手冲与意式 7 步 SOP</span>
+                <code>{coffeeBundle.brewMethods.length} 冲煮 · {coffeeBundle.equipment.length} 器</code>
+              </div>
+              <div className="coffee-spec-line">
+                <span>④ 品牌文化 · 中外门店必点与当家豆</span>
                 <code>{coffeeBundle.brands.length} 品牌</code>
               </div>
-              <div className="coffee-volume-pills" aria-label="咖典四卷直达">
+              <div className="coffee-volume-pills" aria-label="咖典四大篇章直达">
                 {COFFEE_SUB_PILLS.map((pill) => (
                   <button key={pill.sub} type="button" onClick={() => onNavigate({ hall: "coffee", csub: pill.sub })}>
                     {pill.label}

@@ -126,73 +126,73 @@ export interface WineWingMetaSpec {
 
 export const WINE_WING_META: Record<WineWingId, WineWingMetaSpec> = {
   atrium: {
-    name: "暗夜酒窖 · 六境总厅",
-    shortName: "暗窖总厅",
+    name: "博物石廊 · 一院六境总厅",
+    shortName: "六境总厅",
     sealChar: "醺",
-    aestheticLabel: "黑曜石暗窖 · 鎏金琥珀",
-    accentHex: "#E0A64B",
-    bgHex: "#15110F",
-    isDarkTheme: true,
+    aestheticLabel: "暖白石灰石 · 博物铜金 · 六境六风",
+    accentHex: "#9A6B2F",
+    bgHex: "#F6F3EC",
+    isDarkTheme: false,
     countHint: "六境总谱",
   },
   baijiu: {
     name: "国酿 · 中国白酒馆",
     shortName: "中国白酒",
     sealChar: "酿",
-    aestheticLabel: "玄釉黑陶 · 朱砂宫红 · 鎏金曲印",
-    accentHex: "#E14B42",
-    bgHex: "#1C1311",
-    isDarkTheme: true,
+    aestheticLabel: "羊脂白瓷 · 朱砂红印 · 鎏金碑帖",
+    accentHex: "#B3261E",
+    bgHex: "#FAF7F1",
+    isDarkTheme: false,
     countHint: "60 款名酒",
   },
   beer: {
     name: "麦律 · 啤酒与精酿馆",
     shortName: "啤酒精酿",
     sealChar: "麦",
-    aestheticLabel: "暗橡木酒馆 · 铜金麦芽 · 翠绿酒花",
-    accentHex: "#E49A3A",
-    bgHex: "#171D14",
-    isDarkTheme: true,
+    aestheticLabel: "日光麦芽纸 · 酒花森林绿 · 铜釜琥珀",
+    accentHex: "#2D6A3E",
+    bgHex: "#FBF6EA",
+    isDarkTheme: false,
     countHint: "32 款酒头",
   },
   huangjiu: {
     name: "古越 · 黄酒与东方米酒馆",
     shortName: "黄酒米酒",
     sealChar: "越",
-    aestheticLabel: "黑漆老坛 · 绛红泥封 · 冬酿琥珀",
-    accentHex: "#D96846",
-    bgHex: "#1E1612",
-    isDarkTheme: true,
+    aestheticLabel: "江南竹宣 · 泥封陶赭 · 冬酿琥珀",
+    accentHex: "#944329",
+    bgHex: "#F4F0E6",
+    isDarkTheme: false,
     countHint: "8 款典藏",
   },
   grape: {
     name: "风土 · 世界与中国葡萄酒馆",
-    shortName: "葡萄酒",
+    shortName: "葡萄酒 / 红酒",
     sealChar: "葡",
-    aestheticLabel: "深夜勃艮第暗窖 · 宝石红与香槟金",
-    accentHex: "#D44762",
-    bgHex: "#1E1115",
-    isDarkTheme: true,
+    aestheticLabel: "法式香槟亚麻 · 勃艮第宝石红 · 石灰岩",
+    accentHex: "#7B1E32",
+    bgHex: "#FBF7F2",
+    isDarkTheme: false,
     countHint: "32 款名庄",
   },
   spirits: {
     name: "橡木 · 世界蒸馏烈酒馆",
     shortName: "世界烈酒",
     sealChar: "橡",
-    aestheticLabel: "暗夜橡木桶 · 紫铜泥煤流金",
-    accentHex: "#E3A042",
-    bgHex: "#18120F",
-    isDarkTheme: true,
+    aestheticLabel: "苏格兰羊皮纸 · 紫铜壶馏 · 泥煤琥珀",
+    accentHex: "#9C4F24",
+    bgHex: "#F5EFE4",
+    isDarkTheme: false,
     countHint: "32 款烈酒",
   },
   cocktails: {
     name: "微醺 · 鸡尾酒调酒馆",
     shortName: "鸡尾酒",
     sealChar: "调",
-    aestheticLabel: "Art Deco 午夜蓝绿 · 黄铜与绯红苦精",
-    accentHex: "#DBAF65",
-    bgHex: "#101C20",
-    isDarkTheme: true,
+    aestheticLabel: "意式午后露台 · 翡翠青绿 · 苦橙黄铜",
+    accentHex: "#155E58",
+    bgHex: "#F2F7F5",
+    isDarkTheme: false,
     countHint: "8 款配方",
   },
 };
@@ -335,7 +335,7 @@ export interface BaijiuVesselItem {
   photoUrl?: string;
 }
 
-export type BeerSubView = "styles" | "lab" | "taplist" | "craft";
+export type BeerSubView = "guide" | "styles" | "lab" | "taplist" | "craft";
 export type BeerFermentationFamily = "ale" | "lager" | "wild-sour";
 export type BeerStyleCategoryId =
   | "crisp-lager"
@@ -460,7 +460,7 @@ export interface HuangjiuSpecimen {
 
 export type GrapeWineStyleType = "red" | "white" | "sparkling" | "sweet-fortified";
 
-export type GrapeSubView = "varietals" | "terroir" | "monographs" | "sommelier";
+export type GrapeSubView = "guide" | "varietals" | "terroir" | "monographs" | "sommelier";
 
 export type GrapeVarietalId =
   | "cabernet-sauvignon"

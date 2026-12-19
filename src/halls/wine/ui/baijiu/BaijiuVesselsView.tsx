@@ -29,7 +29,7 @@ export function BaijiuVesselsView({
       <div className="baijiu-vessel-filters">{FILTERS.map(([id, label]) => <button key={id} className={filter === id ? "active" : ""} onClick={() => setFilter(id)}>{label}</button>)}</div>
       <section className="baijiu-cabinet">
         {vessels.map((vessel) => <article id={`baijiu-${vessel.id}`} key={vessel.id} className={selectedVesselId === vessel.id ? "active" : undefined}>
-          <div className="baijiu-cabinet-image"><EditorialDrinkPhoto src={assetUrl(vessel.photoUrl ?? "")} alt={vessel.name} aspectRatio="4/3" accentHex="#B5852A" badge={vessel.material} fallbackKind="porcelain-cup" /></div>
+          <div className="baijiu-cabinet-image"><EditorialDrinkPhoto src={assetUrl(vessel.photoUrl ?? "")} alt={vessel.name} aspectRatio="4/3" accentHex="#9C7228" badge={vessel.material} fallbackKind="porcelain-cup" /></div>
           <span>{vessel.era} · {vessel.material}</span><h3>{vessel.name}</h3><small>{vessel.capacityLabel}</small><p>{vessel.description}</p><details><summary>器物解剖</summary><p>{vessel.physicalAndSensoryNote}</p><p>{vessel.craftHighlight}</p></details>
         </article>)}
       </section>

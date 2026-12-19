@@ -25,7 +25,7 @@ export function BaijiuCraftView({ bundle }: { bundle: WineCompendiumBundle }) {
   return (
     <div className="baijiu-view">
       <header className="baijiu-volume-heading"><span>卷四</span><div><h2>固态蒸馏七步匠艺</h2><p>粮、曲、窖、甑、摘、藏、勾，将微生物时间转化为澄澈酒体。</p></div></header>
-      <CraftStepDeck steps={steps} heading="白酒固态酿造七步科学长卷" subheading="每一步并看设备剖面、工坊实拍与杯中风味后果。" accentHex="#A62121" className="baijiu-craft-deck" />
+      <CraftStepDeck steps={steps} heading="白酒固态酿造七步科学长卷" subheading="每一步并看设备剖面、工坊实拍与杯中风味后果。" accentHex="#B3261E" className="baijiu-craft-deck" />
       <section className="baijiu-fermenters"><header><h2>四种发酵容器解剖</h2><p>容器并非包装，而是香型微生物生态的边界条件。</p></header><div>{FERMENTERS.map(([name, aroma, note], i) => <article key={name}><div className={`fermenter-shape f${i}`}><span /></div><small>{aroma}</small><h3>{name}</h3><p>{note}</p></article>)}</div></section>
       <section className="baijiu-cuts-lab">
         <div className="baijiu-distillation-visual"><div className="baijiu-foam-bowl" style={{ "--foam-scale": `${1.35 - cutIndex * .13}`, "--foam-life": `${2.8 - cutIndex * .25}s` } as React.CSSProperties}><div>{Array.from({ length: 18 }, (_, i) => <i key={i} style={{ "--i": i } as React.CSSProperties} />)}</div><span>{cut?.beadName}</span></div><DistillationCurve activeIndex={cutIndex} count={bundle.baijiuDistillationCuts.length} /></div>

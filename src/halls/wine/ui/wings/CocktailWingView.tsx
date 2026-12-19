@@ -35,7 +35,7 @@ export function CocktailWingView({ bundle, selectedSpecimenId, activeSubView, on
         <section className="bartender-steps"><small>BARTENDER'S SEQUENCE</small><h3>调酒师步骤</h3><ol>{active.preparationSteps.map((s, i) => <li key={s}><b>{String(i + 1).padStart(2, "0")}</b><p>{s}</p></li>)}</ol></section>
         <p className="cocktail-tags">{active.flavorTags.join(" ◆ ")}</p><p className="curated-essay">{active.essay}</p><div className="passport-actions"><button className={isTasted(active.id) ? "on" : ""} onClick={() => toggleTasted(fp)}>✓ 喝过</button><button className={isWishlisted(active.id) ? "on" : ""} onClick={() => toggleWishlist(fp)}>☆ 想喝</button></div>
       </article>; })()}
-      </> : <CraftStepDeck steps={CRAFT_STEPS} heading="鸡尾酒液态建筑与冰温流体力学" subheading="同样是降温和加水，搅拌、摇合、大冰与柑橘油为何给出四种完全不同的触感。" accentHex="#cfa15a" />}
+      </> : <CraftStepDeck steps={CRAFT_STEPS} heading="鸡尾酒液态建筑与冰温流体力学" subheading="同样是降温和加水，搅拌、摇合、大冰与柑橘油为何给出四种完全不同的触感。" accentHex="#155E58" />}
     </main>
   </div>;
 }

@@ -67,8 +67,9 @@ const VALID_BEER_STYLES = new Set<string>([
   "chinese-terroir-craft",
 ]);
 const VALID_COFFEE_SUBS = new Set<string>([
-  "beans-origins",
+  "lobby",
   "beverages",
+  "beans-origins",
   "espresso-craft",
   "brands",
 ]);
@@ -156,7 +157,7 @@ function parseHashToRouteState(hashStr: string): RouteState {
       ? (bstyleParam as BeerStyleCategoryId | "all")
       : "all";
   const normalizedCsub = normalizeCoffeeSub(csubParam);
-  let csub: CoffeeSubView = normalizedCsub ?? "beans-origins";
+  let csub: CoffeeSubView = normalizedCsub ?? "lobby";
   if (!normalizedCsub) {
     if (brandParam) csub = "brands";
     else if (gearParam) csub = "espresso-craft";
@@ -202,7 +203,7 @@ export function App() {
           bstyle: "all",
           zone: null,
           specimen: null,
-          csub: "beans-origins",
+          csub: "lobby",
           origin: null,
           drink: null,
           gear: null,
@@ -306,6 +307,7 @@ export function App() {
         else if (target.gear) nextCoffeeSub = "espresso-craft";
         else if (target.drink) nextCoffeeSub = "beverages";
         else if (target.specimen || target.origin) nextCoffeeSub = "beans-origins";
+        else nextCoffeeSub = "lobby";
       }
 
       return {
@@ -324,7 +326,9 @@ export function App() {
                   ? "monographs"
                   : nextWing === "beer"
                     ? "taplist"
-                    : null
+                    : nextWing === "grape"
+                      ? "monographs"
+                      : null
                 : null)
             : prev.wsub,
         aroma:
@@ -427,7 +431,18 @@ export function App() {
           }
           onSubViewChange={(wsub) => {
             const leavesSpecimenView = Boolean(
-              wsub && ["aromas", "terroir", "craft", "vessels", "styles", "lab"].includes(wsub),
+              wsub &&
+                [
+                  "guide",
+                  "aromas",
+                  "terroir",
+                  "craft",
+                  "vessels",
+                  "styles",
+                  "lab",
+                  "varietals",
+                  "sommelier",
+                ].includes(wsub),
             );
             setRoute((prev) => ({
               ...prev,
@@ -451,7 +466,9 @@ export function App() {
                     ? "monographs"
                     : specimen && targetWing === "beer"
                       ? "taplist"
-                      : prev.wsub,
+                      : specimen && targetWing === "grape"
+                        ? "monographs"
+                        : prev.wsub,
               };
             })
           }
@@ -472,12 +489,13 @@ export function App() {
           selectedDrinkId={route.drink}
           selectedGearId={route.gear}
           selectedBrandId={route.brand}
-          onSubViewChange={(csub) =>
+          onSubViewChange={(csub) => {
             setRoute((prev) => ({
               ...prev,
               csub,
-            }))
-          }
+            }));
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
           onSelectOrigin={(origin) =>
             setRoute((prev) => ({ ...prev, origin, csub: origin ? "beans-origins" : prev.csub }))
           }

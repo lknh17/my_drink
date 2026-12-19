@@ -139,7 +139,9 @@ export function WineStandaloneApp() {
               ? "monographs"
               : nextWing === "beer"
                 ? "taplist"
-                : null
+                : nextWing === "grape"
+                  ? "monographs"
+                  : null
             : null),
         aroma:
           target.aroma && VALID_BAIJIU_AROMAS.has(target.aroma)
@@ -171,7 +173,18 @@ export function WineStandaloneApp() {
         }
         onSubViewChange={(wsub) => {
           const leavesSpecimenView = Boolean(
-            wsub && ["aromas", "terroir", "craft", "vessels", "styles", "lab"].includes(wsub),
+            wsub &&
+              [
+                "guide",
+                "aromas",
+                "terroir",
+                "craft",
+                "vessels",
+                "styles",
+                "lab",
+                "varietals",
+                "sommelier",
+              ].includes(wsub),
           );
           setRoute((prev) => ({
             ...prev,
@@ -195,7 +208,9 @@ export function WineStandaloneApp() {
                   ? "monographs"
                   : specimen && targetWing === "beer"
                     ? "taplist"
-                    : prev.wsub,
+                    : specimen && targetWing === "grape"
+                      ? "monographs"
+                      : prev.wsub,
             };
           })
         }

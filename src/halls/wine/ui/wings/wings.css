@@ -1,117 +1,1136 @@
 /* ==========================================================================
-   Curated Wine Wings — 黄酒 / 烈酒 / 鸡尾酒 (Unified Nocturnal Dark Cellar)
+   Curated Wine Wings — 黄酒宣纸 / 鸡尾酒薄荷露台 / 烈酒羊皮纸 (Light Editorial Worlds)
    ========================================================================== */
-.curated-wing { min-height: 100vh; font-family: "Cormorant Garamond", "Noto Serif SC", Georgia, serif; }
-.curated-wing button { font: inherit; cursor: pointer; }
-.curated-mast { display: grid; grid-template-columns: 1fr 3fr 1fr; align-items: center; padding: 26px max(24px, 5vw); text-align: center; }
-.curated-mast > button { justify-self: start; background: rgba(255,255,255,0.03); border: 1px solid currentColor; padding: 8px 13px; }
-.curated-mast small { letter-spacing: .2em; font-family: var(--font-mono); }
-.curated-mast h1 { font-size: clamp(26px, 3.2vw, 42px); margin: 8px; }
-.curated-mast p { line-height: 1.65; font-size: .94rem; }
-.curated-wing main { max-width: 1250px; margin: auto; padding: 20px 28px 64px; }
-.curated-wing h2 { font-size: clamp(24px, 2.8vw, 34px); }
-.passport-actions { display: flex; gap: 10px; margin-top: 20px; }
-.passport-actions button { padding: 10px 18px; background: transparent; border: 1px solid currentColor; }
-.passport-actions .on { background: currentColor; color: #140F0B; }
-.curated-essay { line-height: 1.85; font-size: 15.5px; }
+.curated-wing {
+  min-height: 100vh;
+  font-family: "Cormorant Garamond", "Noto Serif SC", Georgia, serif;
+}
 
-/* 黄酒 · 黑漆老坛 × 绛红泥封 × 琥珀冬酿 */
+.curated-wing button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.curated-mast {
+  display: grid;
+  grid-template-columns: 1fr 3fr 1fr;
+  align-items: center;
+  padding: 28px max(24px, 5vw);
+  text-align: center;
+}
+
+.curated-mast > button {
+  justify-self: start;
+  padding: 8px 14px;
+  border-radius: 3px;
+}
+
+.curated-mast small {
+  display: block;
+  letter-spacing: 0.2em;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.curated-mast h1 {
+  font-size: clamp(26px, 3.2vw, 42px);
+  margin: 8px 0;
+}
+
+.curated-mast p {
+  line-height: 1.65;
+  font-size: 0.95rem;
+}
+
+.curated-wing main {
+  max-width: 1250px;
+  margin: auto;
+  padding: 22px 28px 68px;
+}
+
+.curated-wing h2 {
+  font-size: clamp(24px, 2.8vw, 34px);
+}
+
+.passport-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.passport-actions button {
+  padding: 10px 18px;
+  background: #FFFFFF;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  font-weight: 600;
+}
+
+.curated-essay {
+  line-height: 1.88;
+  font-size: 15.5px;
+  margin-top: 16px;
+}
+
+.curated-subtabs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 0 24px;
+  padding: 4px 0;
+}
+
+.curated-subtabs button {
+  padding: 9px 22px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   WING 2 · 古越 · 黄酒与东方米酒馆
+   江南青瓦宣纸 · 冬酿琥珀 · 泥封陶赭
+   ========================================================================== */
 .huangjiu-wing {
-  color: #F4EAE0;
+  --hj-terra: #944329;
+  --hj-amber: #B6772A;
+  --hj-slate: #242B28;
+  --hj-ink-2: #44504B;
+  --hj-muted: #6C7570;
+
+  --bg-paper: #F4F0E6;
+  --bg-primary: #F4F0E6;
+  --bg-card: #FCF9F2;
+  --bg-surface: #EFE8D9;
+  --bg-surface-hover: #E5DCC9;
+  --bg-elevated: rgba(252, 249, 242, 0.96);
+  --ink-primary: #242B28;
+  --ink-secondary: #44504B;
+  --ink-muted: #6C7570;
+  --accent-primary: #944329;
+  --accent-secondary: #B6772A;
+  --border-subtle: rgba(148, 67, 41, 0.22);
+  --border-strong: rgba(148, 67, 41, 0.42);
+
+  color: var(--hj-slate);
   background:
-    radial-gradient(circle at 80% 10%, rgba(217, 104, 70, 0.16), transparent 34%),
-    #140F0C;
+    radial-gradient(circle at 82% 8%, rgba(182, 119, 42, 0.13), transparent 36%),
+    radial-gradient(circle at 10% 24%, rgba(148, 67, 41, 0.06), transparent 40%),
+    #F4F0E6;
 }
-.huangjiu-wing .curated-mast { border-bottom: 4px double rgba(224, 166, 75, 0.52); background: linear-gradient(135deg, #211610, #120D0A); }
-.huangjiu-wing .curated-mast h1, .hj-sugar-scale h2, .hj-calendar h2 { color: #E8B15D; }
-.huangjiu-wing .curated-mast p { color: #CCB9A5; }
-.hj-sugar-scale > div { display: grid; grid-template-columns: repeat(5, 1fr); border: 1px solid rgba(224, 166, 75, 0.4); }
-.hj-sugar-scale button { padding: 14px 12px; background: #1D1510; color: #EFE4D4; border: 0; border-right: 1px solid rgba(224, 166, 75, 0.25); text-align: left; }
-.hj-sugar-scale button:last-child { border: 0; }
-.hj-sugar-scale b, .hj-sugar-scale strong, .hj-sugar-scale span { display: block; margin: 5px 0; }
-.hj-sugar-scale b { color: #E0A64B; }
-.hj-sugar-scale .on { background: #8F3D2E; color: #FAF2E6; }
-.hj-sugar-scale .on b, .hj-sugar-scale .on span { color: #FCE8CD; }
 
-.hj-calendar { margin: 32px 0; }
-.hj-calendar > div { display: grid; grid-template-columns: repeat(4, 1fr); position: relative; }
-.hj-calendar > div::before { content: ""; position: absolute; top: 24px; left: 10%; right: 10%; border-top: 2px solid rgba(224, 166, 75, 0.45); }
-.hj-calendar article { padding: 6px 14px; z-index: 1; }
-.hj-calendar article > b { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: #A24532; border: 1px solid #E0A64B; color: #FAF2E6; font-size: .86rem; }
-.hj-calendar span { display: block; font-size: 17px; font-weight: bold; margin: 9px 0 5px; color: #F5E5CF; }
-.hj-calendar p { color: #C2B09D; }
+.huangjiu-wing .curated-mast {
+  border-bottom: 4px double #B6772A;
+  background: linear-gradient(135deg, #FBF8F0 0%, #EFE8D9 100%);
+  box-shadow: 0 6px 20px rgba(44, 54, 51, 0.05);
+}
 
-.curated-reader { display: grid; grid-template-columns: 300px 1fr; gap: 22px; }
-.curated-reader > nav button { display: flex; width: 100%; gap: 11px; border: 0; border-bottom: 1px solid rgba(224, 166, 75, 0.2); background: #1A130F; color: #EDE1D1; padding: 11px; text-align: left; align-items: center; }
-.curated-reader > nav i { width: 13px; }
-.curated-reader > nav span small { display: block; color: #AE9A87; font-size: .78rem; margin-top: 2px; }
-.curated-reader > nav .on { background: #8F3D2E; color: #FAF2E6; }
-.curated-reader > nav .on small { color: rgba(255, 248, 236, .85); }
+.huangjiu-wing .curated-mast > button {
+  background: #FCF9F2;
+  color: #2C3633;
+  border: 1px solid rgba(148, 67, 41, 0.36);
+}
 
-.hj-dossier { background: #1E1611; border: 1px solid rgba(224, 166, 75, 0.32); padding: 28px 32px; box-shadow: 0 18px 46px rgba(0, 0, 0, 0.6); position: relative; }
-.hj-dossier header > span { color: #E8B15D; border: 1px solid rgba(224, 166, 75, 0.5); padding: 4px 8px; font-size: .8rem; }
-.hj-dossier header h2 { margin: 10px 0; color: #FAF2E6; }
-.liquor-orb { float: right; display: grid; place-items: center; width: 96px; height: 96px; border-radius: 50%; background: radial-gradient(circle at 35% 25%, #fff9, var(--liquor) 35%, #5c260f); color: #fff; font-size: 30px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6); }
-.hj-dossier dl div { margin: 13px 0; border-left: 3px solid #D96846; padding-left: 13px; }
-.hj-dossier dt { font-weight: bold; color: #E8B15D; }
-.hj-dossier dd { margin: 4px 0; color: #E5D7C6; }
-.hj-dossier aside { background: #140F0B; padding: 16px 18px; border: 1px solid rgba(224, 166, 75, 0.36); color: #E9DAC7; }
+.huangjiu-wing .curated-mast > button:hover {
+  background: #944329;
+  border-color: #944329;
+  color: #FFFDF8;
+}
 
-/* 烈酒与鸡尾酒（深暗窖主题增强） */
-.spirits-wing { background: radial-gradient(circle at 50% 0, #382315, #100C0A 38%); color: #EADBC4; }
-.spirits-wing .curated-mast { border-bottom: 1px solid #d4943a66; }
-.spirits-wing .curated-mast h1, .spirits-wing h2 { color: #E3A042; }
-.whisky-constellation { margin-bottom: 35px; }
-.constellation-plot { height: 390px; position: relative; border-left: 1px solid #d4943a; border-bottom: 1px solid #d4943a; background-image: linear-gradient(#fff1 1px, transparent 1px), linear-gradient(90deg, #fff1 1px, transparent 1px); background-size: 20% 20%; margin: 40px; }
-.constellation-plot button { position: absolute; transform: translate(-50%, 50%); color: #fff; background: none; border: 0; white-space: nowrap; }
-.constellation-plot i { display: block; width: 12px; height: 12px; border-radius: 50%; background: var(--star); box-shadow: 0 0 18px var(--star); margin: auto; }
-.constellation-plot button.on i { width: 20px; height: 20px; outline: 2px solid #fff; outline-offset: 4px; }
-.axis-y, .axis-x { position: absolute; color: #b8915c; }
-.axis-y { left: -35px; top: 5px; writing-mode: vertical-rl; }
-.axis-x { right: 0; bottom: -28px; }
+.huangjiu-wing .curated-mast small {
+  color: #944329;
+  font-weight: 700;
+}
 
+.huangjiu-wing .curated-mast h1,
+.huangjiu-wing .hj-sugar-scale h2,
+.huangjiu-wing .hj-calendar h2 {
+  color: #242B28;
+}
+
+.huangjiu-wing .curated-mast p {
+  color: #4D5753;
+}
+
+.huangjiu-wing .curated-subtabs button {
+  border: 1px solid rgba(148, 67, 41, 0.32);
+  background: #FCF9F2;
+  color: #2C3633;
+}
+
+.huangjiu-wing .curated-subtabs button:not(.on):hover {
+  border-color: #944329;
+  color: #944329;
+}
+
+.huangjiu-wing .curated-subtabs button.on {
+  background: #944329;
+  border-color: #944329;
+  color: #FFFDF8;
+}
+
+.hj-sugar-scale header small,
+.hj-calendar header small {
+  display: block;
+  color: #944329;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  margin-bottom: 4px;
+}
+
+.hj-sugar-scale > div {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin-top: 12px;
+  border: 1px solid rgba(148, 67, 41, 0.3);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(44, 54, 51, 0.06);
+}
+
+.hj-sugar-scale button {
+  padding: 15px 13px;
+  background: #FAF6EC;
+  color: #242B28;
+  border: 0;
+  border-right: 1px solid rgba(182, 119, 42, 0.28);
+  text-align: left;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.hj-sugar-scale button:not(.on):hover {
+  background: #F3EAD7;
+}
+
+.hj-sugar-scale button:last-child {
+  border-right: 0;
+}
+
+.hj-sugar-scale b,
+.hj-sugar-scale strong,
+.hj-sugar-scale span {
+  display: block;
+  margin: 5px 0;
+}
+
+.hj-sugar-scale b {
+  color: #B6772A;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.hj-sugar-scale strong {
+  color: #242B28;
+}
+
+.hj-sugar-scale span {
+  color: #59635E;
+  font-size: 0.86rem;
+}
+
+.hj-sugar-scale button.on {
+  background: #944329;
+  color: #FFFDF8;
+}
+
+.hj-sugar-scale .on b {
+  color: #F7DFAF;
+}
+
+.hj-sugar-scale .on strong {
+  color: #FFFDF8;
+}
+
+.hj-sugar-scale .on span {
+  color: rgba(255, 253, 248, 0.9);
+}
+
+.hj-calendar {
+  margin: 34px 0;
+}
+
+.hj-calendar > div {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 14px;
+  position: relative;
+}
+
+.hj-calendar > div::before {
+  content: "";
+  position: absolute;
+  top: 29px;
+  left: 8%;
+  right: 8%;
+  border-top: 2px solid #B6772A;
+}
+
+.hj-calendar article {
+  padding: 6px 14px;
+  z-index: 1;
+}
+
+.hj-calendar article > b {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #944329;
+  border: 2px solid #FCF9F2;
+  box-shadow: 0 0 0 1.5px #B6772A, 0 5px 14px rgba(148, 67, 41, 0.22);
+  color: #FFFDF8;
+  font-size: 0.86rem;
+}
+
+.hj-calendar span {
+  display: block;
+  font-size: 17.5px;
+  font-weight: 700;
+  margin: 10px 0 5px;
+  color: #242B28;
+}
+
+.hj-calendar p {
+  color: #4D5753;
+  font-size: 0.92rem;
+}
+
+.curated-reader {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.huangjiu-wing .curated-reader > nav {
+  border: 1px solid rgba(148, 67, 41, 0.26);
+  border-radius: 4px;
+  overflow: hidden;
+  background: #FAF6EC;
+  box-shadow: 0 6px 18px rgba(44, 54, 51, 0.05);
+}
+
+.curated-reader > nav button {
+  display: flex;
+  width: 100%;
+  gap: 11px;
+  border: 0;
+  border-bottom: 1px solid rgba(182, 119, 42, 0.22);
+  background: #FAF6EC;
+  color: #242B28;
+  padding: 11px;
+  text-align: left;
+  align-items: center;
+}
+
+.curated-reader > nav button:last-child {
+  border-bottom: 0;
+}
+
+.curated-reader > nav button:not(.on):hover {
+  background: #F1E8D6;
+}
+
+.curated-reader > nav i {
+  width: 13px;
+}
+
+.curated-reader > nav span small {
+  display: block;
+  color: #6C7570;
+  font-size: 0.78rem;
+  margin-top: 2px;
+}
+
+.curated-reader > nav button.on {
+  background: #944329;
+  color: #FFFDF8;
+}
+
+.curated-reader > nav .on small {
+  color: rgba(255, 253, 248, 0.88);
+}
+
+.hj-dossier {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FCF9F2 100%);
+  border: 1px solid rgba(148, 67, 41, 0.26);
+  border-radius: 4px;
+  padding: 30px 34px;
+  box-shadow: 0 14px 36px rgba(44, 54, 51, 0.08);
+  position: relative;
+}
+
+.hj-dossier header > span {
+  display: inline-block;
+  color: #944329;
+  background: rgba(148, 67, 41, 0.08);
+  border: 1px solid rgba(148, 67, 41, 0.36);
+  border-radius: 2px;
+  padding: 4px 9px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.hj-dossier header h2 {
+  margin: 10px 0 6px;
+  color: #242B28;
+}
+
+.hj-dossier header p {
+  color: #5C6661;
+}
+
+.hj-dossier h3 {
+  margin: 14px 0 10px;
+  color: #2C3633;
+  font-size: 1.18rem;
+}
+
+.liquor-orb {
+  float: right;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  margin: 0 0 12px 16px;
+  border-radius: 50%;
+  border: 3px solid #FCF9F2;
+  background: radial-gradient(circle at 35% 25%, rgba(255, 255, 255, 0.72), var(--liquor) 36%, #5c260f 96%);
+  color: #FFFDF8;
+  font-size: 30px;
+  text-shadow: 0 2px 7px rgba(36, 18, 10, 0.6);
+  box-shadow: 0 0 0 1.5px rgba(148, 67, 41, 0.36), 0 10px 24px rgba(72, 42, 22, 0.18);
+}
+
+.hj-dossier dl div {
+  margin: 13px 0;
+  border-left: 3px solid #944329;
+  padding-left: 14px;
+}
+
+.hj-dossier dt {
+  font-weight: 700;
+  color: #944329;
+}
+
+.hj-dossier dd {
+  margin: 4px 0 0;
+  color: #36403C;
+}
+
+.hj-dossier aside {
+  margin-top: 18px;
+  background: #F4ECE0;
+  padding: 16px 19px;
+  border: 1px solid rgba(182, 119, 42, 0.38);
+  border-radius: 3px;
+  color: #2C3633;
+}
+
+.hj-dossier aside b {
+  display: block;
+  color: #944329;
+  margin-bottom: 4px;
+}
+
+.hj-dossier aside strong {
+  display: block;
+  margin-top: 8px;
+  color: #7D4E16;
+}
+
+.huangjiu-wing .curated-essay {
+  color: #2D3633;
+}
+
+.huangjiu-wing .passport-actions button {
+  color: #944329;
+  border-color: rgba(148, 67, 41, 0.55);
+  background: #FFFFFF;
+}
+
+.huangjiu-wing .passport-actions button:not(.on):hover {
+  background: #F8EFE7;
+}
+
+.huangjiu-wing .passport-actions button.on {
+  background: #944329;
+  border-color: #944329;
+  color: #FFFDF8;
+}
+
+/* Shared widget overrides for Huangjiu Xuan-paper wing */
+.huangjiu-wing .zw-editorial-photo.zw-editorial-photo .zw-editorial-photo-mat {
+  padding: 6px;
+  border: 1px solid rgba(148, 67, 41, 0.28);
+  background: #FAF6EC;
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.85), 0 6px 16px rgba(44, 54, 51, 0.08);
+}
+
+.huangjiu-wing .zw-editorial-photo.zw-editorial-photo .zw-editorial-photo-mat::after {
+  inset: 5px;
+  border-color: rgba(182, 119, 42, 0.2);
+  box-shadow: inset 0 0 10px rgba(44, 54, 51, 0.06);
+}
+
+.huangjiu-wing .zw-editorial-photo.zw-editorial-photo .zw-editorial-photo-badge {
+  background: rgba(44, 54, 51, 0.88);
+  color: #FFFDF8;
+  border: 1px solid rgba(182, 119, 42, 0.55);
+}
+
+.huangjiu-wing .zw-editorial-photo.zw-editorial-photo.warm img {
+  filter: sepia(0.05) saturate(0.98) contrast(1.02) brightness(1);
+}
+
+.huangjiu-wing .zw-craft-deck.zw-craft-deck {
+  background: #FCF9F2;
+  border: 1px solid rgba(148, 67, 41, 0.28);
+  color: #242B28;
+  box-shadow: 0 8px 24px rgba(44, 54, 51, 0.06);
+}
+
+.huangjiu-wing .zw-craft-deck.zw-craft-deck .zw-craft-timeline button {
+  background: #FFFFFF;
+  border-color: rgba(182, 119, 42, 0.34);
+  color: #242B28;
+}
+
+.huangjiu-wing .zw-craft-deck.zw-craft-deck .zw-craft-timeline button.active {
+  background: #F8EFE7;
+  border-color: #944329;
+  box-shadow: 0 0 0 2px rgba(148, 67, 41, 0.16);
+}
+
+.huangjiu-wing .zw-craft-deck.zw-craft-deck .zw-craft-explain-grid article {
+  background: #FFFFFF;
+  border: 1px solid rgba(182, 119, 42, 0.24);
+  border-top: 3px solid #944329;
+}
+
+.huangjiu-wing .zw-craft-deck.zw-craft-deck .zw-craft-metrics {
+  background: #EFE8D9;
+  border: 1px solid rgba(182, 119, 42, 0.28);
+  color: #242B28;
+}
+
+.huangjiu-wing .zw-craft-deck.zw-craft-deck .zw-craft-metrics span {
+  background: #FFFFFF;
+  color: #242B28;
+  border-color: rgba(148, 67, 41, 0.34);
+}
+
+/* ==========================================================================
+   Legacy .spirits-wing fallback (Light Highland vellum compatible)
+   ========================================================================== */
+.spirits-wing {
+  background: radial-gradient(circle at 50% 0, rgba(185, 117, 31, 0.1), transparent 40%), #F5EFE4;
+  color: #261D17;
+}
+
+.spirits-wing .curated-mast {
+  border-bottom: 1px solid rgba(156, 79, 36, 0.35);
+}
+
+.spirits-wing .curated-mast h1,
+.spirits-wing h2 {
+  color: #261D17;
+}
+
+.whisky-constellation {
+  margin-bottom: 35px;
+}
+
+.constellation-plot {
+  height: 390px;
+  position: relative;
+  border-left: 1.5px solid #9C4F24;
+  border-bottom: 1.5px solid #9C4F24;
+  background-color: #FCF9F2;
+  background-image:
+    linear-gradient(rgba(156, 79, 36, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(156, 79, 36, 0.1) 1px, transparent 1px);
+  background-size: 20% 20%;
+  margin: 40px;
+}
+
+.constellation-plot button {
+  position: absolute;
+  transform: translate(-50%, 50%);
+  color: #261D17;
+  background: none;
+  border: 0;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.constellation-plot i {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid #FCF9F2;
+  background: var(--star);
+  box-shadow: 0 0 0 1.5px rgba(156, 79, 36, 0.5), 0 3px 8px rgba(72, 48, 28, 0.22);
+  margin: auto;
+}
+
+.constellation-plot button.on i {
+  width: 18px;
+  height: 18px;
+  outline: 2px solid #9C4F24;
+  outline-offset: 3px;
+}
+
+.curated-wing .axis-y,
+.curated-wing .axis-x {
+  position: absolute;
+  color: #9C4F24;
+  font-weight: 600;
+}
+
+.curated-wing .axis-y { left: -35px; top: 5px; writing-mode: vertical-rl; }
+.curated-wing .axis-x { right: 0; bottom: -28px; }
+
+.spirits-wing .curated-subtabs button {
+  background: #FCF9F3;
+  color: #4A3A2F;
+  border: 1px solid #D4C1A5;
+}
+
+.spirits-wing .curated-subtabs .on {
+  background: #9C4F24;
+  border-color: #9C4F24;
+  color: #FFFDF8;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   WING 3 · 微醺 · 鸡尾酒调酒馆
+   意式午后露台 · Art Deco 薄荷白 · 翡翠青绿与苦橙黄铜
+   ========================================================================== */
 .cocktail-wing {
-  background: #0B1417;
-  color: #EAE7DE;
-  background-image: linear-gradient(30deg, rgba(219, 175, 101, 0.05) 12%, transparent 12.5%, transparent 87%, rgba(219, 175, 101, 0.05) 87.5%);
+  --ck-emerald: #155E58;
+  --ck-emerald-soft: rgba(21, 94, 88, 0.08);
+  --ck-brass: #B0822D;
+  --ck-coral: #C73E3A;
+  --ck-ink: #132624;
+  --ck-ink-2: #35504D;
+  --ck-muted: #5F7774;
+
+  --bg-paper: #F2F7F5;
+  --bg-primary: #F2F7F5;
+  --bg-card: #FFFFFF;
+  --bg-surface: #E7F1EE;
+  --bg-surface-hover: #DCE9E5;
+  --bg-elevated: rgba(255, 255, 255, 0.96);
+  --ink-primary: #132624;
+  --ink-secondary: #35504D;
+  --ink-muted: #5F7774;
+  --accent-primary: #155E58;
+  --accent-secondary: #B0822D;
+  --accent-seal: #C73E3A;
+  --border-subtle: rgba(21, 94, 88, 0.2);
+  --border-strong: rgba(176, 130, 45, 0.55);
+
+  color: var(--ck-ink);
+  background-color: #F2F7F5;
+  background-image:
+    radial-gradient(ellipse 72% 30% at 50% 0%, rgba(199, 62, 58, 0.055), transparent 62%),
+    repeating-linear-gradient(60deg, rgba(21, 94, 88, 0.045) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(-60deg, rgba(21, 94, 88, 0.045) 0 1px, transparent 1px 28px);
 }
-.cocktail-wing .curated-mast { border: 6px double rgba(219, 175, 101, 0.65); margin: 18px; background: rgba(15, 25, 29, 0.72); }
-.cocktail-wing .curated-mast h1, .cocktail-wing h2 { color: #DBAF65; }
-.cocktail-methods { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
-.cocktail-methods button { min-width: 130px; padding: 10px; background: #132025; color: #E2CCA2; border: 1px solid rgba(219, 175, 101, 0.55); }
-.cocktail-methods b { display: block; font-size: 10px; letter-spacing: .15em; }
-.cocktail-methods .on { background: #DBAF65; color: #0B1417; font-weight: 700; }
-.cocktail-menu { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 28px 0; }
-.cocktail-menu button { background: #132025; color: #FAF6EE; border: 1px solid rgba(219, 175, 101, 0.28); padding: 12px; text-align: left; }
-.cocktail-menu span, .cocktail-menu strong, .cocktail-menu em, .cocktail-menu small { display: block; margin: 6px; }
-.cocktail-menu strong { font-size: 20px; color: #DBAF65; }
-.cocktail-menu .on { outline: 3px double #DBAF65; }
-.cocktail-dossier { background: #132025; padding: clamp(24px, 5vw, 54px); border: 1px solid rgba(219, 175, 101, 0.55); }
-.cocktail-dossier > header { text-align: center; }
-.cocktail-dossier > header h2 { font-size: clamp(32px, 4vw, 48px); margin-bottom: 3px; }
-.liquid-architecture { display: grid; grid-template-columns: 1fr 1fr; gap: 38px; align-items: center; margin: 32px 0; }
-.recipe-glass { min-height: 340px; display: flex; flex-direction: column-reverse; justify-content: end; clip-path: polygon(10% 0, 90% 0, 75% 100%, 25% 100%); filter: drop-shadow(0 0 1px #fff); }
-.recipe-glass div { display: flex; align-items: center; justify-content: center; gap: 10px; color: #fff; text-shadow: 0 1px 3px #000; font-size: 12px; }
-.bar-specs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.bar-specs span { padding: 13px; border: 1px solid rgba(219, 175, 101, 0.3); background: rgba(0, 0, 0, 0.2); }
-.bar-specs b { display: block; color: #DBAF65; }
-.balance-meter { margin: 25px 0; }
-.balance-meter > div { display: grid; grid-template-columns: 180px 1fr 35px; gap: 12px; align-items: center; margin: 11px; }
-.balance-meter i { height: 9px; background: #263940; display: block; }
-.balance-meter i b { display: block; height: 100%; background: linear-gradient(90deg, #439B83, #DBAF65); }
-.bartender-steps { border: 1px solid rgba(219, 175, 101, 0.5); padding: 22px; background: rgba(0, 0, 0, 0.16); }
-.bartender-steps ol { list-style: none; padding: 0; }
-.bartender-steps li { display: flex; gap: 18px; border-top: 1px solid rgba(255, 255, 255, 0.12); padding: 10px 0; }
-.bartender-steps li > b { font-size: 26px; color: #DBAF65; }
-.cocktail-tags { text-align: center; color: #DBAF65; letter-spacing: .08em; }
 
-.curated-subtabs { display: flex; justify-content: center; gap: 8px; margin: 0 0 22px; padding: 4px 0; }
-.curated-subtabs button { padding: 9px 20px; border: 1px solid rgba(224, 166, 75, 0.45); background: #1B1411; color: #EFE4D4; }
-.curated-subtabs .on { background: #C95B42; border-color: #C95B42; color: #fff; }
-.spirits-wing .curated-subtabs button, .cocktail-wing .curated-subtabs button { background: #161F22; color: #E9D8BB; }
-.spirits-wing .curated-subtabs .on { background: #E3A042; color: #140E0A; font-weight: 700; }
-.cocktail-wing .curated-subtabs .on { background: #DBAF65; color: #0B1417; font-weight: 700; }
+.cocktail-wing .curated-mast {
+  border: 6px double rgba(176, 130, 45, 0.65);
+  margin: 18px clamp(14px, 3vw, 28px);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 30px rgba(19, 38, 36, 0.06);
+}
 
+.cocktail-wing .curated-mast > button {
+  background: #F7FBFA;
+  color: #155E58;
+  border: 1px solid rgba(21, 94, 88, 0.42);
+}
+
+.cocktail-wing .curated-mast > button:hover {
+  background: #155E58;
+  border-color: #155E58;
+  color: #FFFFFF;
+}
+
+.cocktail-wing .curated-mast small {
+  color: #B0822D;
+  font-weight: 700;
+}
+
+.cocktail-wing .curated-mast h1,
+.cocktail-wing h2 {
+  color: #155E58;
+}
+
+.cocktail-wing .curated-mast p {
+  color: #3A5552;
+}
+
+.cocktail-wing .curated-subtabs button {
+  border-radius: 2px;
+  border: 1px solid rgba(176, 130, 45, 0.58);
+  background: #FFFFFF;
+  color: #155E58;
+}
+
+.cocktail-wing .curated-subtabs button:not(.on):hover {
+  background: #EAF4F1;
+  border-color: #155E58;
+}
+
+.cocktail-wing .curated-subtabs button.on {
+  background: #155E58;
+  border-color: #155E58;
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.cocktail-methods {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cocktail-methods button {
+  min-width: 132px;
+  padding: 10px 14px;
+  background: #FFFFFF;
+  color: #132624;
+  border: 1px solid rgba(176, 130, 45, 0.52);
+  border-radius: 2px;
+  box-shadow: 0 3px 10px rgba(19, 38, 36, 0.04);
+}
+
+.cocktail-methods button:not(.on):hover {
+  border-color: #155E58;
+  background: #F4FAF8;
+}
+
+.cocktail-methods b {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: #B0822D;
+  margin-bottom: 2px;
+}
+
+.cocktail-methods button.on {
+  background: #155E58;
+  border-color: #155E58;
+  color: #FFFFFF;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(21, 94, 88, 0.22);
+}
+
+.cocktail-methods .on b {
+  color: #F6DC9D;
+}
+
+.cocktail-menu {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 28px 0;
+}
+
+.cocktail-menu button {
+  background: #FFFFFF;
+  color: #132624;
+  border: 1px solid rgba(21, 94, 88, 0.22);
+  border-radius: 3px;
+  padding: 12px;
+  text-align: left;
+  box-shadow: 0 6px 18px rgba(19, 38, 36, 0.06);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.cocktail-menu button:hover {
+  transform: translateY(-3px);
+  border-color: #B0822D;
+  box-shadow: 0 12px 26px rgba(19, 38, 36, 0.1);
+}
+
+.cocktail-menu span,
+.cocktail-menu strong,
+.cocktail-menu em,
+.cocktail-menu small {
+  display: block;
+  margin: 6px;
+}
+
+.cocktail-menu span {
+  display: inline-block;
+  padding: 2px 8px;
+  background: rgba(199, 62, 58, 0.09);
+  border: 1px solid rgba(199, 62, 58, 0.28);
+  border-radius: 2px;
+  color: #C73E3A;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.cocktail-menu strong {
+  font-size: 19px;
+  color: #155E58;
+}
+
+.cocktail-menu em {
+  color: #415B58;
+  font-size: 0.88rem;
+}
+
+.cocktail-menu small {
+  color: #67807D;
+  font-size: 0.78rem;
+}
+
+.cocktail-menu .on {
+  border-color: #B0822D;
+  outline: 3px double #B0822D;
+  background: #FAFDFC;
+}
+
+.cocktail-dossier {
+  background: #FFFFFF;
+  padding: clamp(24px, 5vw, 54px);
+  border: 4px double rgba(176, 130, 45, 0.68);
+  border-radius: 3px;
+  box-shadow: 0 16px 40px rgba(19, 38, 36, 0.08);
+}
+
+.cocktail-dossier > header {
+  text-align: center;
+}
+
+.cocktail-dossier > header small {
+  display: inline-block;
+  padding: 3px 10px;
+  background: rgba(199, 62, 58, 0.08);
+  border: 1px solid rgba(199, 62, 58, 0.28);
+  color: #C73E3A;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.cocktail-dossier > header h2 {
+  font-size: clamp(32px, 4vw, 48px);
+  margin: 10px 0 4px;
+  color: #155E58;
+}
+
+.cocktail-dossier > header em {
+  display: block;
+  color: #B0822D;
+  font-size: 1.05rem;
+  margin-bottom: 8px;
+}
+
+.cocktail-dossier > header p {
+  color: #38524F;
+}
+
+.liquid-architecture {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 38px;
+  align-items: center;
+  margin: 34px 0;
+  padding: 24px;
+  background: #F6FBF9;
+  border: 1px solid rgba(21, 94, 88, 0.16);
+  border-radius: 4px;
+}
+
+.liquid-architecture > section > small {
+  display: block;
+  color: #C73E3A;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  margin-bottom: 4px;
+}
+
+.liquid-architecture > section > h3 {
+  color: #155E58;
+  font-size: 1.45rem;
+  margin-bottom: 8px;
+}
+
+.liquid-architecture > section > p {
+  color: #38524F;
+  margin-bottom: 14px;
+}
+
+/* Crisp Glassware Silhouette on Sunlit Mint-Cream Stage */
+.recipe-glass {
+  min-height: 340px;
+  padding-top: 30px;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: end;
+  background: linear-gradient(180deg, rgba(212, 229, 224, 0.55) 0%, rgba(255, 255, 255, 0.9) 100%);
+  clip-path: polygon(10% 0, 90% 0, 75% 100%, 25% 100%);
+  filter:
+    drop-shadow(0 0 1.5px rgba(21, 94, 88, 0.75))
+    drop-shadow(0 12px 22px rgba(19, 38, 36, 0.14));
+}
+
+.recipe-glass div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  border-top: 1px solid rgba(19, 38, 36, 0.14);
+  font-size: 12px;
+}
+
+.recipe-glass div > b,
+.recipe-glass div > span,
+.recipe-glass div > small {
+  background: rgba(255, 255, 255, 0.92);
+  color: #132624;
+  text-shadow: none;
+  padding: 2px 6px;
+  line-height: 1.35;
+  font-size: 11.5px;
+  box-shadow: 0 2px 6px rgba(19, 38, 36, 0.14);
+}
+
+.recipe-glass div > b {
+  border-radius: 999px 0 0 999px;
+  padding-left: 9px;
+  color: #155E58;
+  font-family: var(--font-mono);
+}
+
+.recipe-glass div > span {
+  font-weight: 700;
+}
+
+.recipe-glass div > small {
+  border-radius: 0 999px 999px 0;
+  padding-right: 9px;
+  color: #C73E3A;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+}
+
+.bar-specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.bar-specs span {
+  padding: 13px;
+  border: 1px solid rgba(176, 130, 45, 0.4);
+  border-radius: 2px;
+  background: #FFFFFF;
+  color: #132624;
+}
+
+.bar-specs b {
+  display: block;
+  color: #B0822D;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  margin-bottom: 3px;
+}
+
+.balance-meter {
+  margin: 26px 0;
+}
+
+.balance-meter > div {
+  display: grid;
+  grid-template-columns: 180px 1fr 38px;
+  gap: 12px;
+  align-items: center;
+  margin: 12px 6px;
+}
+
+.balance-meter span {
+  color: #132624;
+  font-weight: 600;
+}
+
+.balance-meter em {
+  color: #155E58;
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  text-align: right;
+}
+
+.balance-meter i {
+  height: 10px;
+  background: #DCE9E5;
+  border-radius: 999px;
+  overflow: hidden;
+  display: block;
+}
+
+.balance-meter i b {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #155E58 0%, #B0822D 64%, #C73E3A 100%);
+}
+
+.bartender-steps {
+  border: 1px solid rgba(176, 130, 45, 0.52);
+  border-radius: 3px;
+  padding: 24px;
+  background: #F7FBFA;
+}
+
+.bartender-steps small {
+  display: block;
+  color: #C73E3A;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  margin-bottom: 4px;
+}
+
+.bartender-steps h3 {
+  color: #155E58;
+  font-size: 1.4rem;
+  margin-bottom: 8px;
+}
+
+.bartender-steps ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.bartender-steps li {
+  display: flex;
+  gap: 18px;
+  align-items: baseline;
+  border-top: 1px solid rgba(21, 94, 88, 0.15);
+  padding: 11px 0;
+  color: #1F3532;
+}
+
+.bartender-steps li > b {
+  font-size: 24px;
+  color: #B0822D;
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.cocktail-tags {
+  text-align: center;
+  margin-top: 22px;
+  color: #155E58;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.cocktail-wing .curated-essay {
+  color: #263E3B;
+}
+
+.cocktail-wing .passport-actions button {
+  color: #155E58;
+  border-color: #155E58;
+  background: #FFFFFF;
+}
+
+.cocktail-wing .passport-actions button:not(.on):hover {
+  background: #EAF4F1;
+}
+
+.cocktail-wing .passport-actions button.on {
+  background: #155E58;
+  border-color: #155E58;
+  color: #FFFFFF;
+}
+
+/* Shared widget overrides for Cocktail Mint-Alabaster Art Deco wing */
+.cocktail-wing .zw-editorial-photo.zw-editorial-photo .zw-editorial-photo-mat {
+  padding: 6px;
+  border: 1px solid rgba(176, 130, 45, 0.45);
+  background: #F7FBFA;
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.88), 0 6px 18px rgba(19, 38, 36, 0.08);
+}
+
+.cocktail-wing .zw-editorial-photo.zw-editorial-photo .zw-editorial-photo-mat::after {
+  inset: 5px;
+  border-color: rgba(21, 94, 88, 0.18);
+  box-shadow: inset 0 0 10px rgba(19, 38, 36, 0.06);
+}
+
+.cocktail-wing .zw-editorial-photo.zw-editorial-photo .zw-editorial-photo-badge {
+  background: rgba(21, 94, 88, 0.9);
+  color: #FFFFFF;
+  border: 1px solid rgba(176, 130, 45, 0.65);
+}
+
+.cocktail-wing .zw-editorial-photo.zw-editorial-photo.warm img {
+  filter: saturate(1.02) contrast(1.02) brightness(1);
+}
+
+.cocktail-wing .zw-craft-deck.zw-craft-deck {
+  background: #FFFFFF;
+  border: 3px double rgba(176, 130, 45, 0.58);
+  color: #132624;
+  box-shadow: 0 10px 28px rgba(19, 38, 36, 0.07);
+}
+
+.cocktail-wing .zw-craft-deck.zw-craft-deck .zw-craft-timeline button {
+  background: #F7FBFA;
+  border-color: rgba(21, 94, 88, 0.24);
+  color: #132624;
+}
+
+.cocktail-wing .zw-craft-deck.zw-craft-deck .zw-craft-timeline button.active {
+  background: #EAF4F1;
+  border-color: #155E58;
+  box-shadow: 0 0 0 2px rgba(21, 94, 88, 0.16);
+}
+
+.cocktail-wing .zw-craft-deck.zw-craft-deck .zw-craft-explain-grid article {
+  background: #F7FBFA;
+  border: 1px solid rgba(21, 94, 88, 0.18);
+  border-top: 3px solid #155E58;
+}
+
+.cocktail-wing .zw-craft-deck.zw-craft-deck .zw-craft-metrics {
+  background: #EAF4F1;
+  border: 1px solid rgba(21, 94, 88, 0.2);
+  color: #132624;
+}
+
+.cocktail-wing .zw-craft-deck.zw-craft-deck .zw-craft-metrics span {
+  background: #FFFFFF;
+  color: #155E58;
+  border-color: rgba(176, 130, 45, 0.48);
+  font-weight: 600;
+}
+
+/* Shared Photo Layout Helpers */
 .curated-nav-photo { width: 54px; min-width: 54px; margin: 0; }
 .curated-nav-photo .zw-editorial-photo-mat { --photo-max-h: 54px; padding: 2px; }
 .curated-nav-photo figcaption { display: none; }
@@ -122,15 +1141,16 @@
 .cocktail-menu .zw-editorial-photo figcaption { display: none; }
 
 @media (max-width: 800px) {
-  .curated-mast { grid-template-columns: 1fr; text-align: left; gap: 20px; }
+  .curated-mast { grid-template-columns: 1fr; text-align: left; gap: 18px; }
   .hj-sugar-scale > div, .cocktail-menu { grid-template-columns: 1fr 1fr; }
   .hj-calendar > div { grid-template-columns: 1fr; }
   .hj-calendar > div::before { display: none; }
   .curated-reader, .liquid-architecture { grid-template-columns: 1fr; }
-  .balance-meter > div { grid-template-columns: 120px 1fr 30px; }
+  .balance-meter > div { grid-template-columns: 120px 1fr 34px; }
   .curated-subtabs { position: static; flex-direction: column; }
 }
+
 @media (max-width: 520px) {
   .hj-sugar-scale > div, .cocktail-menu { grid-template-columns: 1fr; }
-  .liquor-orb { float: none; }
+  .liquor-orb { float: none; margin: 10px 0; }
 }
