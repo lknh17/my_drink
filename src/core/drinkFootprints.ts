@@ -7,7 +7,6 @@ import type {
   BeerMonograph,
   CocktailRecipeSpecimen,
   GrapeWineSpecimen,
-  HuangjiuSpecimen,
   WinePreviewSpecimen,
   WorldSpiritSpecimen,
 } from "../halls/wine/types";
@@ -234,25 +233,6 @@ export function beerMonographToFootprint(
     province: item.province,
     subGroupKey: item.styleCategory,
     liquorColorHex: item.srmColorHex,
-    photoUrl: item.photoUrl,
-    note,
-    timestamp: Date.now(),
-  };
-}
-
-export function huangjiuToFootprint(
-  item: HuangjiuSpecimen,
-  note?: string,
-): DrinkFootprintRecord {
-  return {
-    id: item.id,
-    hall: "wine",
-    title: item.title,
-    categoryLabel: `${item.sugarLabel} · ${item.abv}`,
-    originLabel: item.originLabel,
-    province: item.province,
-    subGroupKey: item.sugarType,
-    liquorColorHex: item.liquorColorHex,
     photoUrl: item.photoUrl,
     note,
     timestamp: Date.now(),

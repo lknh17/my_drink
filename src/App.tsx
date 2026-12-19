@@ -35,7 +35,6 @@ const VALID_WINE_WINGS = new Set<string>([
   "atrium",
   "baijiu",
   "beer",
-  "huangjiu",
   "grape",
   "spirits",
   "cocktails",
@@ -93,6 +92,7 @@ interface RouteState {
   ware: string | null;
   wing: WineWingId;
   wsub: string | null;
+  wsec: string | null;
   aroma: BaijiuAromaId | "all";
   bstyle: BeerStyleCategoryId | "all";
   zone: string | null;
@@ -116,6 +116,7 @@ function parseHashToRouteState(hashStr: string): RouteState {
   const wareParam = params.get("ware");
   const wingParam = params.get("wing");
   const wsubParam = params.get("wsub");
+  const wsecParam = params.get("wsec");
   const aromaParam = params.get("aroma");
   const bstyleParam = params.get("bstyle");
   const zoneParam = params.get("zone");
@@ -174,6 +175,7 @@ function parseHashToRouteState(hashStr: string): RouteState {
     ware: wareParam || null,
     wing,
     wsub: wsubParam || null,
+    wsec: wsecParam || null,
     aroma,
     bstyle,
     zone: zoneParam || null,
@@ -199,6 +201,7 @@ export function App() {
           ware: null,
           wing: "atrium",
           wsub: null,
+          wsec: null,
           aroma: "all",
           bstyle: "all",
           zone: null,
@@ -248,6 +251,7 @@ export function App() {
     } else if (route.hall === "wine") {
       params.set("wing", route.wing);
       if (route.wsub) params.set("wsub", route.wsub);
+      if (route.wsec) params.set("wsec", route.wsec);
       if (route.aroma !== "all") params.set("aroma", route.aroma);
       if (route.bstyle !== "all") params.set("bstyle", route.bstyle);
       if (route.zone) params.set("zone", route.zone);
@@ -328,9 +332,14 @@ export function App() {
                     ? "taplist"
                     : nextWing === "grape"
                       ? "monographs"
-                      : null
+                      : nextWing === "spirits"
+                        ? "monographs"
+                        : nextWing === "cocktails"
+                          ? "menu"
+                          : null
                 : null)
             : prev.wsub,
+        wsec: nextHall === "wine" ? (target.wsec ?? null) : prev.wsec,
         aroma:
           nextHall === "wine" && target.aroma && VALID_BAIJIU_AROMAS.has(target.aroma)
             ? (target.aroma as BaijiuAromaId | "all")
@@ -341,7 +350,7 @@ export function App() {
           nextHall === "wine" && target.bstyle && VALID_BEER_STYLES.has(target.bstyle)
             ? (target.bstyle as BeerStyleCategoryId | "all")
             : prev.bstyle,
-        zone: nextHall === "wine" ? target.zone ?? null : prev.zone,
+        zone: nextHall === "wine" ? target.zone ?? target.varietal ?? null : prev.zone,
         specimen: target.specimen ?? null,
         csub: nextCoffeeSub,
         origin: nextHall === "coffee" ? target.origin ?? null : prev.origin,
@@ -350,7 +359,9 @@ export function App() {
         brand: nextHall === "coffee" ? target.brand ?? null : prev.brand,
       };
     });
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (!(target.hall === "wine" && target.wsub === "vessels" && target.specimen)) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   }, []);
 
   const handleNavigateHall = useCallback((hall: HallId) => {
@@ -422,14 +433,15 @@ export function App() {
           bundle={wineCompendium}
           activeWing={route.wing}
           activeSubView={route.wsub}
+          activeSectionId={route.wsec}
           selectedAroma={route.aroma}
           selectedBeerStyle={route.bstyle}
           selectedZoneId={route.zone}
           selectedSpecimenId={route.specimen}
-          onWingChange={(wing, wsub = null) =>
-            setRoute((prev) => ({ ...prev, wing, wsub, specimen: null }))
+          onWingChange={(wing, wsub = null, wsec = null) =>
+            setRoute((prev) => ({ ...prev, wing, wsub, wsec, zone: null, specimen: null }))
           }
-          onSubViewChange={(wsub) => {
+          onSubViewChange={(wsub, wsec = null) => {
             const leavesSpecimenView = Boolean(
               wsub &&
                 [
@@ -442,15 +454,32 @@ export function App() {
                   "lab",
                   "varietals",
                   "sommelier",
+                  "genealogy",
+                  "whisky-cask",
+                  "distill-ritual",
+                  "formulas",
+                  "matrix",
                 ].includes(wsub),
             );
+            const isZoneSubView = Boolean(
+              wsub && ["terroir", "varietals", "whisky-cask"].includes(wsub),
+            );
+            const sameSubView = route.wsub === wsub;
             setRoute((prev) => ({
               ...prev,
               wsub,
-              specimen: leavesSpecimenView ? null : prev.specimen,
+              wsec: wsec ?? null,
+              zone: isZoneSubView && prev.wsub === wsub ? prev.zone : null,
+              specimen:
+                leavesSpecimenView || (prev.wsub === "vessels" && wsub !== "vessels")
+                  ? null
+                  : prev.specimen,
             }));
-            if (leavesSpecimenView) window.scrollTo({ top: 0, behavior: "smooth" });
+            if (sameSubView && leavesSpecimenView) {
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }
           }}
+          onSectionChange={(wsec) => setRoute((prev) => ({ ...prev, wsec }))}
           onSelectAroma={(aroma) => setRoute((prev) => ({ ...prev, aroma }))}
           onSelectBeerStyle={(bstyle) => setRoute((prev) => ({ ...prev, bstyle }))}
           onSelectZone={(zone) => setRoute((prev) => ({ ...prev, zone }))}
@@ -468,7 +497,13 @@ export function App() {
                       ? "taplist"
                       : specimen && targetWing === "grape"
                         ? "monographs"
-                        : prev.wsub,
+                        : specimen && targetWing === "spirits"
+                          ? "monographs"
+                          : specimen && targetWing === "cocktails"
+                            ? "menu"
+                            : prev.wsub,
+                wsec: specimen || targetWing !== prev.wing ? null : prev.wsec,
+                zone: specimen || targetWing !== prev.wing ? null : prev.zone,
               };
             })
           }

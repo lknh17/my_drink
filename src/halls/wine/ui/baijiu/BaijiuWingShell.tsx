@@ -8,11 +8,13 @@ import { BaijiuVesselsView } from "./BaijiuVesselsView";
 export interface BaijiuWingShellProps {
   bundle: WineCompendiumBundle;
   activeSubView: BaijiuSubView;
+  activeSectionId?: string | null;
   selectedAroma: BaijiuAromaId | "all";
   selectedZoneId: string | null;
   selectedBaijiuId: string | null;
   selectedVesselId?: string | null;
-  onSubViewChange: (subView: BaijiuSubView) => void;
+  onSubViewChange: (subView: BaijiuSubView, section?: string | null) => void;
+  onSectionChange?: (section: string | null) => void;
   onSelectAroma: (aroma: BaijiuAromaId | "all") => void;
   onSelectZone: (zoneId: string | null) => void;
   onSelectBaijiu: (id: string | null) => void;
@@ -20,28 +22,108 @@ export interface BaijiuWingShellProps {
 }
 
 const VOLUMES: Array<[BaijiuSubView, string, string]> = [
-  ["aromas", "卷一", "香型宗谱"], ["terroir", "卷二", "黄金产区"], ["monographs", "卷三", "名酒本纪"],
-  ["craft", "卷四", "固态匠艺"], ["vessels", "卷五", "器礼配餐"],
+  ["aromas", "卷一", "香型宗谱"],
+  ["terroir", "卷二", "黄金产区"],
+  ["monographs", "卷三", "名酒本纪"],
+  ["craft", "卷四", "固态匠艺"],
+  ["vessels", "卷五", "器礼配餐"],
 ];
 
 export function BaijiuWingShell(props: BaijiuWingShellProps) {
-  const selectBaijiu = (id: string) => { props.onSelectBaijiu(id); props.onSubViewChange("monographs"); };
+  const selectBaijiu = (id: string) => {
+    props.onSelectBaijiu(id);
+    props.onSubViewChange("monographs", null);
+  };
+  const navigateVolume = (sub: BaijiuSubView, sec?: string | null) => {
+    props.onSubViewChange(sub, sec ?? null);
+  };
+  const handleSectionChange = (sec: string) => {
+    props.onSectionChange?.(sec);
+  };
+  const browseAromaInMonographs = (aroma: BaijiuAromaId | "all") => {
+    props.onSelectAroma(aroma);
+    props.onSelectBaijiu(null);
+    props.onSubViewChange("monographs", null);
+  };
+
   return (
     <div className="baijiu-wing-shell">
       <header className="baijiu-wing-masthead">
-        <button className="baijiu-back" onClick={props.onBackToAtrium}>← 一院六境</button>
-        <div><span className="baijiu-kicker">羊脂白瓷 · 朱砂陶坛 · 鎏金曲印</span><h1>国酿 · 中国白酒馆</h1><p>粮 · 曲 · 窖 · 艺 · 藏</p></div>
-        <div className="baijiu-seal">国<br />酿</div>
+        <div className="baijiu-masthead-brand">
+          <span className="baijiu-seal" aria-hidden="true">
+            国酿
+          </span>
+          <h1>国酿 · 中国白酒馆</h1>
+          <span className="baijiu-masthead-divider" aria-hidden="true" />
+          <p className="baijiu-masthead-sub">粮 · 曲 · 窖 · 艺 · 藏</p>
+        </div>
+        <button type="button" className="baijiu-back-inline" onClick={props.onBackToAtrium}>
+          ← 五境总厅
+        </button>
       </header>
       <nav className="baijiu-volume-nav" aria-label="白酒馆五卷">
-        {VOLUMES.map(([id, no, title]) => <button key={id} className={props.activeSubView === id ? "active" : ""} onClick={() => props.onSubViewChange(id)}><small>{no}</small><span>{title}</span></button>)}
+        {VOLUMES.map(([id, no, title]) => (
+          <button
+            key={id}
+            type="button"
+            className={props.activeSubView === id ? "active" : ""}
+            onClick={() => props.onSubViewChange(id, null)}
+          >
+            <small>{no}</small>
+            <span>{title}</span>
+          </button>
+        ))}
       </nav>
       <main>
-        {props.activeSubView === "aromas" && <BaijiuAromaTreeView bundle={props.bundle} selectedAroma={props.selectedAroma} onSelectAroma={props.onSelectAroma} onSelectBaijiu={selectBaijiu} />}
-        {props.activeSubView === "terroir" && <BaijiuTerroirMapView bundle={props.bundle} selectedZoneId={props.selectedZoneId} onSelectZone={props.onSelectZone} onSelectBaijiu={selectBaijiu} />}
-        {props.activeSubView === "monographs" && <BaijiuMonographReader bundle={props.bundle} selectedBaijiuId={props.selectedBaijiuId} selectedAroma={props.selectedAroma} onSelectAroma={props.onSelectAroma} onSelectBaijiu={(id) => props.onSelectBaijiu(id)} />}
-        {props.activeSubView === "craft" && <BaijiuCraftView bundle={props.bundle} />}
-        {props.activeSubView === "vessels" && <BaijiuVesselsView bundle={props.bundle} selectedVesselId={props.selectedVesselId} />}
+        {props.activeSubView === "aromas" && (
+          <BaijiuAromaTreeView
+            bundle={props.bundle}
+            selectedAroma={props.selectedAroma}
+            onSelectAroma={props.onSelectAroma}
+            onSelectBaijiu={selectBaijiu}
+            onBrowseAromaInMonographs={browseAromaInMonographs}
+            activeSectionId={props.activeSectionId}
+            onSectionChange={handleSectionChange}
+            onNavigateVolume={navigateVolume}
+          />
+        )}
+        {props.activeSubView === "terroir" && (
+          <BaijiuTerroirMapView
+            bundle={props.bundle}
+            selectedZoneId={props.selectedZoneId}
+            onSelectZone={props.onSelectZone}
+            onSelectBaijiu={selectBaijiu}
+            activeSectionId={props.activeSectionId}
+            onSectionChange={handleSectionChange}
+            onNavigateVolume={navigateVolume}
+          />
+        )}
+        {props.activeSubView === "monographs" && (
+          <BaijiuMonographReader
+            bundle={props.bundle}
+            selectedBaijiuId={props.selectedBaijiuId}
+            selectedAroma={props.selectedAroma}
+            onSelectAroma={props.onSelectAroma}
+            onSelectBaijiu={(id) => props.onSelectBaijiu(id)}
+          />
+        )}
+        {props.activeSubView === "craft" && (
+          <BaijiuCraftView
+            bundle={props.bundle}
+            activeSectionId={props.activeSectionId}
+            onSectionChange={handleSectionChange}
+            onNavigateVolume={navigateVolume}
+          />
+        )}
+        {props.activeSubView === "vessels" && (
+          <BaijiuVesselsView
+            bundle={props.bundle}
+            selectedVesselId={props.selectedVesselId}
+            activeSectionId={props.activeSectionId}
+            onSectionChange={handleSectionChange}
+            onNavigateVolume={navigateVolume}
+          />
+        )}
       </main>
     </div>
   );

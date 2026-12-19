@@ -6,11 +6,15 @@ import {
   BEER_POURING_STEPS,
   type BeerIngredientSwitch,
 } from "../../content/beerGuideData";
-import type { BeerGlassId, WineCompendiumBundle } from "../../types";
+import type { BeerGlassId, BeerSubView, WineCompendiumBundle } from "../../types";
+import { VolumeSectionStage, type VolumeSectionItem } from "../VolumeSectionStage";
 import { BeerGlassIllustration } from "./BeerGlassIllustration";
 
 interface Props {
   bundle: WineCompendiumBundle;
+  activeSectionId?: string | null;
+  onSectionChange?: (sectionId: string) => void;
+  onNavigateSubView?: (view: BeerSubView, section?: string | null) => void;
 }
 
 const STEPS: CraftStepItem[] = [
@@ -76,7 +80,12 @@ const STEPS: CraftStepItem[] = [
   },
 ];
 
-export function BeerBrewingCraftView({ bundle }: Props) {
+export function BeerBrewingCraftView({
+  bundle,
+  activeSectionId,
+  onSectionChange,
+  onNavigateSubView,
+}: Props) {
   const [activeIngredientId, setActiveIngredientId] =
     useState<BeerIngredientSwitch["id"]>("malt");
   const [glassId, setGlassId] = useState<BeerGlassId>(
@@ -89,184 +98,226 @@ export function BeerBrewingCraftView({ bundle }: Props) {
   const glass =
     bundle.beerGlassware.find((g) => g.id === glassId) ?? bundle.beerGlassware[0];
 
-  return (
-    <section className="beer-space beer-craft" data-testid="beer-craft-view">
-      <header className="beer-section-head">
-        <span className="beer-kicker">VOLUME 04 · 原料开关 · 酿造冷热端 · 倒酒与杯型</span>
-        <h2>酿造与杯型 · 从四大原料走到手边那两指泡沫</h2>
-        <p>
-          啤酒最迷人的地方，在于仅靠「水、麦芽、啤酒花、酵母」四样极简原料，通过温度和投放时机，竟能变化出上百种天差地别的风味；而最后一道“倒酒与选杯”，则决定了香气能不能真正到你鼻尖。
-        </p>
-      </header>
-
-      {/* Part 1: Interactive 4 Ingredients Flavor Switches */}
-      <section className="beer-ingredients-panel" aria-label="四大原料风味开关">
-        <div className="beer-subsection-head">
-          <div>
-            <span className="beer-kicker">FOUR FLAVOR DIALS · 四大原料风味开关</span>
-            <h3>拧动哪一个原料开关，杯中风味就会怎么变？</h3>
-          </div>
-          <span className="beer-sec-sub">点击四张原料卡片切换风味拆解</span>
-        </div>
-
-        <div className="beer-ingredient-grid" role="tablist" aria-label="啤酒四大原料">
-          {BEER_FOUR_INGREDIENTS.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              role="tab"
-              aria-selected={activeIngredient.id === item.id}
-              className={
-                activeIngredient.id === item.id
-                  ? "beer-ingredient-card active"
-                  : "beer-ingredient-card"
-              }
-              style={{ "--ing-accent": item.accentHex } as CSSProperties}
-              onClick={() => setActiveIngredientId(item.id)}
-            >
-              <div className="beer-ingredient-card__top">
-                <span className="beer-ingredient-icon" aria-hidden="true">
-                  {item.icon}
-                </span>
-                <small>{item.shareNote}</small>
-              </div>
-              <h4>{item.name}</h4>
-              <em>{item.englishName}</em>
-              <p>{item.flavorRole}</p>
-            </button>
-          ))}
-        </div>
-
-        <article
-          className="beer-ingredient-detail"
-          style={{ "--ing-accent": activeIngredient.accentHex } as CSSProperties}
-        >
-          <div className="beer-ingredient-detail__cols">
-            <div>
-              <small>01 · 它是什么</small>
-              <h4>
-                {activeIngredient.icon} {activeIngredient.name}（{activeIngredient.englishName}）
-              </h4>
-              <p>{activeIngredient.whatItIs}</p>
-            </div>
-            <div>
-              <small>02 · 拧动开关会怎样</small>
-              <h4>酿酒师如何靠它调出不同风格</h4>
-              <p>{activeIngredient.dialEffect}</p>
-            </div>
-          </div>
-          <div className="beer-ingredient-detail__examples">
-            <span>典型风味印记：</span>
-            {activeIngredient.examples.map((ex) => (
-              <b key={ex}>{ex}</b>
-            ))}
-          </div>
-        </article>
-      </section>
-
-      {/* Part 2: Practical Two-Finger Foam Pouring Guide */}
-      <section className="beer-pouring-guide" aria-label="为什么一定要倒出两指泡沫">
-        <div className="beer-subsection-head">
-          <div>
-            <span className="beer-kicker">THE TWO-FINGER FOAM RULE · 实用倒酒指南</span>
-            <h3>为什么喝啤酒一定要倒出「两指泡沫」？</h3>
-          </div>
-          <span className="beer-sec-sub">告别“没泡才划算”的误区，三步喝出酒吧现打质感</span>
-        </div>
-
-        <div className="beer-pouring-steps-grid">
-          {BEER_POURING_STEPS.map((step) => (
-            <article key={step.stepNo} className="beer-pouring-step-card">
-              <span className="beer-step-badge">{step.stepNo}</span>
-              <h4>{step.title}</h4>
-              <p>{step.action}</p>
-              <small>💡 {step.whyItMatters}</small>
-            </article>
-          ))}
-        </div>
-
-        <div className="beer-pouring-cheatsheet">
-          <span>三种特殊风格的倒酒小抄：</span>
-          <div>
-            <b>德式小麦啤</b>：剩最后一口摇匀瓶底酵母再倒入
-          </div>
-          <div>
-            <b>健力士氮气黑啤</b>：不要斜倒，垂直冲入静置 90 秒看瀑布
-          </div>
-          <div>
-            <b>修道院 / 帝国世涛</b>：只倒半杯，留出宽口聚香空间
-          </div>
-        </div>
-      </section>
-
-      {/* Part 3: 5-Step Hot & Cold Craft Deck */}
-      <div className="beer-craft-deck-wrap">
-        <CraftStepDeck
-          steps={STEPS}
-          heading="啤酒五步冷热端科学长卷"
-          subheading="一边看设备剖面，一边看真实工坊：从麦粒焙烤、糖化、铜釜热端到锥罐冷端干投。"
-          accentHex="#2D6A3E"
-        />
-      </div>
-
-      {/* Part 4: 8-Glass Fluid Dynamics Cabinet */}
-      {glass && (
-        <section className="glass-cabinet" aria-label="八大啤酒杯型流体力学柜">
+  const sections: VolumeSectionItem[] = [
+    {
+      id: "ingredients",
+      code: "01",
+      label: "四大原料风味开关",
+      hint: "水 · 麦芽 · 酒花 · 酵母",
+      badge: "4 大开关",
+      render: () => (
+        <section className="beer-ingredients-panel" aria-label="四大原料风味开关">
           <div className="beer-subsection-head">
             <div>
-              <span className="beer-kicker">GLASS FLUID DYNAMICS · 八大经典啤酒杯型柜</span>
-              <h3>换一只杯子，泡沫厚度与扑鼻香气立刻不一样</h3>
+              <span className="beer-kicker">FOUR FLAVOR DIALS · 四大原料风味开关</span>
+              <h3>拧动哪一个原料开关，杯中风味就会怎么变？</h3>
             </div>
-            <span className="beer-sec-sub">点选下方 8 款酒杯对比锁泡与聚香原理</span>
+            <span className="beer-sec-sub">点击四张原料卡片切换风味拆解</span>
           </div>
 
-          <div className="glass-cabinet__stage">
-            <BeerGlassIllustration
-              glassware={glass.id}
-              srmColorHex="#C46D1B"
-              beerName={glass.name}
-            />
-            <div className="glass-cabinet__info">
-              <div className="glass-cabinet__title-row">
-                <h3>{glass.name}</h3>
-                <span className="beer-mono-pill is-copper">{glass.volumeMl} ml</span>
-              </div>
-              <em className="glass-cabinet__en">{glass.englishName}</em>
-              <p>
-                <strong>锁泡力学：</strong>
-                {glass.headRetentionMechanics}
-              </p>
-              <p>
-                <strong>聚香结构：</strong>
-                {glass.aromaFocusingNote}
-              </p>
-              <div className="beer-chip-list">
-                {glass.bestForStyles.map((st) => (
-                  <span key={st}>{st}</span>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <nav aria-label="切换酒杯类型">
-            {bundle.beerGlassware.map((g) => (
+          <div className="beer-ingredient-grid" role="tablist" aria-label="啤酒四大原料">
+            {BEER_FOUR_INGREDIENTS.map((item) => (
               <button
+                key={item.id}
                 type="button"
-                key={g.id}
-                className={g.id === glass.id ? "on" : ""}
-                onClick={() => setGlassId(g.id)}
+                role="tab"
+                aria-selected={activeIngredient.id === item.id}
+                className={
+                  activeIngredient.id === item.id
+                    ? "beer-ingredient-card active"
+                    : "beer-ingredient-card"
+                }
+                style={{ "--ing-accent": item.accentHex } as CSSProperties}
+                onClick={() => setActiveIngredientId(item.id)}
               >
-                <BeerGlassIllustration
-                  glassware={g.id}
-                  srmColorHex="#C46D1B"
-                  beerName={g.name}
-                />
-                <b>{g.name}</b>
+                <div className="beer-ingredient-card__top">
+                  <span className="beer-ingredient-icon" aria-hidden="true">
+                    {item.icon}
+                  </span>
+                  <small>{item.shareNote}</small>
+                </div>
+                <h4>{item.name}</h4>
+                <em>{item.englishName}</em>
+                <p>{item.flavorRole}</p>
               </button>
             ))}
-          </nav>
+          </div>
+
+          <article
+            className="beer-ingredient-detail"
+            style={{ "--ing-accent": activeIngredient.accentHex } as CSSProperties}
+          >
+            <div className="beer-ingredient-detail__cols">
+              <div>
+                <small>01 · 它是什么</small>
+                <h4>
+                  {activeIngredient.icon} {activeIngredient.name}（{activeIngredient.englishName}）
+                </h4>
+                <p>{activeIngredient.whatItIs}</p>
+              </div>
+              <div>
+                <small>02 · 拧动开关会怎样</small>
+                <h4>酿酒师如何靠它调出不同风格</h4>
+                <p>{activeIngredient.dialEffect}</p>
+              </div>
+            </div>
+            <div className="beer-ingredient-detail__examples">
+              <span>典型风味印记：</span>
+              {activeIngredient.examples.map((ex) => (
+                <b key={ex}>{ex}</b>
+              ))}
+            </div>
+          </article>
         </section>
-      )}
-    </section>
+      ),
+    },
+    {
+      id: "brewing",
+      code: "02",
+      label: "五步冷热端酿造长卷",
+      hint: "设备剖面 × 工坊实拍",
+      badge: "5 步",
+      render: () => (
+        <div className="beer-craft-deck-wrap">
+          <CraftStepDeck
+            steps={STEPS}
+            heading="啤酒五步冷热端科学长卷"
+            subheading="一边看设备剖面，一边看真实工坊：从麦粒焙烤、糖化、铜釜热端到锥罐冷端干投。"
+            accentHex="#2D6A3E"
+          />
+        </div>
+      ),
+    },
+    {
+      id: "pouring",
+      code: "03",
+      label: "两指泡沫倒酒指南",
+      hint: "三步法 + 特殊风格小抄",
+      badge: "实战",
+      render: () => (
+        <section className="beer-pouring-guide" aria-label="为什么一定要倒出两指泡沫">
+          <div className="beer-subsection-head">
+            <div>
+              <span className="beer-kicker">THE TWO-FINGER FOAM RULE · 实用倒酒指南</span>
+              <h3>为什么喝啤酒一定要倒出「两指泡沫」？</h3>
+            </div>
+            <span className="beer-sec-sub">告别“没泡才划算”的误区，三步喝出酒吧现打质感</span>
+          </div>
+
+          <div className="beer-pouring-steps-grid">
+            {BEER_POURING_STEPS.map((step) => (
+              <article key={step.stepNo} className="beer-pouring-step-card">
+                <span className="beer-step-badge">{step.stepNo}</span>
+                <h4>{step.title}</h4>
+                <p>{step.action}</p>
+                <small>💡 {step.whyItMatters}</small>
+              </article>
+            ))}
+          </div>
+
+          <div className="beer-pouring-cheatsheet">
+            <span>三种特殊风格的倒酒小抄：</span>
+            <div>
+              <b>德式小麦啤</b>：剩最后一口摇匀瓶底酵母再倒入
+            </div>
+            <div>
+              <b>健力士氮气黑啤</b>：不要斜倒，垂直冲入静置 90 秒看瀑布
+            </div>
+            <div>
+              <b>修道院 / 帝国世涛</b>：只倒半杯，留出宽口聚香空间
+            </div>
+          </div>
+        </section>
+      ),
+    },
+    {
+      id: "glassware",
+      code: "04",
+      label: "八大杯型流体力学柜",
+      hint: "锁泡与聚香对比",
+      badge: "8 款杯型",
+      render: () =>
+        glass ? (
+          <section className="glass-cabinet" aria-label="八大啤酒杯型流体力学柜">
+            <div className="beer-subsection-head">
+              <div>
+                <span className="beer-kicker">GLASS FLUID DYNAMICS · 八大经典啤酒杯型柜</span>
+                <h3>换一只杯子，泡沫厚度与扑鼻香气立刻不一样</h3>
+              </div>
+              <span className="beer-sec-sub">点选下方 8 款酒杯对比锁泡与聚香原理</span>
+            </div>
+
+            <div className="glass-cabinet__stage">
+              <BeerGlassIllustration
+                glassware={glass.id}
+                srmColorHex="#C46D1B"
+                beerName={glass.name}
+              />
+              <div className="glass-cabinet__info">
+                <div className="glass-cabinet__title-row">
+                  <h3>{glass.name}</h3>
+                  <span className="beer-mono-pill is-copper">{glass.volumeMl} ml</span>
+                </div>
+                <em className="glass-cabinet__en">{glass.englishName}</em>
+                <p>
+                  <strong>锁泡力学：</strong>
+                  {glass.headRetentionMechanics}
+                </p>
+                <p>
+                  <strong>聚香结构：</strong>
+                  {glass.aromaFocusingNote}
+                </p>
+                <div className="beer-chip-list">
+                  {glass.bestForStyles.map((st) => (
+                    <span key={st}>{st}</span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <nav aria-label="切换酒杯类型">
+              {bundle.beerGlassware.map((g) => (
+                <button
+                  type="button"
+                  key={g.id}
+                  className={g.id === glass.id ? "on" : ""}
+                  onClick={() => setGlassId(g.id)}
+                >
+                  <BeerGlassIllustration
+                    glassware={g.id}
+                    srmColorHex="#C46D1B"
+                    beerName={g.name}
+                  />
+                  <b>{g.name}</b>
+                </button>
+              ))}
+            </nav>
+          </section>
+        ) : null,
+    },
+  ];
+
+  return (
+    <div className="beer-space beer-craft">
+      <VolumeSectionStage
+        volumeCode="04"
+        kicker="VOLUME 04 · 原料开关 · 酿造冷热端 · 倒酒与杯型"
+        title="酿造与杯型"
+        summary="从四大原料、五步冷热端工艺，走到两指泡沫倒酒法与八大经典酒杯力学。"
+        sections={sections}
+        activeSectionId={activeSectionId}
+        onSectionChange={onSectionChange}
+        prevVolume={
+          onNavigateSubView
+            ? {
+                label: "03 · 32款酒单",
+                onNavigate: () => onNavigateSubView("taplist", null),
+              }
+            : undefined
+        }
+        accentHex="#2D6A3E"
+        testId="beer-craft-view"
+      />
+    </div>
   );
 }

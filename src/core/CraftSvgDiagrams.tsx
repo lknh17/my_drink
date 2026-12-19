@@ -12,7 +12,6 @@ export type CraftDiagramKind =
   | "baijiu-four-pits"
   | "baijiu-zengtong-still"
   | "beer-hot-cold-brewing"
-  | "huangjiu-double-ferment"
   | "grape-maceration-champagne"
   | "spirits-pot-vs-cask"
   | "cocktail-ice-thermodynamics"
@@ -47,7 +46,6 @@ const SPECS: Record<CraftDiagramKind, DiagramSpec> = {
   "baijiu-four-pits": { kicker: "FERMENTATION GEOLOGY", title: "四大容器 · 地质微生物剖面", left: "泥窖 / 条石窖", right: "地缸 / 大酒海", labels: ["己酸菌老窖泥", "紫红泥条石", "陶缸隔土控菌", "荆条猪血酒海"], metrics: ["18–35℃", "28–180 d", "厌氧固态发酵"], mode: "vessel" },
   "baijiu-zengtong-still": { kicker: "SOLID-STATE STEAM DISTILLATION", title: "甑桶 · 混蒸混烧与看花摘酒", left: "竹木甑箅蒸汽", right: "冷凝分段摘酒", labels: ["蒸汽穿醅", "醇酯共沸", "酒头 / 酒心 / 酒尾", "酒花判度"], metrics: ["底锅 100℃", "流酒 20–35℃", "酒心 55–70%vol"], mode: "flow" },
   "beer-hot-cold-brewing": { kicker: "HOT SIDE → COLD SIDE", title: "啤酒 · 糖化苦化与低温锁香", left: "过滤槽 / 铜煮沸釜", right: "锥罐 / Dry-Hop", labels: ["淀粉酶糖化", "α-酸异构化", "酵母代谢 CO₂", "旋沉冷投锁香"], metrics: ["糖化 62–72℃", "煮沸 60–90 min", "发酵 8–22℃"], mode: "flow" },
-  "huangjiu-double-ferment": { kicker: "PARALLEL SACCHARIFICATION", title: "黄酒 · 双边复式发酵与冬酿", left: "麦曲霉菌糖化", right: "酒药酵母酒化", labels: ["淀粉→葡萄糖", "糖→乙醇", "低温开耙", "荷叶泥封坛"], metrics: ["10–18℃", "60–90 d", "煎酒 85–90℃"], mode: "vessel" },
   "grape-maceration-champagne": { kicker: "SKIN / PRESS / BOTTLE", title: "葡萄酒 · 三条萃取与起泡路径", left: "红酒带皮浸渍", right: "白酒轻压 / 瓶内二发", labels: ["花青素萃取", "单宁聚合", "轻压低氧", "转瓶除渣"], metrics: ["浸渍 5–30 d", "压榨 <1.2 bar", "瓶陈 ≥15 mo"], mode: "flow" },
   "spirits-pot-vs-cask": { kicker: "COPPER STILL & OAK", title: "烈酒 · 取酒心与橡木呼吸", left: "紫铜天鹅颈壶馏", right: "焦化橡木桶陈", labels: ["掐头去甲醇", "取中段酒心", "木质素香草醛", "氧化 / 天使分享"], metrics: ["馏出 65–75%vol", "焦化 #1–#4", "陈年 2–30 y"], mode: "vessel" },
   "cocktail-ice-thermodynamics": { kicker: "ICE THERMODYNAMICS", title: "调酒 · 层流搅拌与撞击摇合", left: "Stirred 层流", right: "Shaken 充气乳化", labels: ["低剪切降温", "融水 15–25%", "冰块撞击成核", "气泡 / 蛋白乳化"], metrics: ["目标 -5–0℃", "搅 20–40 s", "摇 8–15 s"], mode: "flow" },

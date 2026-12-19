@@ -7,7 +7,6 @@ import {
   coffeeBeanToFootprint,
   coffeeBeverageToFootprint,
   grapeWineToFootprint,
-  huangjiuToFootprint,
   teaMonographToFootprint,
   useDrinkFootprints,
   worldSpiritToFootprint,
@@ -125,11 +124,11 @@ const SHICHEN_PERIODS: ShichenPeriodMeta[] = [
     hours: "17:00 – 21:00",
     moodKicker: "TWILIGHT APERITIVO · 华灯初上 · 餐前开胃与欢聚佳酿",
     poeticGuidance:
-      "暮色四合、庖厨飘香，从佛罗伦萨血橙苦甜尼格罗尼启幕，佐勃艮第黑皮诺、二十年冬酿花雕或赤水河陈年酱香。",
+      "暮色四合、庖厨飘香，从佛罗伦萨血橙苦甜尼格罗尼启幕，佐勃艮第夜丘老藤黑皮诺或赤水河陈年酱香。",
     preferredTeaCats: ["dark", "black"],
     preferredTeaKeywords: ["熟茶", "普洱", "六堡", "茯砖"],
     coffeeIds: ["drink-dirty", "coffee-yunnan-menglian-honey"],
-    wineIds: ["classic-negroni", "kuaijishan-20-jiafan", "bj-feitian-maotai"],
+    wineIds: ["classic-negroni", "gevrey-chambertin-vieilles-vignes", "bj-feitian-maotai"],
   },
   {
     id: "hai-zi",
@@ -180,7 +179,7 @@ const ONTOLOGY_ROWS = [
       "江南、华南、西南、江北四域分野，微缩至狮峰白砂土、武夷丹霞坑涧、凤凰山乌岽海拔梯度与西双版纳古茶山寨。",
     wineTitle: "赤水河酱酒峡谷 × 旧世界 Climat × 苏格兰海岛产区",
     wineDesc:
-      "茅台镇紫红泥河谷、绍兴鉴湖软水、勃艮第夜丘石墙地块、艾雷岛海藻泥煤沼泽——菌群与水源不可异地复制。",
+      "茅台镇紫红泥河谷、勃艮第夜丘石墙地块、艾雷岛海藻泥煤沼泽——菌群与水源不可异地复制。",
     coffeeTitle: "全球南北纬 25° 咖啡带 × 中国云南高黎贡/孟连庄园",
     coffeeDesc:
       "东非裂谷基因源头、巴拿马巴鲁火山云林、哥伦比亚安第斯梯田，以及北回归线极限风土云南保山潞江坝与普洱精品庄园。",
@@ -249,7 +248,6 @@ export function DrinkGrandPortal({
   const teaMonographCount = teaBundle.monographs.length > 1 ? teaBundle.monographs.length : 66;
   const teaWareCount = teaBundle.teaware.length > 1 ? teaBundle.teaware.length : 18;
   const wineOtherCount =
-    wineBundle.huangjiuSpecimens.length +
     wineBundle.grapeSpecimens.length +
     wineBundle.spiritSpecimens.length +
     wineBundle.cocktailSpecimens.length;
@@ -306,20 +304,18 @@ export function DrinkGrandPortal({
       });
     }
 
-    // 3. Wine items from the live six-wing compendium
+    // 3. Wine items from the live five-wing compendium
     for (const wid of activeShichen.wineIds) {
       const baijiu = wineBundle.baijiuMonographs.find((x) => x.id === wid);
       const beer = wineBundle.beerMonographs.find((x) => x.id === wid);
-      const huangjiu = wineBundle.huangjiuSpecimens.find((x) => x.id === wid);
       const grape = wineBundle.grapeSpecimens.find((x) => x.id === wid);
       const spirit = wineBundle.spiritSpecimens.find((x) => x.id === wid);
       const cocktail = wineBundle.cocktailSpecimens.find((x) => x.id === wid);
       if (baijiu) wineCards.push({ id: baijiu.id, hall: "wine", hallLabel: `🥃 国酿 · ${baijiu.abvOptions}`, title: baijiu.title, subtitle: baijiu.subSchool, originLabel: `${baijiu.provinceLabel} · ${baijiu.originCore}`, liquorColorHex: baijiu.liquorHueHex, pairingReason: `${baijiu.tagline} ${baijiu.noseNotes.slice(0, 3).join(" · ")}。`, ctaText: "展卷阅名酒志 →", target: { hall: "wine", wing: "baijiu", wsub: "monographs", specimen: baijiu.id }, footprint: baijiuMonographToFootprint(baijiu) });
       else if (beer) wineCards.push({ id: beer.id, hall: "wine", hallLabel: `🍺 麦律 · ${beer.abv}`, title: beer.title, subtitle: beer.bjcpStyleLabel, originLabel: beer.countryOrRegion, liquorColorHex: beer.srmColorHex, pairingReason: `${beer.tagline} ${beer.aromaTags.slice(0, 3).join(" · ")}。`, ctaText: "查看酒头档案 →", target: { hall: "wine", wing: "beer", wsub: "taplist", specimen: beer.id }, footprint: beerMonographToFootprint(beer) });
-      else if (huangjiu) wineCards.push({ id: huangjiu.id, hall: "wine", hallLabel: `🍶 古越 · ${huangjiu.abv}`, title: huangjiu.title, subtitle: huangjiu.sugarLabel, originLabel: huangjiu.originLabel, liquorColorHex: huangjiu.liquorColorHex, pairingReason: huangjiu.tagline, ctaText: "查阅冬酿档案 →", target: { hall: "wine", wing: "huangjiu", specimen: huangjiu.id }, footprint: huangjiuToFootprint(huangjiu) });
-      else if (grape) wineCards.push({ id: grape.id, hall: "wine", hallLabel: `🍷 风土 · ${grape.abv}`, title: grape.title, subtitle: grape.originAppellation, originLabel: grape.country, liquorColorHex: grape.liquorColorHex, pairingReason: `${grape.tagline} ${grape.aromaNotes.slice(0, 3).join(" · ")}。`, ctaText: "查阅酒庄档案 →", target: { hall: "wine", wing: "grape", specimen: grape.id }, footprint: grapeWineToFootprint(grape) });
-      else if (spirit) wineCards.push({ id: spirit.id, hall: "wine", hallLabel: `🥃 橡木 · ${spirit.abv}`, title: spirit.title, subtitle: spirit.category, originLabel: spirit.originRegion, liquorColorHex: spirit.liquorColorHex, pairingReason: `${spirit.tagline} ${spirit.nosesAndPalate.slice(0, 3).join(" · ")}。`, ctaText: "进入暗夜酒窖 →", target: { hall: "wine", wing: "spirits", specimen: spirit.id }, footprint: worldSpiritToFootprint(spirit) });
-      else if (cocktail) wineCards.push({ id: cocktail.id, hall: "wine", hallLabel: `🍸 微醺 · ${cocktail.abvEstimate}`, title: cocktail.title, subtitle: cocktail.englishTitle, originLabel: cocktail.eraOrOrigin, liquorColorHex: cocktail.liquorColorHex, pairingReason: `${cocktail.tagline} ${cocktail.flavorTags.slice(0, 3).join(" · ")}。`, ctaText: "打开调酒配方 →", target: { hall: "wine", wing: "cocktails", specimen: cocktail.id }, footprint: cocktailToFootprint(cocktail) });
+      else if (grape) wineCards.push({ id: grape.id, hall: "wine", hallLabel: `🍷 风土 · ${grape.abv}`, title: grape.title, subtitle: grape.originAppellation, originLabel: grape.country, liquorColorHex: grape.liquorColorHex, pairingReason: `${grape.tagline} ${grape.aromaNotes.slice(0, 3).join(" · ")}。`, ctaText: "查阅酒庄档案 →", target: { hall: "wine", wing: "grape", wsub: "monographs", specimen: grape.id }, footprint: grapeWineToFootprint(grape) });
+      else if (spirit) wineCards.push({ id: spirit.id, hall: "wine", hallLabel: `🥃 橡木 · ${spirit.abv}`, title: spirit.title, subtitle: spirit.category, originLabel: spirit.originRegion, liquorColorHex: spirit.liquorColorHex, pairingReason: `${spirit.tagline} ${spirit.nosesAndPalate.slice(0, 3).join(" · ")}。`, ctaText: "进入橡木酒窖 →", target: { hall: "wine", wing: "spirits", wsub: "monographs", specimen: spirit.id }, footprint: worldSpiritToFootprint(spirit) });
+      else if (cocktail) wineCards.push({ id: cocktail.id, hall: "wine", hallLabel: `🍸 微醺 · ${cocktail.abvEstimate}`, title: cocktail.title, subtitle: cocktail.englishTitle, originLabel: cocktail.eraOrOrigin, liquorColorHex: cocktail.liquorColorHex, pairingReason: `${cocktail.tagline} ${cocktail.flavorTags.slice(0, 3).join(" · ")}。`, ctaText: "打开调酒配方 →", target: { hall: "wine", wing: "cocktails", wsub: "menu", specimen: cocktail.id }, footprint: cocktailToFootprint(cocktail) });
     }
 
     return activeShichen.wineIds.length > 0
@@ -493,13 +489,13 @@ export function DrinkGrandPortal({
           <article className="portal-facade wine-facade" data-testid="portal-card-wine">
             <div className="portal-facade-top">
               <span className="portal-building-no">PAVILION II · 酒馆</span>
-              <span className="portal-status-pill">一院六境 · {wineTotalCount} 款</span>
+              <span className="portal-status-pill">一院五境 · {wineTotalCount} 款</span>
             </div>
 
             <div className="portal-facade-motif-row">
               <div>
                 <h2 className="portal-facade-title">醺典 · 中外酒馆</h2>
-                <p className="portal-facade-subtitle">白酒 · 精酿 · 黄酒 · 葡萄 · 烈酒 · 调酒</p>
+                <p className="portal-facade-subtitle">白酒 · 精酿 · 葡萄 · 烈酒 · 调酒</p>
               </div>
 
               <svg width="58" height="48" viewBox="0 0 78 66" fill="none" aria-hidden="true">
@@ -525,7 +521,7 @@ export function DrinkGrandPortal({
             </div>
 
             <p className="portal-facade-summary">
-              从中国白酒十二香型与世界精酿，到冬酿黄酒、葡萄酒风土、橡木桶烈酒与经典调酒的六境全景。
+              从中国白酒十二香型与世界精酿，到葡萄酒风土、橡木桶烈酒与经典调酒的五境全景。
             </p>
 
             <div className="wine-highlights-list">
@@ -538,12 +534,12 @@ export function DrinkGrandPortal({
                 <small>{wineBundle.beerMonographs.length} 款</small>
               </div>
               <div className="wine-hl-row">
-                <span>✦ 黄酒 · 葡萄酒 · 烈酒 · 鸡尾酒</span>
+                <span>✦ 葡萄酒 · 烈酒 · 鸡尾酒</span>
                 <small>{wineOtherCount} 款</small>
               </div>
-              <div className="wine-wing-pills" aria-label="酒馆六境直达">
+              <div className="wine-wing-pills" aria-label="酒馆五境直达">
                 {([
-                  ["baijiu", "国酿·白酒"], ["beer", "麦律·啤酒"], ["huangjiu", "古越·黄酒"],
+                  ["baijiu", "国酿·白酒"], ["beer", "麦律·啤酒"],
                   ["grape", "风土·葡萄"], ["spirits", "橡木·烈酒"], ["cocktails", "微醺·调酒"],
                 ] as const).map(([wing, label]) => (
                   <button key={wing} type="button" onClick={() => onNavigate({ hall: "wine", wing })}>{label}</button>
@@ -557,7 +553,7 @@ export function DrinkGrandPortal({
               data-testid="portal-enter-wine"
               onClick={() => onEnterHall("wine")}
             >
-              <span>🥃 步入一院六境</span>
+              <span>🥃 步入一院五境</span>
               <span>已品 {countsByHall.wine} 款 →</span>
             </button>
           </article>

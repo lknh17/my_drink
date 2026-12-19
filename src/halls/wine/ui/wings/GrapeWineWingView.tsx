@@ -4,17 +4,19 @@ import {
   grapeRegions,
   grapeVarietals,
 } from "../../content/grapeFullCompendium";
-import type { GrapeSubView } from "../../types";
+import type { CuratedWingProps, GrapeSubView } from "../../types";
 import { GrapeBeginnerGuideView } from "../grape/GrapeBeginnerGuideView";
 import { GrapeCraftAndSommelierView } from "../grape/GrapeCraftAndSommelierView";
 import { GrapeMonographReader } from "../grape/GrapeMonographReader";
 import { GrapeTerroirAndClassificationView } from "../grape/GrapeTerroirAndClassificationView";
 import { GrapeVarietalAtlasView } from "../grape/GrapeVarietalAtlasView";
 import "../grape/grape.css";
-import type { CuratedWingProps } from "./HuangjiuWingView";
 
-type GrapeWineWingViewProps = Omit<CuratedWingProps, "activeSubView"> & {
+export type GrapeWineWingViewProps = Omit<CuratedWingProps, "activeSubView"> & {
   activeSubView?: GrapeSubView;
+  activeSectionId?: string | null;
+  onSectionChange?: (section: string | null) => void;
+  onSubViewChange?: (sub: string | null, section?: string | null) => void;
 };
 
 const VALID_VIEWS: ReadonlyArray<GrapeSubView> = [
@@ -41,10 +43,12 @@ const NAV_VOLUMES: Array<{
 export function GrapeWineWingView({
   bundle,
   selectedSpecimenId,
+  selectedZoneId,
   activeSubView,
+  activeSectionId,
   onSubViewChange,
+  onSectionChange,
   onSelectSpecimen,
-  onBackToAtrium,
 }: GrapeWineWingViewProps) {
   const varietals = bundle.grapeVarietals?.length ? bundle.grapeVarietals : grapeVarietals;
   const regions = bundle.grapeRegions?.length ? bundle.grapeRegions : grapeRegions;
@@ -54,29 +58,32 @@ export function GrapeWineWingView({
   const view: GrapeSubView =
     activeSubView && VALID_VIEWS.includes(activeSubView) ? activeSubView : "guide";
 
-  const navigateSub = (next: GrapeSubView) => {
-    onSubViewChange?.(next);
+  const navigateSub = (next: GrapeSubView, section?: string | null) => {
+    onSubViewChange?.(next, section ?? null);
+  };
+
+  const handleSectionChange = (section: string) => {
+    onSectionChange?.(section);
   };
 
   const openWine = (id: string) => {
     onSelectSpecimen(id);
-    onSubViewChange?.("monographs");
+    onSubViewChange?.("monographs", null);
   };
 
   return (
     <div className="grape-flagship" data-testid="grape-wine-wing">
       <header className="grape-flagship-mast">
-        <div className="grape-mast-top">
-          <button type="button" className="grape-back-btn" onClick={onBackToAtrium}>
-            ← 返回六境总厅
-          </button>
-          <span className="grape-mast-badge">CHAMPAGNE LINEN · BORDEAUX GARNET ARCHIVE</span>
-        </div>
-        <div className="grape-mast-title">
-          <small>TERROIR · WORLD &amp; CHINA WINE PAVILION</small>
-          <h1>风土 · 世界与中国葡萄酒馆</h1>
-          <p>
-            从零搭建清晰红酒框架，看懂十二贵族葡萄、真实酒标、十九座风土产区与三十二款白话精读档案，让选酒、醒酒与中餐配酒不再靠猜。
+        <div className="grape-mast-row">
+          <div className="grape-mast-identity">
+            <span className="grape-mast-seal" aria-hidden="true">
+              葡
+            </span>
+            <span className="grape-mast-badge">TERROIR · WINE PAVILION</span>
+            <h1>风土 · 世界与中国葡萄酒馆</h1>
+          </div>
+          <p className="grape-mast-tagline">
+            十二贵族葡萄 · 真实酒标解码 · 十九座风土产区 · 三十二款白话精读
           </p>
         </div>
       </header>
@@ -104,17 +111,31 @@ export function GrapeWineWingView({
           wines={wines}
           varietalCount={varietals.length}
           regionCount={regions.length}
+          activeSectionId={activeSectionId}
+          onSectionChange={handleSectionChange}
           onNavigateSubView={navigateSub}
           onSelectWine={openWine}
         />
       )}
       {view === "varietals" && (
-        <GrapeVarietalAtlasView varietals={varietals} wines={wines} onSelectWine={openWine} />
+        <GrapeVarietalAtlasView
+          varietals={varietals}
+          wines={wines}
+          selectedVarietalId={selectedZoneId}
+          activeSectionId={activeSectionId}
+          onSectionChange={handleSectionChange}
+          onNavigateSubView={navigateSub}
+          onSelectWine={openWine}
+        />
       )}
       {view === "terroir" && (
         <GrapeTerroirAndClassificationView
           regions={regions}
           wines={wines}
+          selectedRegionId={selectedZoneId}
+          activeSectionId={activeSectionId}
+          onSectionChange={handleSectionChange}
+          onNavigateSubView={navigateSub}
           onSelectWine={openWine}
         />
       )}
@@ -127,7 +148,14 @@ export function GrapeWineWingView({
         />
       )}
       {view === "sommelier" && (
-        <GrapeCraftAndSommelierView items={oakAndGlass} wines={wines} onSelectWine={openWine} />
+        <GrapeCraftAndSommelierView
+          items={oakAndGlass}
+          wines={wines}
+          activeSectionId={activeSectionId}
+          onSectionChange={handleSectionChange}
+          onNavigateSubView={navigateSub}
+          onSelectWine={openWine}
+        />
       )}
     </div>
   );

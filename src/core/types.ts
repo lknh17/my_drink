@@ -146,7 +146,7 @@ export const HALL_META: Record<HallId, HallMetaSpec> = {
     name: "醺典 · 中外酒馆",
     shortName: "中外酒馆",
     englishKicker: "XUNDIAN · SPIRITS, WINE & BREW",
-    aestheticTitle: "一院六境 · 白瓷丹砂与麦芽酒花",
+    aestheticTitle: "一院五境 · 白瓷麦芽与风土微醺",
     accentHex: "#A62121",
     icon: "🥃",
   },
@@ -185,7 +185,6 @@ export type WineWingId =
   | "atrium"
   | "baijiu"
   | "beer"
-  | "huangjiu"
   | "grape"
   | "spirits"
   | "cocktails";
@@ -202,7 +201,6 @@ export type DrinkSearchKind =
   | "baijiu-terroir"
   | "baijiu-vessel"
   | "beer-monograph"
-  | "huangjiu-specimen"
   | "grape-specimen"
   | "spirit-specimen"
   | "cocktail-specimen"
@@ -228,6 +226,7 @@ export interface DrinkRouteTarget {
   specimen?: string;
   wing?: WineWingId;
   wsub?: string;
+  wsec?: string;
   aroma?: string;
   bstyle?: string;
   zone?: string;

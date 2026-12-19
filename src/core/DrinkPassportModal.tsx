@@ -14,7 +14,6 @@ import {
   coffeeBeverageToFootprint,
   coffeeBrandToFootprint,
   grapeWineToFootprint,
-  huangjiuToFootprint,
   teaMonographToFootprint,
   useDrinkFootprints,
   worldSpiritToFootprint,
@@ -129,7 +128,6 @@ export function DrinkPassportModal({
       list.push(
         ...wineBundle.baijiuMonographs.map((m) => baijiuMonographToFootprint(m, getNote(m.id) || undefined)),
         ...wineBundle.beerMonographs.map((m) => beerMonographToFootprint(m, getNote(m.id) || undefined)),
-        ...wineBundle.huangjiuSpecimens.map((m) => huangjiuToFootprint(m, getNote(m.id) || undefined)),
         ...wineBundle.grapeSpecimens.map((m) => grapeWineToFootprint(m, getNote(m.id) || undefined)),
         ...wineBundle.spiritSpecimens.map((m) => worldSpiritToFootprint(m, getNote(m.id) || undefined)),
         ...wineBundle.cocktailSpecimens.map((m) => cocktailToFootprint(m, getNote(m.id) || undefined)),
@@ -160,7 +158,6 @@ export function DrinkPassportModal({
     () => [
       ["baijiu", "国酿·白酒", wineBundle?.baijiuMonographs.filter((x) => tastedIds.has(x.id)).length ?? 0],
       ["beer", "麦律·啤酒", wineBundle?.beerMonographs.filter((x) => tastedIds.has(x.id)).length ?? 0],
-      ["huangjiu", "古越·黄酒", wineBundle?.huangjiuSpecimens.filter((x) => tastedIds.has(x.id)).length ?? 0],
       ["grape", "风土·葡萄", wineBundle?.grapeSpecimens.filter((x) => tastedIds.has(x.id)).length ?? 0],
       ["spirits", "橡木·烈酒", wineBundle?.spiritSpecimens.filter((x) => tastedIds.has(x.id)).length ?? 0],
       ["cocktails", "微醺·调酒", wineBundle?.cocktailSpecimens.filter((x) => tastedIds.has(x.id)).length ?? 0],
@@ -209,14 +206,13 @@ export function DrinkPassportModal({
       if (wineBundle?.beerMonographs.some((x) => x.id === rec.id)) {
         return { hall: "wine", wing: "beer", wsub: "taplist", specimen: rec.id };
       }
-      const wing: WineWingId = wineBundle?.huangjiuSpecimens.some((x) => x.id === rec.id)
-        ? "huangjiu"
-        : wineBundle?.grapeSpecimens.some((x) => x.id === rec.id)
-          ? "grape"
-          : wineBundle?.spiritSpecimens.some((x) => x.id === rec.id)
-            ? "spirits"
-            : "cocktails";
-      return { hall: "wine", wing, specimen: rec.id };
+      if (wineBundle?.grapeSpecimens.some((x) => x.id === rec.id)) {
+        return { hall: "wine", wing: "grape", wsub: "monographs", specimen: rec.id };
+      }
+      if (wineBundle?.spiritSpecimens.some((x) => x.id === rec.id)) {
+        return { hall: "wine", wing: "spirits", wsub: "monographs", specimen: rec.id };
+      }
+      return { hall: "wine", wing: "cocktails", wsub: "menu", specimen: rec.id };
     }
     if (coffeeBundle?.beverages.some((x) => x.id === rec.id)) {
       return { hall: "coffee", csub: "beverages", drink: rec.id };
@@ -317,7 +313,7 @@ export function DrinkPassportModal({
               <div className="zw-stat-card">
                 <span className="zw-stat-label">🥃 暗窖已品佳酿</span>
                 <strong className="zw-stat-value">{countsByHall.wine} 款</strong>
-                <small className="zw-stat-sub">覆盖六大异构酒类文明</small>
+                <small className="zw-stat-sub">覆盖五大异构酒类文明</small>
               </div>
               <div className="zw-stat-card">
                 <span className="zw-stat-label">🏮 白酒十二香型</span>
@@ -326,8 +322,8 @@ export function DrinkPassportModal({
               </div>
               <div className="zw-stat-card">
                 <span className="zw-stat-label">✦ 已涉足酒境</span>
-                <strong className="zw-stat-value">{unlockedWingCount} / 6 境</strong>
-                <small className="zw-stat-sub">白酒 · 啤酒 · 黄酒 · 葡萄 · 烈酒 · 调酒</small>
+                <strong className="zw-stat-value">{unlockedWingCount} / 5 境</strong>
+                <small className="zw-stat-sub">白酒 · 啤酒 · 葡萄 · 烈酒 · 调酒</small>
               </div>
               <div className="zw-stat-card">
                 <span className="zw-stat-label">♡ 待开瓶心愿单</span>
@@ -414,8 +410,8 @@ export function DrinkPassportModal({
                 })}
               </div>
               <div className="zw-passport-sec-head" style={{ marginTop: "1.1rem" }}>
-                <h4>酒之六境品饮统计</h4>
-                <span>六套异构酒类世界的个人探索进度</span>
+                <h4>酒之五境品饮统计</h4>
+                <span>五套异构酒类世界的个人探索进度</span>
               </div>
               <div className="zw-zone-row">
                 {wingStats.map(([wing, label, count]) => (

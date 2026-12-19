@@ -29,10 +29,7 @@ import {
   spiritGlassesAndRituals,
   whiskyRegions,
 } from "./spiritsFullCompendium";
-import {
-  cocktailSpecimens,
-  huangjiuSpecimens,
-} from "./fourCuratedWings";
+import { fullCocktailSpecimens } from "./cocktailCompendium";
 
 export { wineBlueprint } from "../content";
 
@@ -52,7 +49,6 @@ export const wineCompendium: WineCompendiumBundle = {
   beerSrmScale,
   beerGlassware,
   beerMonographs: [...worldBeerMonographs, ...chineseBeerMonographs],
-  huangjiuSpecimens,
   grapeSpecimens: fullGrapeSpecimens,
   grapeVarietals,
   grapeRegions,
@@ -63,5 +59,5 @@ export const wineCompendium: WineCompendiumBundle = {
   spiritCaskTypes,
   spiritGlassesAndRituals,
   whiskyMatrix: WHISKY_CASK_PEAT_MATRIX,
-  cocktailSpecimens,
+  cocktailSpecimens: fullCocktailSpecimens,
 };

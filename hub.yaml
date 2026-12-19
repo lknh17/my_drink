@@ -54,7 +54,7 @@ projects:
 
   - id: my-wine
     name: 醺典 · 中外酒志
-    description: 暗夜酒窖 · 鎏金琥珀 — 国酿白酒十二香型、麦律精酿啤酒、古越黄酒、风土葡萄酒、橡木世界烈酒与微醺鸡尾酒
+    description: 博物石廊 · 一院五境 — 国酿白酒十二香型、麦律精酿啤酒、风土葡萄酒、橡木世界烈酒与微醺鸡尾酒
     icon: "🥃"
     mode: service
     route: /wine/

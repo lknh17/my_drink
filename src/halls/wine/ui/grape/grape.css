@@ -72,78 +72,86 @@
 }
 
 /* ==========================================================================
-   Masthead & 5-Volume Sticky Navigation
+   Compact Single-Row Masthead & 5-Volume Sticky Navigation
    ========================================================================== */
 .grape-flagship-mast {
   position: relative;
-  overflow: hidden;
-  padding: clamp(20px, 2.8vw, 34px) clamp(18px, 3.5vw, 40px) clamp(24px, 3.2vw, 38px);
+  padding: 10px clamp(16px, 3vw, 34px);
   border-bottom: 1px solid var(--border);
-  background:
-    linear-gradient(135deg, rgba(255, 253, 251, 0.94) 0%, rgba(244, 236, 230, 0.85) 100%);
+  border-top: 2px solid var(--burgundy);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 253, 251, 0.96) 0%,
+    rgba(247, 239, 233, 0.92) 100%
+  );
 }
 
-.grape-flagship-mast::after {
-  content: "VIN";
-  position: absolute;
-  right: 4%;
-  top: -8%;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(86px, 13vw, 170px);
-  font-weight: 700;
-  color: rgba(123, 30, 50, 0.045);
-  letter-spacing: -0.05em;
-  pointer-events: none;
-}
-
-.grape-mast-top {
-  position: relative;
-  z-index: 1;
+.grape-mast-row {
   max-width: 1280px;
-  margin: 0 auto 14px;
+  min-height: 34px;
+  margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px 18px;
   flex-wrap: wrap;
 }
 
-.grape-back-btn {
-  display: inline-flex;
+.grape-mast-identity {
+  display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 7px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--border-strong);
-  background: var(--card);
-  color: var(--burgundy);
-  font-size: 0.82rem;
-  font-weight: 600;
+  gap: 10px;
+  min-width: 0;
+  flex-wrap: wrap;
 }
 
-.grape-back-btn:hover {
-  border-color: var(--burgundy);
-  background: var(--burgundy-soft);
+.grape-mast-seal {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: var(--burgundy);
+  color: #FFFDFB;
+  font-family: "Noto Serif SC", Georgia, serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(123, 30, 50, 0.22);
+  flex-shrink: 0;
 }
 
 .grape-mast-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(123, 30, 50, 0.25);
+  background: var(--burgundy-soft);
+  color: var(--burgundy);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.65rem;
+  font-weight: 700;
   letter-spacing: 0.14em;
+  white-space: nowrap;
+}
+
+.grape-mast-identity h1 {
+  margin: 0;
+  font-size: clamp(1.12rem, 1.8vw, 1.38rem);
+  line-height: 1.2;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+
+.grape-mast-tagline {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
   color: var(--ink-muted);
+  white-space: nowrap;
 }
 
-.grape-mast-title {
-  position: relative;
-  z-index: 1;
-  max-width: 900px;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.grape-mast-title small,
 .grape-volume-head small,
-.grape-subhead small,
 .grape-matched-cellar header small {
   display: inline-block;
   color: var(--gold);
@@ -153,30 +161,15 @@
   font-family: var(--font-mono);
 }
 
-.grape-mast-title h1 {
-  font-size: clamp(28px, 3.8vw, 44px);
-  margin: 6px 0 8px;
-  color: var(--ink);
-  letter-spacing: 0.02em;
-}
-
-.grape-mast-title p {
-  font-size: 0.96rem;
-  line-height: 1.72;
-  color: var(--ink-secondary);
-  max-width: 720px;
-  margin: 0 auto;
-}
-
 .grape-volume-nav {
   position: sticky;
-  top: 105px;
-  z-index: 32;
+  top: var(--wine-sticky-nav-top, 105px);
+  z-index: 28;
   display: flex;
   justify-content: center;
-  gap: 6px;
-  padding: 8px 14px;
-  background: rgba(251, 247, 242, 0.94);
+  gap: 5px;
+  padding: 6px 14px;
+  background: rgba(251, 247, 242, 0.95);
   border-bottom: 1px solid var(--border);
   backdrop-filter: blur(12px);
 }
@@ -184,9 +177,9 @@
 .grape-volume-nav button {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  padding: 9px 15px;
-  border-radius: 10px;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 9px;
   border: 1px solid transparent;
   background: transparent;
   color: var(--ink-secondary);
@@ -194,7 +187,7 @@
   white-space: nowrap;
 }
 
-.grape-volume-nav button:hover {
+.grape-volume-nav button:not(.on):hover {
   background: var(--card);
   border-color: var(--border);
   color: var(--ink);
@@ -204,44 +197,45 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 34px;
-  height: 26px;
-  padding: 0 7px;
-  border-radius: 6px;
+  min-width: 30px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 5px;
   background: var(--surface);
   color: var(--burgundy);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.69rem;
   font-weight: 700;
 }
 
 .grape-volume-nav span strong {
   display: block;
   font-family: "Noto Serif SC", Georgia, serif;
-  font-size: 0.92rem;
-  line-height: 1.25;
+  font-size: 0.88rem;
+  line-height: 1.2;
 }
 
 .grape-volume-nav span small {
   display: block;
-  font-size: 0.72rem;
+  font-size: 0.69rem;
   color: var(--ink-muted);
   margin-top: 1px;
 }
 
-.grape-volume-nav .on {
+.grape-volume-nav button.on,
+.grape-volume-nav button.on:hover {
   background: var(--burgundy);
   border-color: var(--burgundy);
   color: #FFFDFB;
-  box-shadow: 0 6px 18px rgba(123, 30, 50, 0.22);
+  box-shadow: 0 4px 14px rgba(123, 30, 50, 0.2);
 }
 
-.grape-volume-nav .on b {
+.grape-volume-nav button.on b {
   background: rgba(255, 253, 251, 0.18);
   color: #FFFDFB;
 }
 
-.grape-volume-nav .on span small {
+.grape-volume-nav button.on span small {
   color: rgba(255, 253, 251, 0.82);
 }
 
@@ -251,7 +245,17 @@
 .grape-volume {
   max-width: 1280px;
   margin: 0 auto;
-  padding: clamp(22px, 3vw, 36px) clamp(16px, 3vw, 34px) 72px;
+  padding: clamp(16px, 2.2vw, 24px) clamp(16px, 3vw, 34px) 58px;
+}
+
+.grape-flagship .wine-stage-shell {
+  scroll-margin-top: var(--wine-stage-scroll-margin, 168px);
+}
+
+.grape-stage-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
 .grape-volume-head {
@@ -291,55 +295,10 @@
   max-width: 48ch;
 }
 
-.grape-subhead {
-  margin: 42px 0 18px;
-  border-bottom: 2px solid var(--border);
-  padding-bottom: 10px;
-}
-
-.grape-subhead h3,
 .grape-matched-cellar h3 {
   font-size: clamp(21px, 2.5vw, 28px);
   margin: 5px 0 0;
   color: var(--ink);
-}
-
-.grape-btn-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 11px 20px;
-  border-radius: 999px;
-  background: var(--burgundy);
-  border: 1px solid var(--burgundy);
-  color: #FFFDFB;
-  font-size: 0.9rem;
-  font-weight: 600;
-  box-shadow: 0 6px 18px rgba(123, 30, 50, 0.22);
-}
-
-.grape-btn-primary:hover {
-  background: var(--burgundy-deep);
-  transform: translateY(-1px);
-}
-
-.grape-btn-ghost {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 11px 18px;
-  border-radius: 999px;
-  background: var(--card);
-  border: 1px solid var(--border-strong);
-  color: var(--ink);
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-
-.grape-btn-ghost:hover {
-  border-color: var(--burgundy);
-  color: var(--burgundy);
-  background: var(--card-warm);
 }
 
 .grape-inline-link {
@@ -368,132 +327,86 @@
 }
 
 /* ==========================================================================
-   Volume 0: Beginner Guide View
+   Volume 0: Beginner Guide View (Sectioned Stage + Compact Intro Strip)
    ========================================================================== */
-.grape-guide-volume {
+.grape-guide-intro-strip {
   display: flex;
-  flex-direction: column;
-  gap: 36px;
-}
-
-.grape-guide-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.95fr);
-  gap: 22px;
-  align-items: stretch;
-}
-
-.grape-guide-hero-copy {
-  background: var(--card);
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  border-radius: 14px;
   border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: clamp(22px, 3vw, 34px);
+  border-left: 4px solid var(--burgundy);
+  background: linear-gradient(145deg, #FFFFFF 0%, #FBF5F0 100%);
   box-shadow: var(--shadow-sm);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
 }
 
-.grape-guide-hero-copy h2 {
-  font-size: clamp(24px, 3vw, 34px);
-  margin: 8px 0 12px;
-  line-height: 1.28;
+.grape-guide-intro-copy {
+  flex: 1 1 360px;
+  min-width: 0;
 }
 
-.grape-guide-hero-copy p {
-  font-size: 0.96rem;
-  line-height: 1.82;
+.grape-guide-intro-copy p {
+  margin: 4px 0 0;
+  font-size: 0.88rem;
+  line-height: 1.66;
   color: var(--ink-secondary);
 }
 
-.grape-guide-hero-copy strong {
+.grape-guide-intro-copy strong {
   color: var(--burgundy);
 }
 
-.grape-hero-actions {
+.grape-quick-jump-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 20px;
+  gap: 7px;
+  align-items: center;
 }
 
-.grape-step-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 18px;
-  padding-top: 16px;
-  border-top: 1px dashed var(--border);
-}
-
-.grape-step-pills span {
-  font-size: 0.78rem;
-  font-weight: 600;
-  padding: 4px 11px;
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--ink-secondary);
-}
-
-.grape-hero-ledger {
-  background: linear-gradient(155deg, #FFFDFB 0%, #F7EFE9 100%);
-  border: 1px solid var(--border-strong);
-  border-top: 4px solid var(--burgundy);
-  border-radius: 18px;
-  padding: clamp(18px, 2.4vw, 26px);
-  box-shadow: var(--shadow-sm);
-}
-
-.grape-hero-ledger h3 {
-  font-size: 1.25rem;
-  margin: 6px 0 14px;
-}
-
-.grape-hero-ledger ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 10px;
-}
-
-.grape-hero-ledger li {
-  display: grid;
-  grid-template-columns: 44px 1fr;
-  gap: 10px;
-  align-items: start;
-  padding-top: 9px;
-  border-top: 1px solid var(--border);
-}
-
-.grape-hero-ledger li:first-child {
-  padding-top: 0;
-  border-top: 0;
-}
-
-.grape-hero-ledger b {
+.grape-quick-jump-pills button {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  height: 24px;
-  border-radius: 6px;
-  background: var(--burgundy-soft);
-  color: var(--burgundy);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-}
-
-.grape-hero-ledger strong {
-  display: block;
-  font-size: 0.88rem;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--card);
   color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease,
+    transform 0.14s ease;
 }
 
-.grape-hero-ledger span {
-  display: block;
-  font-size: 0.78rem;
+.grape-quick-jump-pills button b {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--burgundy);
+}
+
+.grape-quick-jump-pills button small {
+  font-size: 0.72rem;
+  font-weight: 500;
   color: var(--ink-muted);
-  margin-top: 2px;
+}
+
+.grape-quick-jump-pills button:hover {
+  border-color: var(--burgundy);
+  background: var(--burgundy);
+  color: #FFFDFB;
+  transform: translateY(-1px);
+}
+
+.grape-quick-jump-pills button:hover b,
+.grape-quick-jump-pills button:hover small {
+  color: rgba(255, 253, 251, 0.9);
 }
 
 /* Base Styles Interactive Selector */
@@ -1086,81 +999,6 @@
   margin-top: auto;
 }
 
-/* 4-Chapter Roadmap */
-.grape-roadmap-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.grape-roadmap-card {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 20px;
-  border-radius: 16px;
-  border: 1px solid var(--border);
-  background: var(--card);
-  text-align: left;
-  box-shadow: var(--shadow-sm);
-}
-
-.grape-roadmap-card:hover {
-  border-color: var(--burgundy);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
-}
-
-.grape-roadmap-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  width: 100%;
-}
-
-.grape-roadmap-top b {
-  padding: 3px 9px;
-  border-radius: 6px;
-  background: var(--burgundy-soft);
-  color: var(--burgundy);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-}
-
-.grape-roadmap-top small {
-  font-size: 0.74rem;
-  color: var(--ink-muted);
-}
-
-.grape-roadmap-card h4 {
-  font-size: 1.18rem;
-}
-
-.grape-roadmap-card p {
-  font-size: 0.84rem;
-  line-height: 1.65;
-  color: var(--ink-secondary);
-}
-
-.grape-roadmap-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.grape-roadmap-tags span {
-  font-size: 0.73rem;
-  padding: 3px 8px;
-  border-radius: 6px;
-  background: var(--surface);
-  color: var(--ink-secondary);
-}
-
-.grape-roadmap-card .grape-inline-link {
-  margin-top: auto;
-}
-
 /* ==========================================================================
    Volume 1: Varietal Ladder + 2D Scatter Matrix
    ========================================================================== */
@@ -1182,8 +1020,8 @@
   font-weight: 600;
 }
 
-.grape-segment button:hover,
-.grape-mini-tabs button:hover {
+.grape-segment button:not(.on):hover,
+.grape-mini-tabs button:not(.on):hover {
   border-color: var(--burgundy);
   color: var(--burgundy);
 }
@@ -1196,7 +1034,7 @@
 }
 
 .grape-ladder-panel {
-  margin-top: 16px;
+  margin-top: 0;
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 16px;
@@ -1296,11 +1134,45 @@
   margin-top: 3px;
 }
 
+.grape-varietal-focus-grid {
+  display: grid;
+  grid-template-columns: minmax(320px, 0.95fr) minmax(0, 1.15fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.grape-varietal-focus-grid .grape-matched-cellar {
+  margin-top: 0;
+  background: var(--card-warm);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.grape-varietal-focus-grid .grape-matched-cellar header h3 {
+  font-size: clamp(19px, 2vw, 24px);
+}
+
+.grape-varietal-focus-grid .grape-matched-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.grape-varietal-focus-grid .grape-shopping-guide-card {
+  margin-top: 12px;
+}
+
+.grape-varietal-focus-grid .grape-shopping-cols {
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
 .grape-scatter-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr);
   gap: 18px;
-  margin-top: 18px;
+  margin-top: 0;
   align-items: start;
 }
 
@@ -1687,57 +1559,57 @@
 /* ==========================================================================
    Volume 2: Terroir, Interactive Label Decoder & Maps
    ========================================================================== */
-.grape-system-tabs {
+.grape-world-compare-strip {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
 }
 
-.grape-system-tabs button {
-  padding: 16px 18px;
-  border-radius: 14px;
-  text-align: left;
-  border: 1px solid var(--border);
+.grape-world-compare-card {
   background: var(--card);
-  color: var(--ink);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--burgundy);
+  border-radius: 14px;
+  padding: 15px 18px;
   box-shadow: var(--shadow-sm);
 }
 
-.grape-system-tabs button:hover {
-  border-color: var(--vine);
+.grape-world-compare-card.is-new {
+  border-top-color: var(--vine);
 }
 
-.grape-system-tabs b,
-.grape-system-tabs span {
-  display: block;
+.grape-world-compare-card header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
 }
 
-.grape-system-tabs b {
+.grape-world-compare-card header strong {
   font-family: "Noto Serif SC", Georgia, serif;
-  font-size: 1.02rem;
+  font-size: 1rem;
+  color: var(--ink);
 }
 
-.grape-system-tabs span {
-  margin-top: 5px;
-  font-size: 0.78rem;
+.grape-world-compare-card header span {
   font-family: var(--font-mono);
-  color: var(--ink-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--gold);
 }
 
-.grape-system-tabs .on {
-  background: var(--vine);
-  border-color: var(--vine);
-  color: #FFFDFB;
-  box-shadow: 0 8px 20px rgba(74, 101, 66, 0.22);
-}
-
-.grape-system-tabs .on span {
-  color: rgba(255, 253, 251, 0.84);
+.grape-world-compare-card p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.68;
+  color: var(--ink-secondary);
 }
 
 .grape-classification-note {
-  margin: 14px 0 28px;
-  padding: 20px 22px;
+  margin: 0;
+  padding: 18px 22px;
   border-radius: 14px;
   border: 1px solid var(--border);
   border-left: 5px solid var(--gold);
@@ -1766,11 +1638,52 @@
 
 /* Interactive Wine Label Decoder */
 .grape-label-decoder {
-  margin: 26px 0 34px;
+  margin: 0;
   background: var(--surface);
   border: 1px solid var(--border-strong);
   border-radius: 20px;
   padding: clamp(18px, 2.8vw, 28px);
+}
+
+.grape-decoder-system-callout {
+  margin-top: 18px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--gold);
+  background: var(--card);
+}
+
+.grape-decoder-system-head {
+  display: flex;
+  align-items: center;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.grape-decoder-system-head strong {
+  font-family: "Noto Serif SC", Georgia, serif;
+  font-size: 0.94rem;
+  color: var(--ink);
+}
+
+.grape-decoder-system-head em {
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--gold-soft);
+  color: #7E5B21;
+}
+
+.grape-decoder-system-callout p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.72;
+  color: var(--ink-secondary);
 }
 
 .grape-decoder-head {
@@ -2062,7 +1975,7 @@
 }
 
 .grape-terroir-volume .zw-world-belt-map {
-  margin: 22px 0;
+  margin: 0;
 }
 
 .grape-region-readout {
@@ -2141,7 +2054,7 @@
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 16px;
-  margin-top: 18px;
+  margin-top: 0;
 }
 
 .grape-china-regions article {
@@ -2214,7 +2127,7 @@
 
 .grape-cellar-index {
   position: sticky;
-  top: 170px;
+  top: 160px;
   align-self: start;
   background: var(--surface);
   color: var(--ink);
@@ -2690,7 +2603,7 @@
    Volume 4: Craft, Practical Sommelier Handbook, Oak Lab & Crystal Cabinet
    ========================================================================== */
 .grape-craft-volume .zw-craft-deck {
-  margin-bottom: 36px;
+  margin-bottom: 0;
 }
 
 .grape-temp-grid {
@@ -2986,7 +2899,7 @@
   color: var(--ink-secondary);
 }
 
-.grape-glass-cabinet > nav button:hover {
+.grape-glass-cabinet > nav button:not(.on):hover {
   border-color: var(--burgundy);
   color: var(--burgundy);
 }
@@ -3330,9 +3243,13 @@
    Responsive Breakpoints
    ========================================================================== */
 @media (max-width: 1020px) {
-  .grape-guide-hero,
+  .grape-mast-tagline {
+    white-space: normal;
+  }
+
   .grape-myths-shell,
   .grape-decoder-stage,
+  .grape-varietal-focus-grid,
   .grape-scatter-layout,
   .grape-cellar-reader,
   .grape-oak-lab > article,
@@ -3345,8 +3262,7 @@
   }
 
   .grape-sugar-grid,
-  .grape-temp-grid,
-  .grape-roadmap-grid {
+  .grape-temp-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -3380,7 +3296,7 @@
   .grape-style-detail,
   .grape-style-body dl,
   .grape-shopping-cols,
-  .grape-system-tabs,
+  .grape-world-compare-strip,
   .grape-region-readout,
   .grape-folio-hero,
   .grape-practical-tips,
@@ -3397,12 +3313,12 @@
   .grape-style-tabs,
   .grape-sugar-grid,
   .grape-temp-grid,
-  .grape-roadmap-grid,
   .grape-china-regions,
   .grape-service-grid,
   .grape-pairings,
   .grape-3sec-grid,
-  .grape-matched-grid {
+  .grape-matched-grid,
+  .grape-varietal-focus-grid .grape-matched-grid {
     grid-template-columns: 1fr;
   }
 

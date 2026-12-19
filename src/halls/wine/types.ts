@@ -6,7 +6,6 @@ export type WinePillarId = "fermented" | "distilled" | "cocktails";
 
 export type WineSubCategoryId =
   | "baijiu"
-  | "huangjiu"
   | "grape-wine"
   | "whisky"
   | "brandy-rum-gin"
@@ -126,14 +125,14 @@ export interface WineWingMetaSpec {
 
 export const WINE_WING_META: Record<WineWingId, WineWingMetaSpec> = {
   atrium: {
-    name: "博物石廊 · 一院六境总厅",
-    shortName: "六境总厅",
+    name: "博物石廊 · 一院五境总厅",
+    shortName: "五境总厅",
     sealChar: "醺",
-    aestheticLabel: "暖白石灰石 · 博物铜金 · 六境六风",
+    aestheticLabel: "暖白石灰石 · 博物铜金 · 五境五风",
     accentHex: "#9A6B2F",
     bgHex: "#F6F3EC",
     isDarkTheme: false,
-    countHint: "六境总谱",
+    countHint: "五境总谱",
   },
   baijiu: {
     name: "国酿 · 中国白酒馆",
@@ -154,16 +153,6 @@ export const WINE_WING_META: Record<WineWingId, WineWingMetaSpec> = {
     bgHex: "#FBF6EA",
     isDarkTheme: false,
     countHint: "32 款酒头",
-  },
-  huangjiu: {
-    name: "古越 · 黄酒与东方米酒馆",
-    shortName: "黄酒米酒",
-    sealChar: "越",
-    aestheticLabel: "江南竹宣 · 泥封陶赭 · 冬酿琥珀",
-    accentHex: "#944329",
-    bgHex: "#F4F0E6",
-    isDarkTheme: false,
-    countHint: "8 款典藏",
   },
   grape: {
     name: "风土 · 世界与中国葡萄酒馆",
@@ -193,7 +182,7 @@ export const WINE_WING_META: Record<WineWingId, WineWingMetaSpec> = {
     accentHex: "#155E58",
     bgHex: "#F2F7F5",
     isDarkTheme: false,
-    countHint: "8 款配方",
+    countHint: "24 款配方",
   },
 };
 
@@ -428,36 +417,6 @@ export interface BeerMonograph {
   photoUrl?: string;
 }
 
-export type HuangjiuSugarType =
-  | "dry-yuanhong"
-  | "semi-dry-jiafan"
-  | "semi-sweet-shanniang"
-  | "sweet-xiangxue"
-  | "sake-makgeolli";
-
-export interface HuangjiuSpecimen {
-  id: string;
-  title: string;
-  sugarType: HuangjiuSugarType;
-  sugarLabel: string;
-  totalSugarGPerL: number;
-  originLabel: string;
-  province?: ProvinceId;
-  riceAndWater: string;
-  quAndStarter: string;
-  agingYears: string;
-  abv: string;
-  liquorColorHex: string;
-  aminoAcidUmamiNote: string;
-  warmingAndServing: string;
-  foodPairings: string[];
-  tagline: string;
-  essay: string;
-  wiki?: string;
-  query?: string;
-  photoUrl?: string;
-}
-
 export type GrapeWineStyleType = "red" | "white" | "sparkling" | "sweet-fortified";
 
 export type GrapeSubView = "guide" | "varietals" | "terroir" | "monographs" | "sommelier";
@@ -576,6 +535,7 @@ export type WorldSpiritCategory =
   | "vodka";
 
 export type SpiritsSubView =
+  | "guide"
   | "genealogy"
   | "whisky-cask"
   | "monographs"
@@ -668,6 +628,32 @@ export interface WorldSpiritSpecimen {
   photoUrl?: string;
 }
 
+export type CocktailSubView = "guide" | "formulas" | "matrix" | "menu" | "craft";
+
+export type CocktailFormulaFamily =
+  | "old-fashioned"
+  | "martini-bitter"
+  | "sour-citrus"
+  | "highball-fizz"
+  | "spritz-aperitivo"
+  | "coffee-tiki-eastern";
+
+export type CocktailBaseSpirit =
+  | "gin"
+  | "whisky"
+  | "rum"
+  | "tequila"
+  | "vodka"
+  | "brandy-baijiu-aperitif";
+
+export type CocktailGlassKind =
+  | "rocks"
+  | "martini"
+  | "coupe"
+  | "highball"
+  | "margarita"
+  | "spritz-wine";
+
 export type CocktailMethod = "stirred" | "shaken" | "built";
 
 export interface CocktailIngredientPart {
@@ -700,6 +686,14 @@ export interface CocktailRecipeSpecimen {
   preparationSteps: string[];
   tagline: string;
   essay: string;
+  formulaFamily?: CocktailFormulaFamily;
+  baseSpirit?: CocktailBaseSpirit;
+  beginnerTier?: "easy" | "classic" | "advanced";
+  abvNum?: number;
+  glassKind?: CocktailGlassKind;
+  hasLocalPhoto?: boolean;
+  servingScene?: string;
+  howToOrderTip?: string;
   wiki?: string;
   query?: string;
   photoUrl?: string;
@@ -717,7 +711,6 @@ export interface WineCompendiumBundle {
   beerSrmScale: BeerSrmSwatch[];
   beerGlassware: BeerGlassSpec[];
   beerMonographs: BeerMonograph[];
-  huangjiuSpecimens: HuangjiuSpecimen[];
   grapeSpecimens: GrapeWineSpecimen[];
   grapeVarietals?: GrapeVarietalMeta[];
   grapeRegions?: GrapeWineRegionSpec[];
@@ -729,4 +722,16 @@ export interface WineCompendiumBundle {
   spiritGlassesAndRituals?: SpiritGlassAndRitualItem[];
   whiskyMatrix: WhiskyCaskPeatPoint[];
   cocktailSpecimens: CocktailRecipeSpecimen[];
+}
+
+export interface CuratedWingProps {
+  bundle: WineCompendiumBundle;
+  selectedSpecimenId: string | null;
+  selectedZoneId?: string | null;
+  activeSubView?: string | null;
+  activeSectionId?: string | null;
+  onSectionChange?: (section: string | null) => void;
+  onSubViewChange?: (sub: string | null, section?: string | null) => void;
+  onSelectSpecimen: (id: string | null) => void;
+  onBackToAtrium: () => void;
 }

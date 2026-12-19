@@ -41,7 +41,7 @@ const ALL_FILTERS = [
   ["tea", "中华茶志"],
   ["baijiu", "国酿·白酒"],
   ["beer", "麦律·啤酒"],
-  ["curated", "黄酒/葡萄/烈酒/调酒"],
+  ["curated", "葡萄/烈酒/调酒"],
   ["coffee", "精品咖啡"],
   ["craft", "制作工序实拍"],
   ["warning", "待复核/低分预警"],
@@ -58,7 +58,7 @@ const SCOPED_FILTERS: Record<DrinkDomainHallId, Array<[string, string]>> = {
     ["all", "酒志全部"],
     ["baijiu", "国酿·白酒"],
     ["beer", "麦律·啤酒"],
-    ["curated", "黄酒/葡萄/烈酒/调酒"],
+    ["curated", "葡萄/烈酒/调酒"],
     ["craft", "酿造蒸馏工序实拍"],
     ["warning", "待复核/低分预警"],
   ],
@@ -78,7 +78,6 @@ function hallForEntry(entry: LedgerEntry): DrinkDomainHallId | "other" {
   if (
     kind.startsWith("baijiu") ||
     kind.startsWith("beer") ||
-    kind.startsWith("huangjiu") ||
     kind.startsWith("grape") ||
     kind.startsWith("spirit") ||
     kind.startsWith("cocktail")
@@ -95,7 +94,6 @@ function groupFor(entry: LedgerEntry) {
   if (kind.startsWith("beer")) return "beer";
   if (
     [
-      "huangjiu-specimen",
       "grape-specimen",
       "grape-region",
       "grape-oak-glass",
@@ -118,7 +116,7 @@ function routeFor(entry: LedgerEntry): DrinkRouteTarget {
   if (kind === "teaware") return { hall: "tea", sub: "teaware", ware: entry.id };
   if (kind === "baijiu-monograph") return { hall: "wine", wing: "baijiu", wsub: "monographs", specimen: entry.id };
   if (kind === "baijiu-zone") return { hall: "wine", wing: "baijiu", wsub: "terroir", zone: entry.id };
-  if (kind === "baijiu-vessel") return { hall: "wine", wing: "baijiu", wsub: "vessels", specimen: entry.id };
+  if (kind === "baijiu-vessel") return { hall: "wine", wing: "baijiu", wsub: "vessels", wsec: "cabinet", specimen: entry.id };
   if (kind === "beer-monograph") return { hall: "wine", wing: "beer", wsub: "taplist", specimen: entry.id };
   if (kind === "coffee-specimen" || kind === "coffee-bean") {
     return { hall: "coffee", csub: "beans-origins", specimen: entry.id };
@@ -129,23 +127,28 @@ function routeFor(entry: LedgerEntry): DrinkRouteTarget {
   if (kind === "coffee-equipment") return { hall: "coffee", csub: "espresso-craft", gear: entry.id };
   if (kind === "coffee-brand") return { hall: "coffee", csub: "brands", brand: entry.id };
   if (kind === "coffee-ecology") return { hall: "coffee", csub: "brands" };
-  if (kind === "grape-region") return { hall: "wine", wing: "grape", wsub: "terroir" };
-  if (kind === "grape-oak-glass") return { hall: "wine", wing: "grape", wsub: "sommelier" };
-  if (kind === "spirit-glass-ritual") return { hall: "wine", wing: "spirits", wsub: "distill-ritual" };
+  if (kind === "grape-region") return { hall: "wine", wing: "grape", wsub: "terroir", wsec: "china-terroir", zone: entry.id };
+  if (kind === "grape-oak-glass") {
+    const isOak = ["allier-troncais-oak", "american-white-oak", "slavonian-botti", "toast-lab"].includes(entry.id);
+    return { hall: "wine", wing: "grape", wsub: "sommelier", wsec: isOak ? "oak" : "stemware" };
+  }
+  if (kind === "spirit-glass-ritual") return { hall: "wine", wing: "spirits", wsub: "distill-ritual", wsec: "glassware" };
   if (kind === "craft-step") {
     if (entry.hall === "tea") return { hall: "tea", sub: "spectrum" };
     if (entry.hall === "coffee") return { hall: "coffee", csub: "beans-origins" };
-    if (entry.id.includes("baijiu")) return { hall: "wine", wing: "baijiu", wsub: "craft" };
-    if (entry.id.includes("beer")) return { hall: "wine", wing: "beer", wsub: "craft" };
+    if (entry.id.includes("baijiu")) return { hall: "wine", wing: "baijiu", wsub: "craft", wsec: "steps" };
+    if (entry.id.includes("beer")) return { hall: "wine", wing: "beer", wsub: "craft", wsec: "brewing" };
+    if (entry.id.includes("grape")) return { hall: "wine", wing: "grape", wsub: "sommelier", wsec: "vinification" };
+    if (entry.id.includes("spirits")) return { hall: "wine", wing: "spirits", wsub: "distill-ritual", wsec: "distillation" };
+    if (entry.id.includes("cocktail")) return { hall: "wine", wing: "cocktails", wsub: "craft", wsec: "thermodynamics" };
   }
-  const wing = kind.startsWith("huangjiu")
-    ? "huangjiu"
-    : kind.startsWith("grape")
-      ? "grape"
-      : kind.startsWith("spirit")
-        ? "spirits"
-        : "cocktails";
-  return { hall: "wine", wing, specimen: entry.id };
+  if (kind.startsWith("grape")) {
+    return { hall: "wine", wing: "grape", wsub: "monographs", specimen: entry.id };
+  }
+  if (kind.startsWith("spirit")) {
+    return { hall: "wine", wing: "spirits", wsub: "monographs", specimen: entry.id };
+  }
+  return { hall: "wine", wing: "cocktails", wsub: "menu", specimen: entry.id };
 }
 
 export function PhotoCalibrationModal({ open, onClose, onNavigate, scopedHall }: Props) {

@@ -1,79 +1,18 @@
 import type {
   CocktailRecipeSpecimen,
   GrapeWineSpecimen,
-  HuangjiuSpecimen,
   WorldSpiritSpecimen,
 } from "../types";
 
-type MediaFields = "wiki" | "query" | "photoUrl";
 const withMedia = <T extends { id: string; title: string }>(
   entry: T,
   topic: string,
-): T & Required<Pick<HuangjiuSpecimen, MediaFields>> => ({
+): T & { wiki: string; query: string; photoUrl: string } => ({
   ...entry,
   wiki: `https://zh.wikipedia.org/wiki/Special:Search?search=${encodeURIComponent(entry.title)}`,
   query: `${entry.title} ${topic} 实物`,
   photoUrl: `/photos/${entry.id}.jpg`,
 });
-
-export const huangjiuSpecimens: HuangjiuSpecimen[] = [
-  withMedia({
-    id: "guyuelongshan-yuanhong", title: "绍兴古越龙山元红干型黄酒", sugarType: "dry-yuanhong" as const, sugarLabel: "干型元红 · 总糖 ≤15g/L", totalSugarGPerL: 12, originLabel: "中国 · 浙江绍兴鉴湖", province: "zj" as const,
-    riceAndWater: "精白糯米、鉴湖水；淋饭酒母入缸", quAndStarter: "麦曲与绍兴酒药双边发酵", agingYears: "陶坛陈藏 3 年", abv: "15% vol", liquorColorHex: "#B86B25",
-    aminoAcidUmamiNote: "糖低而氨基酸鲜味清晰，带谷物、坚果与轻微氧化香。", warmingAndServing: "12–16℃净饮；冬日可隔水温至 38℃，避免煮沸。", foodPairings: ["醉蟹", "盐水鸭", "笋干烧肉"],
-    tagline: "元红是绍兴黄酒的干型基准，清瘦里藏着米曲鲜味。",
-    essay: "元红因旧时坛壁涂朱而得名，是绍兴黄酒四大谱系中最干的一支。精白糯米经浸米、蒸饭，以麦曲和酒药完成糖化发酵并行的“双边发酵”，鉴湖水令口感柔净。较低残糖让谷物、麦曲、坚果和氨基酸鲜味清晰，陶坛微氧陈藏再添淡淡焦糖与氧化香。它不靠甜度讨巧，反而最适合观察绍兴酒的骨架；微温配醉蟹、笋干或咸鲜菜肴，鲜味会被彼此放大。",
-  }, "黄酒"),
-  withMedia({
-    id: "kuaijishan-20-jiafan", title: "会稽山廿年陈花雕加饭酒", sugarType: "semi-dry-jiafan" as const, sugarLabel: "半干加饭 · 总糖 15–40g/L", totalSugarGPerL: 28, originLabel: "中国 · 浙江绍兴", province: "zj" as const,
-    riceAndWater: "加量精白糯米与鉴湖水", quAndStarter: "传统麦曲、酒药与淋饭酒母", agingYears: "陶坛陈藏 20 年", abv: "15.5% vol", liquorColorHex: "#8F4A20",
-    aminoAcidUmamiNote: "氨基酸鲜甜浓郁，陈年后显核桃、枣干与酱香。", warmingAndServing: "14–18℃小杯慢饮；温饮不超过 40℃。", foodPairings: ["大闸蟹", "东坡肉", "霉干菜扣肉"],
-    tagline: "加饭加出丰厚酒体，二十年坛陈磨成温润花雕。",
-    essay: "加饭酒在发酵时提高糯米投料，相对减少水量，因此麦汁更浓、酒体更厚，是花雕陈年的理想底酒。二十年陶坛微氧交换让鲜亮米甜转为枣干、核桃、焦糖和轻微酱陈，酒精边缘也被岁月磨圆；半干残糖与丰富氨基酸共同构成咸鲜、甘润的长尾。花雕原是坛身彩绘的礼俗称谓，后来成为陈年加饭酒的常见名片。佐大闸蟹可暖其寒凉，配东坡肉又能承接酱脂。",
-  }, "黄酒"),
-  withMedia({
-    id: "tapai-shanniang", title: "绍兴塔牌本酒善酿半甜黄酒", sugarType: "semi-sweet-shanniang" as const, sugarLabel: "半甜善酿 · 总糖 40–100g/L", totalSugarGPerL: 68, originLabel: "中国 · 浙江绍兴", province: "zj" as const,
-    riceAndWater: "糯米与部分陈年元红酒代水", quAndStarter: "麦曲、酒药；以酒抑制后段发酵", agingYears: "陶坛陈藏 5 年", abv: "14% vol", liquorColorHex: "#A95721",
-    aminoAcidUmamiNote: "甜润中保留曲香鲜味，呈桂圆、蜂蜜与熟谷物。", warmingAndServing: "10–14℃净饮或微温，甜度高不宜过热。", foodPairings: ["糟鸡", "桂花鸭", "蓝纹奶酪"],
-    tagline: "以陈酒代水再酿，善酿把甜润与绍兴陈香叠在一起。",
-    essay: "善酿的关键是“以酒代水”：在糯米发酵体系中加入已成的元红酒，提高初始酒精度，酵母较早受抑，于是保留更多糖分。结果不是简单糖水感，而是蜂蜜、桂圆、熟米与麦曲鲜味并行，陈酒又提前带入氧化坚果气息。塔牌遵循传统冬酿节律，低温缓发有助于香气细密。半甜酒适合略凉饮，能保持甜酸边界；与糟鸡、桂花鸭或咸鲜奶酪搭配，甜度会转化为包裹感而非负担。",
-  }, "黄酒"),
-  withMedia({
-    id: "shaoxing-xiangxue-3", title: "绍兴香雪三年陈甜型黄酒", sugarType: "sweet-xiangxue" as const, sugarLabel: "甜型香雪 · 总糖 >100g/L", totalSugarGPerL: 180, originLabel: "中国 · 浙江绍兴", province: "zj" as const,
-    riceAndWater: "糯米、鉴湖水与成品糟烧", quAndStarter: "麦曲糖化，以糟烧酒抑制发酵", agingYears: "陶坛陈藏 3 年", abv: "20% vol", liquorColorHex: "#9B4B1D",
-    aminoAcidUmamiNote: "糖分丰沛，伴桂圆、蜜枣、焦糖与米曲鲜香。", warmingAndServing: "8–12℃小杯甜酒式侍饮，不建议加热。", foodPairings: ["桂花糕", "酱鸭", "鹅肝"],
-    tagline: "白糯米如雪，糟烧截住甜香，故名香雪。",
-    essay: "香雪以白糯米“色白如雪”得名，酿造时加入绍兴糟烧酒，提高酒精并停止酵母继续耗糖，因此留下显著甜度和更高酒精。酒液琥珀浓稠，桂圆、蜜枣、蜂蜜、焦糖与米曲香交织，三年坛陈让甜味由直白转为圆润。它可视作东方米酒中的甜酒或加强酒，宜略冰、小杯慢饮，而非热饮放大酒精。搭桂花糕可做同向呼应，配酱鸭或鹅肝则借甜润包裹盐脂。",
-  }, "黄酒"),
-  withMedia({
-    id: "jimo-miaofu-laojiu", title: "山东即墨妙府焦香大黄米老酒", sugarType: "semi-sweet-shanniang" as const, sugarLabel: "北方半甜黍米老酒", totalSugarGPerL: 65, originLabel: "中国 · 山东即墨", province: "sd" as const,
-    riceAndWater: "黍米（大黄米）与崂山水系", quAndStarter: "传统麦曲，黍米煪糜焦化后发酵", agingYears: "陶坛陈藏 6 年", abv: "12% vol", liquorColorHex: "#713619",
-    aminoAcidUmamiNote: "黍米焦香浓，带红枣、烤谷、酱甜与厚实鲜味。", warmingAndServing: "冬季温至 38–42℃，可加姜丝但不煮沸。", foodPairings: ["酱牛肉", "鲅鱼水饺", "烤羊肉"],
-    tagline: "北方黍米与煪糜焦化，酿出不同于绍兴的深褐厚香。",
-    essay: "即墨老酒不以江南糯米为主，而用北方黍米，最具辨识度的工序是“煪糜”：蒸煮时让部分米粒发生焦化和美拉德反应，为深褐酒液奠定烤谷、红枣、焦糖与轻微烟香。麦曲发酵后保留温厚甜感，酸与氨基酸鲜味支撑，不至于只剩黏甜。妙府延续这一地方路径，温饮时焦香尤其舒展。它适合酱牛肉、鲅鱼水饺等北方浓味食物，是观察黄酒如何随谷物与气候分化的鲜明样本。",
-  }, "黄酒"),
-  withMedia({
-    id: "longyan-chenggang", title: "福建龙岩沉缸红曲甜黄酒", sugarType: "sweet-xiangxue" as const, sugarLabel: "红曲甜型沉缸酒", totalSugarGPerL: 160, originLabel: "中国 · 福建龙岩", province: "fj" as const,
-    riceAndWater: "糯米与闽西山泉", quAndStarter: "古田红曲与白曲复合糖化发酵", agingYears: "酒脚沉降后陈藏 3 年", abv: "14% vol", liquorColorHex: "#8D3428",
-    aminoAcidUmamiNote: "红曲带枣红色与果香，甜酸间有糯米鲜润。", warmingAndServing: "10–14℃净饮；客家宴席亦可微温。", foodPairings: ["姜母鸭", "客家酿豆腐", "红烧肉"],
-    tagline: "红曲染出枣红酒色，沉缸留下闽西甜润米香。",
-    essay: "龙岩沉缸酒以红曲参与糖化发酵，酒液天然呈枣红至红褐色，风格与绍兴麦曲黄酒明显不同。糯米提供丰沛糖源，红曲带来果香、曲香和柔和酸度；发酵后酒醪静置，酒脚沉入缸底，清酒在上层继续熟成，“沉缸”由此得名。甜度高却有酸鲜支撑，常见红枣、蜜饯、熟米与轻微药草气息。它嵌入客家与闽西宴饮传统，配姜母鸭、酿豆腐尤其能承接酱香和辛暖。",
-  }, "黄酒"),
-  withMedia({
-    id: "dassai-23-junmai-daiginjo", title: "日本山口獭祭二割三分纯米大吟酿清酒", sugarType: "sake-makgeolli" as const, sugarLabel: "纯米大吟酿 · 精米步合 23%", totalSugarGPerL: 18, originLabel: "日本 · 山口县", 
-    riceAndWater: "山田锦酒米，外层磨去 77%", quAndStarter: "黄麹菌制麹与清酒酵母并行复发酵", agingYears: "低温熟成后尽早饮用", abv: "16% vol", liquorColorHex: "#F2E6BC",
-    aminoAcidUmamiNote: "低氨基酸、洁净轻盈，呈白桃、梨、蜜瓜与米芯甜香。", warmingAndServing: "8–12℃，白葡萄酒杯或薄口清酒杯。", foodPairings: ["刺身", "清蒸鱼", "豆腐料理"],
-    tagline: "把山田锦磨至二割三分，只留下米芯最澄澈的果香。",
-    essay: "“二割三分”指精米步合 23%，山田锦酒米外层含蛋白与脂质部分被大量磨除，只取淀粉纯净的米芯。黄麹菌先把淀粉转为糖，酵母同步将糖变为酒精，形成清酒特有的并行复发酵；低温长发酵保留白桃、梨、蜜瓜和清花香，口感纤细，杂味极少。它并非以陈年氧化取胜，宜新鲜、略冰饮用。与中国黄酒并置，可直观看见精米、麹菌、发酵温度如何把同为米酒导向截然不同的透明度。",
-  }, "清酒"),
-  withMedia({
-    id: "korean-saeng-makgeolli", title: "韩国传统生米马格利浊酒", sugarType: "sake-makgeolli" as const, sugarLabel: "生马格利 · 低度浊米酒", totalSugarGPerL: 35, originLabel: "韩国 · 京畿道",
-    riceAndWater: "蒸米与水，保留米粒微细悬浮物", quAndStarter: "传统 Nuruk 麦麴复合微生物发酵", agingYears: "短期鲜饮，不作长期陈藏", abv: "6% vol", liquorColorHex: "#E8E0C8",
-    aminoAcidUmamiNote: "乳酸清爽，兼具米浆甜、酵母香与轻微酸奶鲜味。", warmingAndServing: "6–8℃摇匀后碗饮；开瓶须缓慢泄压。", foodPairings: ["海鲜葱饼", "泡菜煎饼", "烤五花肉"],
-    tagline: "米浆、乳酸与活酵母，让低度浊酒保持乡土生命力。",
-    essay: "马格利以蒸米、水和传统 Nuruk 麦麴发酵，麴中霉菌、酵母与乳酸菌共同工作，形成米浆般乳白浑浊、甜酸交错和轻微气泡。未经巴氏杀菌的“生米”版本仍有活酵母，冷藏中会持续变化，因此开瓶应缓慢泄压并轻轻摇匀沉淀。六度左右酒精使它适合大碗分享，乳酸和碳酸能切开煎饼、五花肉的油脂。与精致清酒相比，它更接近农耕社会的鲜活家酿，粗粝却有微生物层次。",
-  }, "韩国米酒"),
-];
 
 export const grapeSpecimens: GrapeWineSpecimen[] = [
   withMedia({

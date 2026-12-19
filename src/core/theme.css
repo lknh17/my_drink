@@ -3,7 +3,7 @@
 /* ==========================================================================
    Three Independent Visual Universes:
      1. [data-hall="tea"]    茗典 · 中华茶志 — 宋画天青 · 宣纸竹韵（暖白古典书卷）
-     2. [data-hall="wine"]   醺典 · 中外酒志 — 博物石廊 · 一院六境（暖白明亮 · 六境六风）
+     2. [data-hall="wine"]   醺典 · 中外酒志 — 博物石廊 · 一院五境（暖白明亮 · 五境五风）
      3. [data-hall="coffee"] 咖典 · 精品咖啡馆 — 暖木吧台 · 燕麦棉纸与焦糖油脂
    ========================================================================== */
 
@@ -50,7 +50,7 @@
 }
 
 /* ==========================================================================
-   WORLD 02 · 「醺典 · 中外酒志」— 博物石廊 · 一院六境 (Museum Limestone & Six Light Pavilions)
+   WORLD 02 · 「醺典 · 中外酒志」— 博物石廊 · 一院五境 (Museum Limestone & Five Light Pavilions)
    ========================================================================== */
 [data-hall="wine"] {
   --bg-paper: #F6F3EC;
@@ -159,39 +159,6 @@
   --radius-md: 14px;
   --radius-lg: 16px;
   --radius-xl: 20px;
-}
-
-[data-hall="wine"][data-wine-wing="huangjiu"],
-[data-hall="wine"] [data-wine-wing="huangjiu"] {
-  --bg-paper: #F4F0E6;
-  --bg-primary: #F4F0E6;
-  --bg-card: #FCF9F2;
-  --bg-surface: #EAE2D2;
-  --bg-surface-hover: #DFD4BE;
-  --bg-elevated: rgba(252, 249, 242, 0.96);
-
-  --ink-primary: #242B28;
-  --ink-secondary: #454F4B;
-  --ink-muted: #707A75;
-  --ink-faint: #98A29D;
-
-  --accent-primary: #944329;
-  --accent-primary-soft: rgba(148, 67, 41, 0.11);
-  --accent-soft: rgba(148, 67, 41, 0.09);
-  --accent-secondary: #B6772A;
-  --accent-secondary-soft: rgba(182, 119, 42, 0.12);
-  --accent-seal: #944329;
-  --accent-seal-soft: rgba(148, 67, 41, 0.12);
-
-  --border-subtle: #DDD3BF;
-  --border-strong: #C2B399;
-  --border-accent: rgba(148, 67, 41, 0.42);
-
-  --radius-xs: 4px;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 14px;
-  --radius-xl: 18px;
 }
 
 [data-hall="wine"][data-wine-wing="grape"],
@@ -1654,7 +1621,7 @@ img {
 [data-hall="coffee"] .zw-editorial-photo figcaption { font-family: var(--font-sans); font-size: .75rem; color: #7C685C; }
 
 /* ==========================================================================
-   Craft science deck — Adapts cleanly to Tea / Wine (Six Light Pavilions) / Coffee (Boutique Café)
+   Craft science deck — Adapts cleanly to Tea / Wine (Five Light Pavilions) / Coffee (Boutique Café)
    ========================================================================== */
 .zw-craft-deck { padding: clamp(.9rem, 1.8vw, 1.45rem); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); background: #f8f5ec; }
 [data-hall="wine"] .zw-craft-deck { background: var(--bg-card); border-color: var(--border-subtle); color: var(--ink-primary); box-shadow: var(--shadow-sm); }

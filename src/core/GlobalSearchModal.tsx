@@ -13,7 +13,6 @@ import {
   coffeeBeverageToFootprint,
   coffeeBrandToFootprint,
   grapeWineToFootprint,
-  huangjiuToFootprint,
   teaMonographToFootprint,
   useDrinkFootprints,
   worldSpiritToFootprint,
@@ -45,7 +44,6 @@ type SearchScopeFilter =
   | "wine"
   | "wine-baijiu"
   | "wine-beer"
-  | "wine-huangjiu"
   | "wine-grape"
   | "wine-spirits"
   | "wine-cocktails"
@@ -59,7 +57,7 @@ type SearchScopeFilter =
 const HOT_TERMS_BY_HALL: Record<DrinkDomainHallId | "all", string[]> = {
   all: ["西湖龙井", "肉桂", "凤凰单丛", "白毫银针", "酱香", "勃艮第", "艾雷岛", "瑰夏", "澳白"],
   tea: ["西湖龙井", "肉桂", "凤凰单丛", "白毫银针", "普洱", "祁门红茶", "武夷山", "紫砂", "建盏"],
-  wine: ["酱香", "茅台", "五粮液", "IPA", "世涛", "花雕", "勃艮第", "艾雷岛", "尼格罗尼"],
+  wine: ["酱香", "茅台", "五粮液", "IPA", "世涛", "勃艮第", "艾雷岛", "尼格罗尼", "莫吉托"],
   coffee: ["瑰夏", "耶加雪菲", "云南", "澳白", "Dirty", "生椰", "双锅炉", "蓝瓶", "星巴克"],
 };
 
@@ -84,7 +82,7 @@ const HEADER_COPY: Record<
   wine: {
     seal: "酒录",
     kicker: "XUNDIAN CELLAR PALETTE · 暗窖酒典检索台 (⌘K)",
-    title: "检索白酒十二香型、精酿啤酒、黄酒、葡萄酒、世界烈酒与鸡尾酒",
+    title: "检索白酒十二香型、精酿啤酒、葡萄酒、世界烈酒与鸡尾酒",
     placeholder: "输入酒名、香型、产区、葡萄品种、桶型或调酒配方（如：酱香、艾雷岛、勃艮第、尼格罗尼…）",
     aria: "醺典 · 中外酒志检索台",
   },
@@ -258,7 +256,7 @@ export function GlobalSearchModal({
           accentHex: "#DFB15B",
           keywords: [v.id, v.name, v.era, v.material, v.craftHighlight, v.description],
           photoUrl: v.photoUrl,
-          target: { hall: "wine", wing: "baijiu", wsub: "vessels", specimen: v.id },
+          target: { hall: "wine", wing: "baijiu", wsub: "vessels", wsec: "cabinet", specimen: v.id },
         });
       }
       for (const w of wineBundle.beerMonographs) {
@@ -275,22 +273,6 @@ export function GlobalSearchModal({
           photoUrl: w.photoUrl,
           target: { hall: "wine", wing: "beer", wsub: "taplist", bstyle: w.styleCategory, specimen: w.id },
           footprintRecord: beerMonographToFootprint(w),
-        });
-      }
-      for (const w of wineBundle.huangjiuSpecimens) {
-        items.push({
-          id: `huangjiu-${w.id}`,
-          kind: "huangjiu-specimen",
-          hall: "wine",
-          title: w.title,
-          subtitle: `${w.originLabel} · ${w.sugarLabel} · ${w.abv}`,
-          badge: "古越 · 黄酒米酒",
-          accentHex: w.liquorColorHex,
-          province: w.province,
-          keywords: [w.id, w.title, w.originLabel, w.riceAndWater, w.quAndStarter, w.tagline],
-          photoUrl: w.photoUrl,
-          target: { hall: "wine", wing: "huangjiu", specimen: w.id },
-          footprintRecord: huangjiuToFootprint(w),
         });
       }
       for (const w of wineBundle.grapeSpecimens) {
@@ -321,7 +303,13 @@ export function GlobalSearchModal({
           province: r.province,
           keywords: [r.id, r.name, r.country, r.classificationSystem, r.terroirSummary, ...r.signatureVarietals],
           photoUrl: r.photoUrl,
-          target: { hall: "wine", wing: "grape", wsub: "terroir" },
+          target: {
+            hall: "wine",
+            wing: "grape",
+            wsub: "terroir",
+            wsec: r.worldGroup === "china-terroir" ? "china-terroir" : "world-belt",
+            zone: r.id,
+          },
         });
       }
       for (const v of wineBundle.grapeVarietals ?? []) {
@@ -334,7 +322,7 @@ export function GlobalSearchModal({
           badge: "风土 · 品种谱",
           accentHex: v.colorHex,
           keywords: [v.id, v.name, v.englishName, v.originClassic, v.summary, ...v.signatureAromas],
-          target: { hall: "wine", wing: "grape", wsub: "varietals", varietal: v.id },
+          target: { hall: "wine", wing: "grape", wsub: "varietals", wsec: "ladder", varietal: v.id },
         });
       }
       for (const w of wineBundle.spiritSpecimens) {
@@ -371,7 +359,7 @@ export function GlobalSearchModal({
           badge: "橡木 · 威士忌产区",
           accentHex: "#E3A042",
           keywords: [r.id, r.name, r.country, r.styleSignature, r.peatProfile, ...r.signatureDistilleries],
-          target: { hall: "wine", wing: "spirits", wsub: "whisky-cask" },
+          target: { hall: "wine", wing: "spirits", wsub: "whisky-cask", wsec: "regions", zone: r.id },
         });
       }
       for (const c of wineBundle.spiritCaskTypes ?? []) {
@@ -384,7 +372,7 @@ export function GlobalSearchModal({
           badge: "橡木 · 桶陈实验室",
           accentHex: c.colorTintHex,
           keywords: [c.id, c.name, c.englishName, c.woodSpecies, c.previousLiquid, ...c.signatureFlavors],
-          target: { hall: "wine", wing: "spirits", wsub: "whisky-cask" },
+          target: { hall: "wine", wing: "spirits", wsub: "whisky-cask", wsec: "casks", zone: c.id },
         });
       }
       for (const w of wineBundle.cocktailSpecimens) {
@@ -407,7 +395,7 @@ export function GlobalSearchModal({
             ...w.ingredients.map((i) => i.name),
           ],
           photoUrl: w.photoUrl,
-          target: { hall: "wine", wing: "cocktails", specimen: w.id },
+          target: { hall: "wine", wing: "cocktails", wsub: "menu", specimen: w.id },
           footprintRecord: cocktailToFootprint(w),
         });
       }
@@ -544,7 +532,6 @@ export function GlobalSearchModal({
         { id: "all", label: `全部酒录 (${searchIndex.length})` },
         { id: "wine-baijiu", label: `🏮 国酿白酒 (${wineBundle.baijiuMonographs.length + wineBundle.baijiuZones.length + wineBundle.baijiuVessels.length})` },
         { id: "wine-beer", label: `🍺 麦律精酿 (${wineBundle.beerMonographs.length})` },
-        { id: "wine-huangjiu", label: `🏺 古越黄酒 (${wineBundle.huangjiuSpecimens.length})` },
         { id: "wine-grape", label: `🍷 葡萄酒 (${wineBundle.grapeSpecimens.length + (wineBundle.grapeRegions?.length ?? 0) + (wineBundle.grapeVarietals?.length ?? 0)})` },
         { id: "wine-spirits", label: `🥃 世界烈酒 (${wineBundle.spiritSpecimens.length + (wineBundle.whiskyRegions?.length ?? 0) + (wineBundle.spiritCaskTypes?.length ?? 0)})` },
         { id: "wine-cocktails", label: `🍸 鸡尾酒 (${wineBundle.cocktailSpecimens.length})` },
@@ -571,7 +558,7 @@ export function GlobalSearchModal({
       );
     }
     if (wineBundle) {
-      tabs.push({ id: "wine", label: `🥃 醺典六境` });
+      tabs.push({ id: "wine", label: `🥃 醺典五境` });
     }
     if (coffeeBundle) {
       tabs.push({ id: "coffee", label: `☕ 咖典四卷` });
@@ -587,7 +574,6 @@ export function GlobalSearchModal({
         if (scope === "coffee" && item.hall !== "coffee") return false;
         if (scope === "wine-baijiu" && !item.kind.startsWith("baijiu")) return false;
         if (scope === "wine-beer" && item.kind !== "beer-monograph") return false;
-        if (scope === "wine-huangjiu" && item.kind !== "huangjiu-specimen") return false;
         if (scope === "wine-grape" && !item.kind.startsWith("grape")) return false;
         if (scope === "wine-spirits" && !item.kind.startsWith("spirit")) return false;
         if (scope === "wine-cocktails" && item.kind !== "cocktail-specimen") return false;

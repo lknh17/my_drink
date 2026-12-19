@@ -11,7 +11,6 @@ const VALID_WINE_WINGS = new Set<string>([
   "atrium",
   "baijiu",
   "beer",
-  "huangjiu",
   "grape",
   "spirits",
   "cocktails",
@@ -46,6 +45,7 @@ const VALID_BEER_STYLES = new Set<string>([
 interface WineRouteState {
   wing: WineWingId;
   wsub: string | null;
+  wsec: string | null;
   aroma: BaijiuAromaId | "all";
   bstyle: BeerStyleCategoryId | "all";
   zone: string | null;
@@ -56,6 +56,7 @@ function parseWineHash(hashStr: string): WineRouteState {
   const params = new URLSearchParams(hashStr.replace(/^#/, ""));
   const wingParam = params.get("wing");
   const wsubParam = params.get("wsub");
+  const wsecParam = params.get("wsec");
   const aromaParam = params.get("aroma");
   const bstyleParam = params.get("bstyle");
   const zoneParam = params.get("zone");
@@ -71,6 +72,7 @@ function parseWineHash(hashStr: string): WineRouteState {
   return {
     wing,
     wsub: wsubParam || null,
+    wsec: wsecParam || null,
     aroma,
     bstyle,
     zone: zoneParam || null,
@@ -82,7 +84,15 @@ export function WineStandaloneApp() {
   const [route, setRoute] = useState<WineRouteState>(() =>
     typeof window !== "undefined"
       ? parseWineHash(window.location.hash)
-      : { wing: "atrium", wsub: null, aroma: "all", bstyle: "all", zone: null, specimen: null },
+      : {
+          wing: "atrium",
+          wsub: null,
+          wsec: null,
+          aroma: "all",
+          bstyle: "all",
+          zone: null,
+          specimen: null,
+        },
   );
   const [searchOpen, setSearchOpen] = useState(false);
   const [passportOpen, setPassportOpen] = useState(false);
@@ -101,6 +111,7 @@ export function WineStandaloneApp() {
     const params = new URLSearchParams();
     params.set("wing", route.wing);
     if (route.wsub) params.set("wsub", route.wsub);
+    if (route.wsec) params.set("wsec", route.wsec);
     if (route.aroma !== "all") params.set("aroma", route.aroma);
     if (route.bstyle !== "all") params.set("bstyle", route.bstyle);
     if (route.zone) params.set("zone", route.zone);
@@ -141,8 +152,13 @@ export function WineStandaloneApp() {
                 ? "taplist"
                 : nextWing === "grape"
                   ? "monographs"
-                  : null
+                  : nextWing === "spirits"
+                    ? "monographs"
+                    : nextWing === "cocktails"
+                      ? "menu"
+                      : null
             : null),
+        wsec: target.wsec ?? null,
         aroma:
           target.aroma && VALID_BAIJIU_AROMAS.has(target.aroma)
             ? (target.aroma as BaijiuAromaId | "all")
@@ -151,11 +167,13 @@ export function WineStandaloneApp() {
           target.bstyle && VALID_BEER_STYLES.has(target.bstyle)
             ? (target.bstyle as BeerStyleCategoryId | "all")
             : prev.bstyle,
-        zone: target.zone ?? null,
+        zone: target.zone ?? target.varietal ?? null,
         specimen: target.specimen ?? null,
       };
     });
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (!(target.wsub === "vessels" && target.specimen)) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   }, []);
 
   return (
@@ -164,14 +182,15 @@ export function WineStandaloneApp() {
         bundle={wineCompendium}
         activeWing={route.wing}
         activeSubView={route.wsub}
+        activeSectionId={route.wsec}
         selectedAroma={route.aroma}
         selectedBeerStyle={route.bstyle}
         selectedZoneId={route.zone}
         selectedSpecimenId={route.specimen}
-        onWingChange={(wing, wsub = null) =>
-          setRoute((prev) => ({ ...prev, wing, wsub, specimen: null }))
+        onWingChange={(wing, wsub = null, wsec = null) =>
+          setRoute((prev) => ({ ...prev, wing, wsub, wsec, zone: null, specimen: null }))
         }
-        onSubViewChange={(wsub) => {
+        onSubViewChange={(wsub, wsec = null) => {
           const leavesSpecimenView = Boolean(
             wsub &&
               [
@@ -184,15 +203,32 @@ export function WineStandaloneApp() {
                 "lab",
                 "varietals",
                 "sommelier",
+                "genealogy",
+                "whisky-cask",
+                "distill-ritual",
+                "formulas",
+                "matrix",
               ].includes(wsub),
           );
+          const isZoneSubView = Boolean(
+            wsub && ["terroir", "varietals", "whisky-cask"].includes(wsub),
+          );
+          const sameSubView = route.wsub === wsub;
           setRoute((prev) => ({
             ...prev,
             wsub,
-            specimen: leavesSpecimenView ? null : prev.specimen,
+            wsec: wsec ?? null,
+            zone: isZoneSubView && prev.wsub === wsub ? prev.zone : null,
+            specimen:
+              leavesSpecimenView || (prev.wsub === "vessels" && wsub !== "vessels")
+                ? null
+                : prev.specimen,
           }));
-          if (leavesSpecimenView) window.scrollTo({ top: 0, behavior: "smooth" });
+          if (sameSubView && leavesSpecimenView) {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
         }}
+        onSectionChange={(wsec) => setRoute((prev) => ({ ...prev, wsec }))}
         onSelectAroma={(aroma) => setRoute((prev) => ({ ...prev, aroma }))}
         onSelectBeerStyle={(bstyle) => setRoute((prev) => ({ ...prev, bstyle }))}
         onSelectZone={(zone) => setRoute((prev) => ({ ...prev, zone }))}
@@ -210,7 +246,13 @@ export function WineStandaloneApp() {
                     ? "taplist"
                     : specimen && targetWing === "grape"
                       ? "monographs"
-                      : prev.wsub,
+                      : specimen && targetWing === "spirits"
+                        ? "monographs"
+                        : specimen && targetWing === "cocktails"
+                          ? "menu"
+                          : prev.wsub,
+              wsec: specimen || targetWing !== prev.wing ? null : prev.wsec,
+              zone: specimen || targetWing !== prev.wing ? null : prev.zone,
             };
           })
         }
